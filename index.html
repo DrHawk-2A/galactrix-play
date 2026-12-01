@@ -3142,7 +3142,7 @@ function shareText(t,b){
   });
 }
 /* the PRD link, so friends can play the same daily */
-const GAME_URL='https://claude.ai/artifact/ULrQ8hTA5XpgxKnrut2MmJ';
+const GAME_URL='https://drhawk-2a.github.io/galactrix-play/'; /* v0.40.5: PRD retired; the GitHub Pages build is the shared one */
 const shareDaily=won=>shareText(dailyCard(won)+'\n'+GAME_URL,$('#shareD'));
 const shareBtn=(won=false)=>R.daily?`<pre class="dcard">${dailyCard(won)}</pre><button class="btn" id="shareD">SHARE SCORECARD</button>`:'';
 function stats(){return `<p class="dim">${stepTxt()} · Hands won ${R.wins}/${R.hands} · Truces ${R.truces} · Crew ${R.crew.length} · Upgrades ${R.ship.length}</p>${R.seed?`<p class="dim seedln">${seedLabel()}</p>`:''}`}
@@ -3618,10 +3618,11 @@ function showCodex(tab='crew'){
 }
 
 /* ============ PATCH NOTES (v0.23): player-facing changes, newest first. Add a block for every release. ============ */
-const GAME_VER='0.40.4';
+const GAME_VER='0.40.5';
 const PN_KEY='galactrix.seenver';
 const pnSeen=()=>{try{return localStorage.getItem(PN_KEY)===GAME_VER}catch(e){return true}};
 const PATCH=[
+ {v:'0.40.5',t:'New home',n:['Copied daily scorecards now link to the Home Screen version of the game.']},
  {v:'0.40.4',t:'A proper spaceship',n:['Your ship at the Outpost has been redrawn: engines at the back, swept wings, a cockpit canopy and a nose cone up front.']},
  {v:'0.40.3',t:'Home Screen fix',n:['Playing from your Home Screen in portrait: the top bar no longer hides under the clock and battery.']},
  {v:'0.40.2',t:'Landscape, tidied up',n:['Landscape fight screen lined up: your prompt and buttons on the left, the table and your hand in the middle, the alien on the right.','No more scrolling in landscape: the Outpost, events, partner pick, fight report, rules, menu, ship and sell screens all fit on one screen.','The Outpost shows its three big slots side by side, with Repair, Fuel and the buttons underneath.']},
