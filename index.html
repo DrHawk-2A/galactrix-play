@@ -464,7 +464,10 @@ body.tut-noshield #shB,body.tut-notruce #ngB,body.tut-notruce .want{display:none
 body.tut #einfo em{visibility:hidden}body.tut:not(.tut-notruce) #einfo em{visibility:visible}
 .tutpts{display:none}
 body.tut-pts .tutpts{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:4px}
+body.land.tut-pts .tutpts{flex-wrap:wrap;gap:2px 8px}body.land .tutpts b{order:3;width:100%;white-space:nowrap}
 .tutpts b{font:10px/1.4 'Press Start 2P',monospace;color:var(--gold);white-space:nowrap}.tutpts span{white-space:nowrap}.tutpts .lbl{margin:0}
+body.pub #sky{background:linear-gradient(rgba(6,6,26,.22),rgba(6,6,26,.22)),url(data:image/png;base64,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) 0% 50%/cover no-repeat,#131313;image-rendering:pixelated}
+body.pub.land #sky{background-position:0 0,50% 45%}
 .pub .felt{background:radial-gradient(#1f5a3a 30%,#123824 100%)}
 .tutnew{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 14px;max-width:340px;--c:var(--gold)}
 .tutnew b{font:10px/1.4 'Press Start 2P',monospace;color:var(--gold)}
@@ -1604,8 +1607,15 @@ function showCrew(){
 /* back to the title screen mid-run: stop the battle loop; the save made on entering this stop is kept */
 function toTitle(){EPOCH++;if(B)B.halt=true;B=null;waitCard=null;document.querySelectorAll('.modal').forEach(x=>x.remove());R=null;showTitle()}
 function showMenu(){
-  const m=sheet(`<h3>MENU</h3>${R&&R.seed&&!TUT?`<p class="dim seedln">${seedLabel()}</p>`:''}<div class="menu"><button class="btn g" id="mHow">HOW TO PLAY</button><button class="btn g" id="mCdx">CODEX</button>${R?'<button class="btn g" id="mDeck">YOUR DECK</button>':''}<button class="btn g" id="mSpd">GAME SPEED: ${SPEED>1?'FAST':'NORMAL'}</button><button class="btn g" id="mSnd">SOUND: ${muted?'OFF':'ON'}</button><label class="vol pb">VOLUME<input type="range" id="mVol" min="0" max="100" step="5" value="${Math.round(VOL*100)}" aria-label="Volume"><output id="mVolT">${Math.round(VOL*100)}</output></label>${R?'<button class="btn g" id="mLog">REPORT A HAND</button><button class="btn g" id="mSend">SEND RUN TO DEV</button>':''}${R&&!TUT?'<button class="btn r" id="mTitle">RETURN TO TITLE</button>':''}${TUT?'<button class="btn r" id="mExit">EXIT TUTORIAL</button>':''}</div>`);
+  const m=sheet(`<h3>MENU</h3>${R&&R.seed&&!TUT?`<p class="dim seedln">${seedLabel()}</p>`:''}<div class="menu"><button class="btn g" id="mHow">HOW TO PLAY</button><button class="btn g" id="mCdx">CODEX</button>${R?'<button class="btn g" id="mDeck">YOUR DECK</button>':''}<button class="btn g" id="mSpd">GAME SPEED: ${SPEED>1?'FAST':'NORMAL'}</button><button class="btn g" id="mSnd">SOUND: ${muted?'OFF':'ON'}</button><label class="vol pb">VOLUME<input type="range" id="mVol" min="0" max="100" step="5" value="${Math.round(VOL*100)}" aria-label="Volume"><output id="mVolT">${Math.round(VOL*100)}</output></label>${R?'<button class="btn g" id="mLog">REPORT A HAND</button><button class="btn g" id="mSend">SEND RUN TO DEV</button>':''}${R&&!TUT?'<button class="btn r" id="mTitle">RETURN TO TITLE</button>':''}${TUT?'<button class="btn r" id="mExit">EXIT TUTORIAL</button>':'<button class="btn g" id="mTut">TUTORIAL</button>'}</div>`);
   if(TUT)m.querySelector('#mExit').onclick=()=>{m.remove();tutClean();showTitle()};
+  if(!TUT)m.querySelector('#mTut').onclick=()=>{ /* v0.40.6: replay the tutorial from any menu */
+    const go=()=>{EPOCH++;if(B)B.halt=true;B=null;waitCard=null;document.querySelectorAll('.modal').forEach(x=>x.remove());R=null;sfx('ok');startTutorial()};
+    if(!R){m.remove();go();return}
+    const sv=!!loadSave(),c=modal(`<h3>PLAY THE TUTORIAL?</h3><p>${sv?`Your run is saved. ${B?'This fight restarts from its first hand when you continue.':'Pick it up with CONTINUE on the title screen.'}`:'This run has no save, so it will end.'}</p><div class="ctr2"><button class="btn" id="tuYes">PLAY</button><button class="btn g" id="tuNo">STAY</button></div>`);
+    c.querySelector('#tuYes').onclick=()=>{c.remove();m.remove();go()};
+    c.querySelector('#tuNo').onclick=()=>c.remove();
+  };
   m.querySelector('#mHow').onclick=()=>{m.remove();showHelp()};
   m.querySelector('#mCdx').onclick=()=>{m.remove();showCodex()};
   if(R)m.querySelector('#mDeck').onclick=()=>{m.remove();showDeck()};
@@ -3207,7 +3217,6 @@ function sizeSky(){
   for(let y=-r;y<=r;y++)for(let x=-r;x<=r;x++){const d=Math.hypot(x,y);if(d>r)continue;const l=(-x-y)/(r*1.4)+.3;g.fillStyle=l>.5?'#6a4fc0':l>.1?'#4a3490':l>-.3?'#2e2068':'#1c1446';if((x+y)%5===0&&l>-.3)g.fillStyle='#5a40a8';g.fillRect(x+r+6,y+r+6,1,1)}
   g.fillStyle='#8f7ad0';for(let x=-r-5;x<=r+5;x++){const y=Math.round(x*.25);if(Math.hypot(x,y)>r-2||y>0)g.fillRect(x+r+6,y+r+6,1,1)}
   planet=c;
-  pubSetup(sky.width,sky.height);
 }
 function drawSky(ts){
   if(document.body.classList.contains('pub')){drawPub(ts||0);if(!RM)requestAnimationFrame(drawSky);return}
@@ -3229,32 +3238,7 @@ orient();
 sizeSky();requestAnimationFrame(drawSky);
 /* v0.40 land CSS lives in the stylesheet */
 /* ============ pub background (tutorial) ============ */
-var pubB=[];
-function pubSetup(w,h){
-  let s=7;const r=()=>(s=(s*16807)%2147483647)/2147483647;
-  const cols=['#3fae5a','#c8782a','#5fa8d8','#a0402a','#d8c050','#7a5cff'];
-  pubB=[];
-  for(const sy of [.47,.58,.69]){let x=1;const y=Math.floor(h*sy);while(x<w-3){const bw=2+Math.floor(r()*2),bh=4+Math.floor(r()*5);pubB.push({x,y,bw,bh,c:cols[Math.floor(r()*cols.length)]});x+=bw+1+Math.floor(r()*3)}}
-}
-const GLY={E:['111','100','110','100','111'],U:['101','101','101','101','111'],C:['111','100','100','100','111'],H:['101','101','111','101','101'],R:['110','101','110','101','101']};
-function drawPub(ts){
-  const w=sky.width,h=sky.height,g=sg;
-  for(let x=0;x<w;x+=7){g.fillStyle=(x/7)%2?'#2b1810':'#24140d';g.fillRect(x,0,7,h);g.fillStyle='#160c08';g.fillRect(x,0,1,h)}
-  for(const sy of [.47,.58,.69]){const y=Math.floor(h*sy);g.fillStyle='#6a4426';g.fillRect(0,y,w,2);g.fillStyle='#120a06';g.fillRect(0,y+2,w,1)}
-  for(const b of pubB){g.fillStyle=b.c;g.fillRect(b.x,b.y-b.bh,b.bw,b.bh);g.fillRect(b.x+(b.bw>2?1:0),b.y-b.bh-2,1,2);g.fillStyle='rgba(255,255,255,.45)';g.fillRect(b.x,b.y-b.bh+1,1,1)}
-  // porthole with stars
-  const px=Math.floor(w*.88),py=Math.floor(h*.4);
-  for(let y=-10;y<=10;y++)for(let x=-10;x<=10;x++){const d=Math.hypot(x,y);if(d>10)continue;g.fillStyle=d>8?'#6a6f88':((x*7+y*13)%23===0?'#ffffff':'#070722');g.fillRect(px+x,py+y,1,1)}
-  g.fillStyle='#6a4fc0';for(let x=-4;x<=1;x++)for(let y=2;y<=6;y++)if(Math.hypot(x+1,y-5)<4)g.fillRect(px+x,py+y,1,1);
-  // neon EUCHRE sign
-  const on=RM||Math.sin(ts/700)>-0.95,nx=Math.max(2,Math.floor(w*.04)),ny=Math.floor(h*.39);
-  g.fillStyle=on?'rgba(255,107,150,.25)':'rgba(255,107,150,.08)';g.fillRect(nx-2,ny-2,28,9);
-  g.fillStyle=on?'#ff7ab0':'#6a2a44';
-  [...'EUCHRE'].forEach((ch,i)=>GLY[ch].forEach((row,ry)=>[...row].forEach((b,cx)=>{if(b==='1')g.fillRect(nx+i*4+cx,ny+ry,1,1)})));
-  // lamp glow over the table, then dim for readability
-  const gr=g.createRadialGradient(w/2,h*.42,2,w/2,h*.42,w*.7);gr.addColorStop(0,'rgba(255,200,120,.16)');gr.addColorStop(1,'rgba(255,200,120,0)');g.fillStyle=gr;g.fillRect(0,0,w,h);
-  g.fillStyle='rgba(6,6,26,.3)';g.fillRect(0,0,w,h);
-}
+function drawPub(ts){sg.clearRect(0,0,sky.width,sky.height)} /* v0.40.6: the bar art (bar_v3) is the #sky CSS background */
 
 /* ============ TUTORIAL (v0.17): a scripted practice match at the Rusty Comet ============
    Hands 1-4 are dealt from fixed scripts and every move is locked to the coached one.
@@ -3618,10 +3602,11 @@ function showCodex(tab='crew'){
 }
 
 /* ============ PATCH NOTES (v0.23): player-facing changes, newest first. Add a block for every release. ============ */
-const GAME_VER='0.40.5';
+const GAME_VER='0.40.6';
 const PN_KEY='galactrix.seenver';
 const pnSeen=()=>{try{return localStorage.getItem(PN_KEY)===GAME_VER}catch(e){return true}};
 const PATCH=[
+ {v:'0.40.6',t:'Rusty Comet, redecorated',n:['The tutorial bar has new hand-drawn art.','Replay the tutorial any time from MENU › TUTORIAL. Your saved run waits for you.','Landscape tutorial: the practice score no longer overlaps itself.']},
  {v:'0.40.5',t:'New home',n:['Copied daily scorecards now link to the Home Screen version of the game.']},
  {v:'0.40.4',t:'A proper spaceship',n:['Your ship at the Outpost has been redrawn: engines at the back, swept wings, a cockpit canopy and a nose cone up front.']},
  {v:'0.40.3',t:'Home Screen fix',n:['Playing from your Home Screen in portrait: the top bar no longer hides under the clock and battery.']},
