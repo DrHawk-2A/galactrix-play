@@ -731,6 +731,11 @@ body.pub.land #sky{background-position:0 0,50% 45%}
 .evw{display:contents}.evl,.evr{display:contents}
 .land #app.battle{grid-template-columns:clamp(150px,20vw,210px) minmax(0,1fr) clamp(104px,14vw,150px) clamp(170px,21vw,230px);
   grid-template-rows:auto minmax(0,1fr) auto;grid-template-areas:"top top ts left" "dock table table left" "dock hand hand left";gap:6px 8px}
+/* v0.40.7: naming trump in the narrow landscape dock: one suit per row, ALONE + PASS side by side */
+.land .suitrow2{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.land #actrow .suitrow2 .btn.sq{margin:0;flex-direction:row;justify-content:center;gap:6px;padding:4px;min-height:34px;font-size:8px;white-space:nowrap}
+.land #actrow .suitrow2 .btn.sq[data-s],.land #actrow .suitrow2 #bal:last-child{grid-column:1/-1}
+.land .suitrow2 .btn.sq img{width:18px}
 .land #dock{grid-area:dock;align-self:stretch;justify-content:center;max-height:none;overflow:hidden;z-index:6}
 .land #dock.box{padding:8px 10px;gap:6px}
 .land #dock .dhead{justify-content:center}
@@ -3602,10 +3607,11 @@ function showCodex(tab='crew'){
 }
 
 /* ============ PATCH NOTES (v0.23): player-facing changes, newest first. Add a block for every release. ============ */
-const GAME_VER='0.40.6';
+const GAME_VER='0.40.7';
 const PN_KEY='galactrix.seenver';
 const pnSeen=()=>{try{return localStorage.getItem(PN_KEY)===GAME_VER}catch(e){return true}};
 const PATCH=[
+ {v:'0.40.7',t:'Trump buttons fixed',n:['Landscape: when you name a trump suit, each suit gets its own full-width button, with GO ALONE and PASS underneath. No more squashed labels.']},
  {v:'0.40.6',t:'Rusty Comet, redecorated',n:['The tutorial bar has new hand-drawn art.','Replay the tutorial any time from MENU › TUTORIAL. Your saved run waits for you.','Landscape tutorial: the practice score no longer overlaps itself.']},
  {v:'0.40.5',t:'New home',n:['Copied daily scorecards now link to the Home Screen version of the game.']},
  {v:'0.40.4',t:'A proper spaceship',n:['Your ship at the Outpost has been redrawn: engines at the back, swept wings, a cockpit canopy and a nose cone up front.']},
