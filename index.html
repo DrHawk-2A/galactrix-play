@@ -167,7 +167,7 @@ body:not(.land) #sub{min-height:2.2em}
 .shell .prize img{width:38px;height:38px}
 .card.ink::after{content:'';position:absolute;inset:0;border-radius:inherit;background:radial-gradient(circle at 45% 50%,rgba(60,30,120,.55) 0 28%,rgba(60,30,120,.22) 52%,transparent 70%);pointer-events:none}
 .card .ik{position:absolute;left:0;right:0;top:42%;text-align:center;font:calc(var(--w)*.17) 'Press Start 2P',monospace;color:#c8b8ff;z-index:1}
-.node.an-gamble span{color:#ffd24a}.node.an-encounter span{color:#7fe07f}.node.an-salvage span{color:#ff8a1e}
+.node.an-gamble span{color:#ff8ac4}.node.an-encounter span{color:#6fe6f0}.node.an-salvage span{color:#7fe07f}
 /* map */
 .maphead{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 12px;text-align:center}
 .maphead h2{font:11px/1.6 'Press Start 2P',monospace;color:var(--gold);margin:0;text-shadow:3px 3px 0 #000;width:100%}
@@ -266,26 +266,6 @@ body:not(.land) #sub{min-height:2.2em}
 /* v0.40 Outpost: hovering ship + 5-slot shop */
 .outpost{display:flex;flex-direction:column;gap:8px;min-height:0;width:100%}
 .ostage{position:relative;height:150px;flex:none;border-radius:16px;overflow:hidden;background-color:#10102e;background-image:radial-gradient(#fff 1px,transparent 1.5px),radial-gradient(#8a8ac0 1px,transparent 1.5px);background-size:80px 60px,53px 47px;background-position:0 0,20px 30px;animation:odrift 14s linear infinite}
-.oscale{position:absolute;left:50%;top:50%;width:300px;height:150px;transform:translate(-50%,-50%) scale(.82)}
-.oship{position:absolute;inset:0;animation:obob 2.6s ease-in-out infinite}
-.oship i{position:absolute;display:block}
-.oart{position:absolute;inset:0;width:100%;height:100%}
-.oflame{top:62px;height:32px;background:linear-gradient(90deg,transparent,#ff8a1e 40%,#ffd24a);animation:oflk .18s steps(2) infinite;transform-origin:right center}
-.oeng{left:20px;top:62px;width:24px;height:30px;background:#4a4a7a}
-.ofin{left:40px;width:40px;height:36px;background:#34347a}.ofin.t{top:20px;clip-path:polygon(0 0,100% 100%,0 100%)}.ofin.b{top:98px;clip-path:polygon(0 0,100% 0,0 100%)}
-.ohull{left:40px;top:50px;width:210px;height:56px;background:#8a8ac0;border-top:4px solid #b9b9e6;border-bottom:4px solid #5a5a8e}
-.onose{left:250px;top:50px;width:46px;height:64px;background:#8a8ac0;clip-path:polygon(0 0,100% 50%,0 100%)}
-.odent{width:14px;height:9px;background:#2a2a4a;transform:rotate(18deg)}
-.ocargo{position:absolute;left:62px;top:60px;width:36px;height:40px;background:#1a1a3a;box-shadow:inset 0 0 0 2px #5a5a8e;display:grid;place-items:center}
-.ocargo .card{filter:drop-shadow(0 0 4px #5fd3ff)}
-.owins{position:absolute;left:118px;top:56px;display:grid;grid-template-columns:repeat(3,22px);gap:4px}
-.oship .owin{position:static;width:22px;height:22px;background:#0a0a22;box-shadow:inset 0 0 0 2px #5fd3ff;display:grid;place-items:center}
-.owin img{width:16px;height:16px}
-.opods{position:absolute;left:160px;top:112px;display:flex;gap:6px;flex-wrap:wrap;width:120px}
-.oship .opod{position:static;width:30px;height:22px;background:#4a4a7a;box-shadow:inset 0 0 0 2px #8a8ac0;display:grid;place-items:center}
-.oship .opod.new{box-shadow:inset 0 0 0 2px #ffd24a}
-.opod img{width:16px;height:16px}
-.oship .opop,.ocargo.opop .card{animation:opop .45s ease-out}
 .omsg{position:absolute;left:0;right:0;margin:0 auto;width:max-content;max-width:92%;white-space:normal!important;text-align:center;top:8px;z-index:2;background:var(--panel,#17173d);box-shadow:inset 0 0 0 2px var(--gold);padding:3px 10px;font-size:17px;white-space:nowrap;animation:opop .45s ease-out}
 .oshop{display:flex;flex-direction:column;gap:6px;min-height:0}
 .obtns{display:flex;flex-wrap:wrap;justify-content:center}
@@ -597,30 +577,30 @@ body.pub.land #sky{background-position:0 0,50% 45%}
 .card.cfr{box-shadow:0 0 0 2px #0c3a2a,0 0 0 3px #3dffb0}
 @media(prefers-reduced-motion:reduce){.co{animation:none}}
 /* v0.26 ship view */
-#shipv .shipmap{position:relative;margin:4px auto 2px;height:min(42vh,370px);aspect-ratio:100/130;max-width:100%}
-#shipv .shipmap svg{position:absolute;inset:0;width:100%;height:100%}
-#shipv .flame{animation:flk .25s steps(2) infinite alternate}
+.shipmap{position:relative;margin:4px auto 2px;height:min(42vh,370px);aspect-ratio:100/130;max-width:100%}
+.shipmap svg{position:absolute;inset:0;width:100%;height:100%}
+.shipmap .flame{animation:flk .25s steps(2) infinite alternate}
 @keyframes flk{to{opacity:.55}}
-#shipv .sx{position:absolute;transform:translate(-50%,-50%);width:15%;aspect-ratio:1;display:grid;place-items:center;background:var(--deep);border:2px solid #5f5fd0;padding:2px;cursor:pointer;color:var(--ink)}
-#shipv .sx img{width:78%;height:78%}
-#shipv .sx.empty{background:transparent;border-style:dashed;border-color:#4a4a9a}
-#shipv .sx.mount{border-radius:50%;border-color:var(--gold);width:14%}
-#shipv .sx.mount.empty{border-color:#8a7a30}
-#shipv .sx.ready{box-shadow:0 0 0 3px var(--good)}
-#shipv .sx.bridge{width:15%;border-color:var(--moon);background:#13305a}
+.shipmap .sx{position:absolute;transform:translate(-50%,-50%);width:15%;aspect-ratio:1;display:grid;place-items:center;background:var(--deep);border:2px solid #5f5fd0;padding:2px;cursor:pointer;color:var(--ink)}
+.shipmap .sx img{width:78%;height:78%}
+.shipmap .sx.empty{background:transparent;border-style:dashed;border-color:#4a4a9a}
+.shipmap .sx.mount{border-radius:50%;border-color:var(--gold);width:14%}
+.shipmap .sx.mount.empty{border-color:#8a7a30}
+.shipmap .sx.ready{box-shadow:0 0 0 3px var(--good)}
+.shipmap .sx.bridge{width:15%;border-color:var(--moon);background:#13305a}
 #shipv .tline{display:block;width:100%;margin:2px 0 4px;padding:6px 8px;font:inherit;font-size:16px;text-align:left;background:#14143a;color:var(--gold);border:2px solid #8a7a50;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
 #shipv .tline.sel{border-color:var(--gold);background:#24204a}
 #shipv .tb{color:var(--gold);font:inherit}
-#shipv .sx.hold{width:30%;aspect-ratio:auto;height:9%;font:8px 'Press Start 2P',monospace;background:#14143a;border-color:#8a7a50;color:var(--gold)}
-#shipv .sx.sel{outline:3px solid var(--gold);outline-offset:1px;z-index:2}
-#shipv .sx:focus-visible{outline:3px solid var(--moon);outline-offset:1px}
-#shipv .sxhull{position:absolute;transform:translate(-50%,-50%);width:36%;height:4.5%;background:#0b0b26;border:2px solid #34347e}
-#shipv .sxhull i{position:absolute;left:0;top:0;bottom:0}
-#shipv .sxhull span,#shipv .sxfuel span{position:relative;display:block;text-align:center;font:7px/1.9 'Press Start 2P',monospace;color:#fff;text-shadow:1px 1px 0 #000;white-space:nowrap}
-#shipv .sxfuel{position:absolute;transform:translate(-50%,-50%);width:46%;display:flex;gap:2px;flex-wrap:wrap;justify-content:center}
-#shipv .sxfuel i{width:12%;height:8px;background:#2a2a50;border:1px solid #5a5a2a}
-#shipv .sxfuel i.on{background:var(--gold);border-color:#fff3a0}
-#shipv .sxfuel span{width:100%}
+.shipmap .sx.hold{width:30%;aspect-ratio:auto;height:9%;font:8px 'Press Start 2P',monospace;background:#14143a;border-color:#8a7a50;color:var(--gold)}
+.shipmap .sx.sel{outline:3px solid var(--gold);outline-offset:1px;z-index:2}
+.shipmap .sx:focus-visible{outline:3px solid var(--moon);outline-offset:1px}
+.shipmap .sxhull{position:absolute;transform:translate(-50%,-50%);width:36%;height:4.5%;background:#0b0b26;border:2px solid #34347e}
+.shipmap .sxhull i{position:absolute;left:0;top:0;bottom:0}
+.shipmap .sxhull span,.shipmap .sxfuel span{position:relative;display:block;text-align:center;font:7px/1.9 'Press Start 2P',monospace;color:#fff;text-shadow:1px 1px 0 #000;white-space:nowrap}
+.shipmap .sxfuel{position:absolute;transform:translate(-50%,-50%);width:46%;display:flex;gap:2px;flex-wrap:wrap;justify-content:center}
+.shipmap .sxfuel i{width:12%;height:8px;background:#2a2a50;border:1px solid #5a5a2a}
+.shipmap .sxfuel i.on{background:var(--gold);border-color:#fff3a0}
+.shipmap .sxfuel span{width:100%}
 #shipv .sxinfo{min-height:96px}
 #shipv .sxinfo .item span,#shipv .sxinfo .item em{font-size:17px;line-height:1.1}
 #shipv .sxinfo .item{margin:0;border-top:0;padding:6px 0}
@@ -628,7 +608,7 @@ body.pub.land #sky{background-position:0 0,50% 45%}
 #shipv .sxinfo .item.mod .btn{grid-column:1}
 #shipv .sxcargo{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:2px;margin-top:4px}
 #shipv .sxhint{margin:6px 0}
-@media(prefers-reduced-motion:reduce){#shipv .flame{animation:none}}
+@media(prefers-reduced-motion:reduce){.shipmap .flame{animation:none}}
 /* v0.38: table cards scale with the table (bigger on every phone) */
 #table .slot .card{--w:clamp(30px,27cqh,64px)!important}
 
@@ -866,6 +846,32 @@ body.pub.land #sky{background-position:0 0,50% 45%}
 /* v0.40.3 Home Screen app in portrait: keep clear of the status bar (clock, battery) and the home bar */
 body.sa:not(.land) #app{padding-top:calc(env(safe-area-inset-top) + 6px);padding-bottom:max(8px,env(safe-area-inset-bottom))}
 body.sa .modal{padding-top:max(16px,calc(env(safe-area-inset-top) + 6px));padding-bottom:max(16px,env(safe-area-inset-bottom))}
+
+/* v0.42 tester fixes */
+.shell{width:100%;flex:none}                                 /* landscape .scr is a flex column: the all-absolute cup row collapsed to 0 width */
+.card.art{box-shadow:3px 4px 0 0 rgba(0,0,0,.45)}            /* no dark 1px ring around the card art (the art has its own outline) */
+.land #app.battle #hand{height:calc(clamp(50px,15.5vh,84px)*1.4 + 8px);box-sizing:border-box} /* hand row keeps its height when the hand is empty */
+.land .oshop .opt .card{max-width:none;--w:34px!important}   /* max-width squished Outpost cards in landscape */
+/* v0.42 (owner): color-coded map stops, a tile behind each icon. Fight red, Elite purple, Boss deep red, Outpost gold,
+   Chance pink, Salvage green, Encounter cyan. Reachable stops keep the gold frame; locked ones are dimmed as before. */
+.node{--t:var(--deep)}
+.node.fight{--t:#9a2a3a}.node.elite{--t:#5e34b8}.node.boss{--t:#5a0c1c}.node.outpost{--t:#7a5a12}
+.node.an-gamble{--t:#b03a78}.node.an-salvage{--t:#2a7a42}.node.an-encounter{--t:#1a7f8e}.node.hole{--t:#1a0a2e}
+.node img,.node.av img{background:var(--t)}
+.node.outpost span{color:#ffd24a}
+.land .node.outpost{flex-direction:column;align-items:center;gap:2px;flex:none} /* .land .outpost (the shop) was laying the map stop out in a row */.node.elite span{color:#c9a6ff}
+/* v0.42 Outpost ship = SHIP screen diagram */
+.ostage .shipmap{position:absolute;left:50%;top:54%;transform:translate(-50%,-50%);height:88%;margin:0}
+.ostage{height:250px}
+.land .ostage{height:auto}
+.ostage .sx{cursor:default}
+.shipmap .sxnew{position:absolute;transform:translate(-50%,-50%);z-index:3;filter:drop-shadow(0 0 5px #5fd3ff)}
+.shipmap .sx.opop,.shipmap .sxnew.opop{animation:opop2 .5s ease-out}
+.shipmap .sxhull.opop,.shipmap .sxfuel.opop{animation:oglow 1s ease-out}
+@keyframes opop2{0%{transform:translate(-50%,-50%) scale(0);opacity:0}60%{transform:translate(-50%,-50%) scale(1.3);opacity:1}100%{transform:translate(-50%,-50%) scale(1)}}
+@keyframes oglow{0%{box-shadow:0 0 0 0 var(--gold)}40%{box-shadow:0 0 0 4px var(--gold)}100%{box-shadow:0 0 0 0 transparent}}
+.menu .mnote{margin:2px 0 4px;font-size:16px;text-align:center;grid-column:1/-1}
+.land .frgrid:has(.frrow:nth-child(7)){grid-template-columns:repeat(3,minmax(0,1fr))} /* 7+ report tiles: 3 across so it fits without scrolling */
 </style>
 </head>
 <body>
@@ -891,6 +897,9 @@ const crnd=n=>Math.floor(Math.random()*n);
 const pick=a=>a[rnd(a.length)];
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
 let SPEED=1,muted=false;
+/* v0.42 (owner): autoplay settings, kept on this device. last = play your last card for you; one = also when only one card is legal */
+const AUTO=(()=>{try{return Object.assign({last:false,one:false},JSON.parse(localStorage.getItem('gx_auto')||'{}'))}catch(e){return {last:false,one:false}}})();
+const saveAuto=()=>{try{localStorage.setItem('gx_auto',JSON.stringify(AUTO))}catch(e){}};
 const HALT={halt:1}; /* thrown by sleep() once B.halt is set: ends the current hand at once (mid-hand truce) */
 let EPOCH=0; /* bumped by RETURN TO TITLE: any pending game step stops instead of resuming */
 const sleep=ms=>{const e=EPOCH;return new Promise((r,j)=>setTimeout(()=>EPOCH!==e||(B&&B.halt)?j(HALT):r(),ms/SPEED))};
@@ -1112,7 +1121,7 @@ function cardHTML(c,o={}){
   if(c.mod)cls.push('m-'+c.mod);
   if(c.ink)cls.push('ink');
   const bw=c.joker&&jokerLive()?'<em class="bw">B</em>':'';
-  const lab=`${cardName(c)}${c.joker?(jokerLive()?', best bower':', blank: worth nothing this hand'):isRight(c,tr)?', right bower':isLeft(c,tr)?', left bower':isTrump(c,tr)?', trump':''}${c.mod?', '+MODS[c.mod].name:''}${c.ink?', inked: scores nothing next time':''}`;
+  const lab=`${cardName(c)}${c.joker?(jokerLive()?', best bower':', blank: worth nothing this hand'):isRight(c,tr)?', right bower':isLeft(c,tr)?', left bower':isTrump(c,tr)?', trump':''}${c.mod?', '+MODS[c.mod].name:''}${c.ink?', inked: worth nothing the next time it would score, then the ink washes off':''}`;
   return `<div class="${cls.join(' ')}" style="--w:${o.w||56}px"${o.i!=null?` data-i="${o.i}"`:''}${o.tab?' role="button" tabindex="0"':''} aria-label="${lab}" data-cid="${c.id}"><img class="face px" src="${cardArt(c,tr)}" alt="">${bw}${c.mod?`<span class="md">${MODS[c.mod].tag}</span>`:''}${c.ink?'<span class="ik" aria-hidden="true">INK</span>':''}</div>`;
 }
 const backHTML=(w=44,cls='')=>`<div class="card back art ${cls}" style="--w:${w}px"><img class="face px" src="${CARD_ART.back}" alt=""></div>`;
@@ -1528,29 +1537,30 @@ function genMap(){
   const stops=()=>shuffle(['outpost','anomaly',pick(['outpost','anomaly'])]).map((t,c)=>node(t,c));
   if(R.pool===4)R.map=[stops(),[{type:'hole',col:1,crew:'void',planet:'Event Horizon'}]];
   else{
-    /* v0.40 (owner): 4 lanes x 6 steps + Boss. Each stop links to 1-2 stops on the next step (straight on, plus at most one
+    /* v0.42 (owner): 3 lanes (one risky, one safe, one mixed) x 6 steps + Boss; was 4 lanes in v0.40.
+       v0.40 (owner): 4 lanes x 6 steps + Boss. Each stop links to 1-2 stops on the next step (straight on, plus at most one
        diagonal that never crosses another link). Lanes get a risk profile: the risky lane has more Elites and Chance stops,
        and an Elite is followed by a reward (Outpost or Salvage) in the same lane. Step 6 always has Outposts in the middle lanes. */
-    const LN=4,ROLE={risky:{fight:.22,elite:.24,chance:.24,salvage:.16,encounter:.08,outpost:.06},
+    const LN=3,ROLE={risky:{fight:.22,elite:.24,chance:.24,salvage:.16,encounter:.08,outpost:.06},
       safe:{fight:.58,elite:.04,chance:.06,salvage:.1,encounter:.14,outpost:.08},
       mixed:{fight:.42,elite:.1,chance:.14,salvage:.12,encounter:.14,outpost:.08}};
-    const roles=shuffle(['risky','safe','mixed','mixed']);
+    const roles=shuffle(['risky','safe','mixed']),mid=l=>l>0&&l<LN-1;
     const draw=(r,l,T)=>{const prev=r?T[r-1][l]:null;
       if(prev==='elite')return rng()<.6?'outpost':'salvage';
-      const w=Object.entries(ROLE[roles[l]]).filter(([t])=>(t!=='elite'||r>=2)&&(t!=='outpost'||(r>=2&&prev!=='outpost'&&!(r===MAP_ROWS-3&&(l===1||l===2)))));
+      const w=Object.entries(ROLE[roles[l]]).filter(([t])=>(t!=='elite'||r>=2)&&(t!=='outpost'||(r>=2&&prev!=='outpost'&&!(r===MAP_ROWS-3&&mid(l)))));
       let x=rng()*w.reduce((a,[,v])=>a+v,0);for(const [t,v] of w){x-=v;if(x<0)return t}return 'fight'};
     let T;
     for(let tries=0;tries<40;tries++){
       T=[Array(LN).fill('fight')];
-      for(let r=1;r<MAP_ROWS-1;r++)T.push([0,1,2,3].map(l=>draw(r,l,T)));
-      const last=MAP_ROWS-2;T[last][1]='outpost';T[last][2]='outpost';
+      for(let r=1;r<MAP_ROWS-1;r++)T.push([...Array(LN).keys()].map(l=>draw(r,l,T)));
+      const last=MAP_ROWS-2;for(let l=0;l<LN;l++)if(mid(l))T[last][l]='outpost';
       const el=T.flat().filter(t=>t==='elite').length;
       if(el>=2&&el<=4)break;
     }
     /* links: next[] per stop */
     const NX=[];
     for(let r=0;r<MAP_ROWS-2;r++){
-      const nx=[0,1,2,3].map(l=>[l]);let prevDiag=0; /* +1 = previous lane went down: lane l may not go up */
+      const nx=[...Array(LN).keys()].map(l=>[l]);let prevDiag=0; /* +1 = previous lane went down: lane l may not go up */
       for(let l=0;l<LN;l++){
         const last=r===MAP_ROWS-3,can=[];
         if(l<LN-1)can.push(1);if(l>0&&prevDiag!==1)can.push(-1);
@@ -1565,7 +1575,7 @@ function genMap(){
     const bc=bossCrew(R.pool);
     const node4=(t,c,r)=>{const a=['chance','salvage','encounter'].includes(t)?{type:'anomaly',col:c,g:t==='chance'?'gamble':t}:node(t,c);if(NX[r])a.next=NX[r][c];return a};
     R.map=T.map((row,r)=>row.map((t,c)=>node4(t,c,r))).concat([[{type:'boss',col:1,crew:bc,mods:rollMods('boss',R.pool,bc),planet:POOLS[R.pool-1].boss}]]);
-    R.mapV=40;
+    R.mapV=42;
   }
   R.row=-1;R.col=null;R.path=[];
 }
@@ -1616,12 +1626,29 @@ const SHIP_SVG=`<svg viewBox="0 0 100 130" preserveAspectRatio="none" aria-hidde
  <polygon class="flame" points="33,120 43,120 38,128" fill="#ff8a1e"/><polygon class="flame" points="57,120 67,120 62,128" fill="#ff8a1e"/>
 </svg>`;
 const MOUNTS=[[50,5],[8,89],[92,89],[20,79],[80,79],[14,84],[86,84]],SEATS=[[41,38],[59,38],[41,53.5],[59,53.5],[41,69],[59,69]];
+/* v0.42: the ship diagram is shared by the SHIP screen (tappable buttons) and the Outpost (display only; fresh = what was just bought) */
+function shipMapHTML(o={}){
+  const sel=o.sel||null,btn=o.btn!==false,fresh=o.fresh||'',P=PT();
+  const at=([x,y])=>`left:${x}%;top:${y/130*100}%`,ic=src=>`<img class="px" src="${src}" alt="">`;
+  const el=(cls,st,attrs,inner)=>btn?`<button class="${cls}" style="${st}" ${attrs}>${inner}</button>`:`<div class="${cls}" style="${st}" ${attrs.replace(/data-[a-z]+="[^"]*"\s*/g,'')} role="img">${inner}</div>`;
+  const isSel=(k,i=0)=>sel&&sel[0]===k&&sel[1]===i?'sel':'';
+  const pop=hit=>hit?' opop':'';
+  const mounts=Array.from({length:R.shipMax},(_,i)=>MOUNTS[i]||MOUNTS[MOUNTS.length-1]);
+  const fu=Array.from({length:R.fuelMax},(_,i)=>`<i class="${i<R.fuel?'on':''}"></i>`).join(''),hp=R.hull/R.hullMax*100;
+  const lm=R.deck[R.lastMod],up=!btn&&fresh==='mod'&&(lm&&lm.mod?lm:R.deck.slice().reverse().find(c=>c.mod&&!c.joker));
+  return `<div class="shipmap">${SHIP_SVG}
+      <div class="sxhull${pop(fresh==='repair')}" style="${at([50,27])}" role="meter" aria-label="Hull ${R.hull} of ${R.hullMax}"><i style="width:${hp}%;background:${hp>50?'var(--good)':hp>25?'var(--gold)':'var(--mult)'}"></i><span>HULL ${R.hull}/${R.hullMax}</span></div>
+      ${el(`sx bridge ${isSel('p')}`,at([50,17.5]),`data-k="p" aria-label="Partner ${P.n}"`,ic(ptSpr()))}
+      ${SEATS.map((pos,i)=>{const id=R.crew[i];return el(`sx seat ${id?'':'empty'} ${isSel('c',i)}${pop(id&&fresh==='crew:'+id&&i===R.crew.lastIndexOf(id))}`,at(pos),`data-k="c" data-i="${i}" aria-label="${id?CREW_[id].n:'Empty seat'}"`,id?ic(CREW_[id].img):'')}).join('')}
+      ${mounts.map((pos,i)=>{const id=R.ship[i];return el(`sx mount ${id?'':'empty'} ${btn&&id&&usable(i)?'ready':''} ${isSel('s',i)}${pop(id&&fresh==='ship:'+id&&i===R.ship.lastIndexOf(id))}`,at(pos),`data-k="s" data-i="${i}" aria-label="${id?SHIP_[id].n:'Empty hardpoint'}"`,id?ic(SHIP_[id].img):'')}).join('')}
+      ${el(`sx hold ${isSel('h')}`,at([50,84.5]),`data-k="h" aria-label="Cargo hold, ${upgCount()} of ${UPG_MAX} upgraded cards"`,'CARGO')}
+      ${up?`<div class="sxnew opop" style="${at([50,84.5])}">${cardHTML(up,{w:30})}</div>`:''}
+      <div class="sxfuel${pop(fresh==='fuel')}" style="${at([50,101])}" aria-label="Fuel ${R.fuel} of ${R.fuelMax}">${fu}<span>FUEL ${R.fuel}/${R.fuelMax}</span></div>
+     </div>`;
+}
 function showCrew(){
   const P=PT(),m=modal('<div id="shipv"></div>');m.onclick=e=>{if(e.target===m)m.remove()};
   let sel=null;
-  const at=([x,y])=>`left:${x}%;top:${y/130*100}%`;
-  const ic=src=>`<img class="px" src="${src}" alt="">`;
-  const mounts=Array.from({length:R.shipMax},(_,i)=>MOUNTS[i]||MOUNTS[MOUNTS.length-1]);
   const detail=()=>{
     if(!sel)return `<p class="dim sxhint">Tap any part of your ship: your partner on the bridge, Crew Mates in their seats, Ship Upgrades on the hull, or the cargo hold.</p>`;
     const [k,i]=sel;
@@ -1638,16 +1665,8 @@ function showCrew(){
     return '';
   };
   const draw=()=>{
-    const fu=Array.from({length:R.fuelMax},(_,i)=>`<i class="${i<R.fuel?'on':''}"></i>`).join(''),hp=R.hull/R.hullMax*100;
     m.querySelector('#shipv').innerHTML=`<h3>YOUR SHIP</h3>
-     <div class="shipmap">${SHIP_SVG}
-      <div class="sxhull" style="${at([50,27])}" role="meter" aria-label="Hull ${R.hull} of ${R.hullMax}"><i style="width:${hp}%;background:${hp>50?'var(--good)':hp>25?'var(--gold)':'var(--mult)'}"></i><span>HULL ${R.hull}/${R.hullMax}</span></div>
-      <button class="sx bridge ${sel&&sel[0]==='p'?'sel':''}" style="${at([50,17.5])}" data-k="p" aria-label="Partner ${P.n}">${ic(ptSpr())}</button>
-      ${SEATS.map((pos,i)=>{const id=R.crew[i];return `<button class="sx seat ${id?'':'empty'} ${sel&&sel[0]==='c'&&sel[1]===i?'sel':''}" style="${at(pos)}" data-k="c" data-i="${i}" aria-label="${id?CREW_[id].n:'Empty seat'}">${id?ic(CREW_[id].img):''}</button>`}).join('')}
-      ${mounts.map((pos,i)=>{const id=R.ship[i];return `<button class="sx mount ${id?'':'empty'} ${id&&usable(i)?'ready':''} ${sel&&sel[0]==='s'&&sel[1]===i?'sel':''}" style="${at(pos)}" data-k="s" data-i="${i}" aria-label="${id?SHIP_[id].n:'Empty hardpoint'}">${id?ic(SHIP_[id].img):''}</button>`}).join('')}
-      <button class="sx hold ${sel&&sel[0]==='h'?'sel':''}" style="${at([50,84.5])}" data-k="h" aria-label="Cargo hold">CARGO</button>
-      <div class="sxfuel" style="${at([50,101])}" aria-label="Fuel ${R.fuel} of ${R.fuelMax}">${fu}<span>FUEL ${R.fuel}/${R.fuelMax}</span></div>
-     </div>
+     ${shipMapHTML({sel})}
      <p class="dim hold">CARGO HOLD: ${upgCount()}/${UPG_MAX} upgraded cards</p>
      <button class="tline pb ${sel&&sel[0]==='t'?'sel':''}" data-tl="1">TRUCE BONUSES: ${truceBonuses().length||'NONE'} ›</button>
      <div class="sxinfo" aria-live="polite">${detail()}</div>
@@ -1662,8 +1681,24 @@ function showCrew(){
 }
 /* back to the title screen mid-run: stop the battle loop; the save made on entering this stop is kept */
 function toTitle(){EPOCH++;if(B)B.halt=true;B=null;waitCard=null;document.querySelectorAll('.modal').forEach(x=>x.remove());R=null;showTitle()}
-function showMenu(){
-  const m=sheet(`<h3>MENU</h3>${R&&R.seed&&!TUT?`<p class="dim seedln">${seedLabel()}</p>`:''}<div class="menu"><button class="btn g" id="mHow">HOW TO PLAY</button><button class="btn g" id="mCdx">CODEX</button>${R?'<button class="btn g" id="mDeck">YOUR DECK</button>':''}<button class="btn g" id="mSpd">GAME SPEED: ${SPEED>1?'FAST':'NORMAL'}</button><button class="btn g" id="mSnd">SOUND: ${muted?'OFF':'ON'}</button><label class="vol pb">VOLUME<input type="range" id="mVol" min="0" max="100" step="5" value="${Math.round(VOL*100)}" aria-label="Volume"><output id="mVolT">${Math.round(VOL*100)}</output></label><button class="btn g" id="mBug">REPORT A BUG</button>${R&&!TUT?'<button class="btn r" id="mTitle">RETURN TO TITLE</button>':''}${TUT?'<button class="btn r" id="mExit">EXIT TUTORIAL</button>':'<button class="btn g" id="mTut">TUTORIAL</button>'}</div>`);
+function showMenu(page){
+  /* v0.42 (owner): settings grouped into submenus: GAMEPLAY (speed, autoplay) and AUDIO (sound, volume) */
+  const m=sheet('<div id="mnu"></div>'),onoff=v=>v?'ON':'OFF';
+  const go=pg=>{const box=m.querySelector('#mnu');
+    if(pg==='game'){box.innerHTML=`<h3>GAMEPLAY</h3><div class="menu"><button class="btn g" id="mSpd">GAME SPEED: ${SPEED>1?'FAST':'NORMAL'}</button><button class="btn g" id="mAuL" aria-pressed="${AUTO.last}">AUTO-PLAY LAST CARD: ${onoff(AUTO.last)}</button><button class="btn g" id="mAu1" aria-pressed="${AUTO.one}">AUTO-PLAY ONLY LEGAL CARD: ${onoff(AUTO.one)}</button><p class="dim mnote">Auto-play waits if a Ship Upgrade could be used on that play.</p><button class="btn" id="mBack">‹ BACK</button></div>`;
+      box.querySelector('#mSpd').onclick=e=>{SPEED=SPEED>1?1:2.5;e.target.textContent='GAME SPEED: '+(SPEED>1?'FAST':'NORMAL')};
+      box.querySelector('#mAuL').onclick=()=>{AUTO.last=!AUTO.last;saveAuto();sfx('card');go('game')};
+      box.querySelector('#mAu1').onclick=()=>{AUTO.one=!AUTO.one;saveAuto();sfx('card');go('game')};
+      box.querySelector('#mBack').onclick=()=>go('main');return}
+    if(pg==='audio'){box.innerHTML=`<h3>AUDIO</h3><div class="menu"><button class="btn g" id="mSnd">SOUND: ${muted?'OFF':'ON'}</button><label class="vol pb">VOLUME<input type="range" id="mVol" min="0" max="100" step="5" value="${Math.round(VOL*100)}" aria-label="Volume"><output id="mVolT">${Math.round(VOL*100)}</output></label><button class="btn" id="mBack">‹ BACK</button></div>`;
+      box.querySelector('#mSnd').onclick=e=>{muted=!muted;applyVol();e.target.textContent='SOUND: '+(muted?'OFF':'ON')};
+      {const v=box.querySelector('#mVol'),vt=box.querySelector('#mVolT');let lt=0;
+       v.oninput=()=>{setVol(v.value/100);vt.textContent=v.value;const n=Date.now();if(n-lt>120){lt=n;sfx('card')}}}
+      box.querySelector('#mBack').onclick=()=>go('main');return}
+    box.innerHTML=`<h3>MENU</h3>${R&&R.seed&&!TUT?`<p class="dim seedln">${seedLabel()}</p>`:''}<div class="menu"><button class="btn g" id="mHow">HOW TO PLAY</button><button class="btn g" id="mCdx">CODEX</button>${R?'<button class="btn g" id="mDeck">YOUR DECK</button>':''}<button class="btn g" id="mGame">GAMEPLAY ›</button><button class="btn g" id="mAud">AUDIO ›</button><button class="btn g" id="mBug">REPORT A BUG</button>${R&&!TUT?'<button class="btn r" id="mTitle">RETURN TO TITLE</button>':''}${TUT?'<button class="btn r" id="mExit">EXIT TUTORIAL</button>':'<button class="btn g" id="mTut">TUTORIAL</button>'}</div>`;
+    bindMain();
+  };
+  const bindMain=()=>{
   if(TUT)m.querySelector('#mExit').onclick=()=>{m.remove();tutClean();showTitle()};
   if(!TUT)m.querySelector('#mTut').onclick=()=>{ /* v0.40.6: replay the tutorial from any menu */
     const go=()=>{EPOCH++;if(B)B.halt=true;B=null;waitCard=null;document.querySelectorAll('.modal').forEach(x=>x.remove());R=null;sfx('ok');startTutorial()};
@@ -1676,15 +1711,15 @@ function showMenu(){
   m.querySelector('#mCdx').onclick=()=>{m.remove();showCodex()};
   if(R)m.querySelector('#mDeck').onclick=()=>{m.remove();showDeck()};
   m.querySelector('#mBug').onclick=()=>{m.remove();bugReport()};
-  m.querySelector('#mSpd').onclick=e=>{SPEED=SPEED>1?1:2.5;e.target.textContent='GAME SPEED: '+(SPEED>1?'FAST':'NORMAL')};
-  m.querySelector('#mSnd').onclick=e=>{muted=!muted;applyVol();e.target.textContent='SOUND: '+(muted?'OFF':'ON')};
-  {const v=m.querySelector('#mVol'),vt=m.querySelector('#mVolT');let lt=0;
-   v.oninput=()=>{setVol(v.value/100);vt.textContent=v.value;const n=Date.now();if(n-lt>120){lt=n;sfx('card')}}}
+  m.querySelector('#mGame').onclick=()=>{sfx('card');go('game')};
+  m.querySelector('#mAud').onclick=()=>{sfx('card');go('audio')};
   if(m.querySelector('#mTitle'))m.querySelector('#mTitle').onclick=()=>{
     const sv=!!loadSave(),c=modal(`<h3>RETURN TO TITLE?</h3><p>${sv?`Your run is saved. ${B?'This fight restarts from its first hand when you continue.':'Pick it up with CONTINUE.'}`:'This run has no save, so it will end.'}</p><div class="ctr2"><button class="btn r" id="rtYes">RETURN</button><button class="btn g" id="rtNo">STAY</button></div>`);
     c.querySelector('#rtYes').onclick=()=>{c.remove();m.remove();toTitle()};
     c.querySelector('#rtNo').onclick=()=>c.remove();
   };
+  };
+  go(page||'main');
 }
 function showShip(){
   const rows=R.ship.map((id,i)=>{
@@ -1963,7 +1998,7 @@ function showHelp(){
   m.querySelector('#mc').focus({preventScroll:true});
 }
 function showDeck(){
-  const m=modal(`<h3>YOUR DECK</h3><p class="dim">Card upgrades trigger when you or your partner play the card and your team wins that trick.</p><div class="deckgrid">${R.deck.map(c=>cardHTML(c,{w:40})).join('')}</div><div class="ctr2"><button class="btn" id="mc">CLOSE</button></div>`);
+  const m=modal(`<h3>YOUR DECK</h3><p class="dim">Card upgrades trigger when you or your partner play the card and your team wins that trick.</p>${R.deck.some(c=>c.ink)?`<p class="dim"><b>INK</b>: an inked card is worth nothing the next time it would score for you (a trick your team wins, in a hand your team wins): no Damage Points, no card upgrade. That washes the ink off. Until then it stays inked, fight after fight.</p>`:''}<div class="deckgrid">${R.deck.map(c=>cardHTML(c,{w:40})).join('')}</div><div class="ctr2"><button class="btn" id="mc">CLOSE</button></div>`);
   m.querySelector('#mc').onclick=()=>m.remove();m.onclick=e=>{if(e.target===m)m.remove()};
 }
 /* over: show it as an overlay on top of the battle board (fight rewards), else as its own screen */
@@ -2302,7 +2337,13 @@ function updTricks(){
   $('#trI').innerHTML=H.trump?`<img class="px" src="${SPR[H.trump]}" alt="">${SUITS[H.trump].name}`:'Pending';
 }
 function renderAll(){if(!B||!B.hand)return;renderSeats();renderHand();renderTrick();updTricks();updShield();updHUD()}
-function waitFor(mode){return new Promise(res=>{const H=B.hand;waitCard={mode,res,legal:mode==='play'?legal(H.hands[0],H.cur.led,H.trump):null};if(mode==='play')B.win='play';renderHand();updHUD()}).then(v=>{B.win=null;updHUD();return v})}
+function waitFor(mode){return new Promise(res=>{const H=B.hand;waitCard={mode,res,legal:mode==='play'?legal(H.hands[0],H.cur.led,H.trump):null};if(mode==='play')B.win='play';renderHand();updHUD();
+  /* v0.42 autoplay: not in the tutorial, and not while a Ship Upgrade could be used on this play */
+  const w=waitCard,hd=H.hands[0];
+  if(mode==='play'&&!B.tut&&!TUT&&!shipAny('play',true)&&((AUTO.last&&hd.length===1)||(AUTO.one&&w.legal.length===1))){
+    const c=w.legal[0],ep=EPOCH;
+    sleep(hd.length===1?350:550).then(()=>{if(EPOCH!==ep||waitCard!==w||!B||B.hand!==H)return;const el=$('#hand').querySelector(`.card[data-i="${hd.indexOf(c)}"]`);if(el)B.lastRect=ctr(el);waitCard=null;res(c)});
+  }}).then(v=>{B.win=null;updHUD();return v})}
 function windowWait(win,msg,btns,sub){return new Promise(res=>{
   B.win=win;B.winRes=res;
   if(msg!=null)promptMe(msg,sub);
@@ -2493,8 +2534,11 @@ function playerBid1(){return new Promise(res=>{
   const H=B.hand,st={alone:false},d=B.dealer===0,blocked=hasMod('nocall')||banned(H.up.suit),sn=SUITS[H.up.suit].name;
   B.win='bid';B.winRes=res;
   const n=seenCount(H.up.suit,d?H.up:null);
+  /* v0.42 (owner): when a modifier blocks the call, skip the dialog: show a short note and pass for you */
+  if(blocked){const why=hasMod('nocall')?`${AIMODS.nocall.n}: no calls in round 1.`:`${AIMODS.bansuit.n}: ${sn} can't be trump.`;
+    promptMe(`${why} You pass.`,'');acts('');updHUD();sleep(1400).then(()=>res({order:false,auto:true}));return}
   promptMe(d?`Your call: pick up the ${cardName(H.up)}?`:`Your call: make ${sn} trump?`,
-    blocked?'A modifier blocks this call. You must pass.':`You'd hold ${n} trump${n===1?'':'s'}${H.obscured?' you can see':''}${d?' (with the face-up card)':''}. Your team needs 3 tricks.`);
+    `You'd hold ${n} trump${n===1?'':'s'}${H.obscured?' you can see':''}${d?' (with the face-up card)':''}.`);
   acts(`<button class="btn" id="bo" ${blocked?'disabled':''}>${d?'PICK UP':'ORDER UP'} <img class="px" src="${SPR[H.up.suit]}" alt=""></button>${bidBtns(st)}<button class="btn g" id="bp">PASS</button>`);
   bindAlone(st);
   $('#bo').onclick=()=>res({order:true,alone:st.alone});
@@ -2922,34 +2966,9 @@ const PRICE_SCALE=1.2;
 /* v0.40 (owner): the Outpost has exactly 5 slots (Crew Mate, Ship Upgrade, Card Upgrade, Hull Repair, Fuel Cell).
    Your ship hovers beside the shop and shows what you buy: crew in the windows, upgrades as pods, the upgraded card in the cargo hatch. */
 /* v0.40.4: side-view ship (tester: "the front of a spaceship"): engines at the back, swept wings, cockpit canopy and nose cone at the front */
-const OSHIP_SVG=`<svg class="oart" viewBox="0 0 300 150" aria-hidden="true" shape-rendering="crispEdges">
- <polygon points="84,52 156,52 122,10 96,10" fill="#34347a"/><polygon points="96,10 122,10 128,18 100,18" fill="#5f5fd0"/>
- <polygon points="84,104 156,104 122,146 96,146" fill="#26265e"/><polygon points="96,146 122,146 126,140 98,140" fill="#ff5c8a"/>
- <rect x="16" y="60" width="14" height="14" fill="#7a7ab0"/><rect x="16" y="82" width="14" height="14" fill="#7a7ab0"/>
- <rect x="12" y="62" width="4" height="10" fill="#2a2a50"/><rect x="12" y="84" width="4" height="10" fill="#2a2a50"/>
- <rect x="28" y="56" width="18" height="44" fill="#4a4a7a"/>
- <polygon points="44,48 200,44 238,50 268,62 294,78 268,94 238,106 200,112 44,108" fill="#8e8ec8"/>
- <polygon points="44,48 200,44 238,50 268,62 294,78 44,74" fill="#b0b0e4"/>
- <polygon points="44,100 200,104 238,100 268,92 294,78 268,94 238,106 200,112 44,108" fill="#62629e"/>
- <rect x="44" y="48" width="4" height="60" fill="#5a5a8e"/><rect x="198" y="46" width="3" height="64" fill="#7a7ab8"/>
- <polygon points="204,46 218,32 246,30 264,42 272,60 242,54 204,50" fill="#5fd3ff"/>
- <polygon points="218,36 240,34 252,42 224,42" fill="#d6f5ff"/><polygon points="242,54 272,60 268,62 238,56" fill="#2f7fb0"/>
- <polygon points="276,66 294,78 276,90 284,78" fill="#ff8a1e"/><polygon points="286,74 294,78 286,82" fill="#ffd24a"/>
- <rect x="52" y="54" width="22" height="3" fill="#ff5c8a"/><rect x="52" y="99" width="22" height="3" fill="#ff5c8a"/>
-</svg>`;
+/* v0.42 (owner, option A): the Outpost shows your ship in the SHIP screen's layout; purchases land in it (seat, hardpoint, cargo, hull, fuel) */
 function shipStage(fresh,msg){
-  const pop=k=>fresh===k?' opop':'';
-  const win=Array.from({length:CREW_MAX},(_,i)=>{const id=R.crew[i];return `<i class="owin${id&&fresh==='crew:'+id&&i===R.crew.lastIndexOf(id)?' opop':''}">${id?`<img class="px" src="${CREW_[id].img}" alt="${CREW_[id].n}">`:''}</i>`}).join('');
-  const pods=R.ship.map((id,i)=>`<i class="opod${fresh==='ship:'+id&&i===R.ship.lastIndexOf(id)?' opop new':''}"><img class="px" src="${SHIP_[id].img}" alt="${SHIP_[id].n}"></i>`).join('');
-  const lm=R.deck[R.lastMod],up=lm&&lm.mod?lm:R.deck.slice().reverse().find(c=>c.mod&&!c.joker);
-  const fw=Math.round(8+34*Math.min(1,R.fuel/Math.max(1,R.fuelMax||6)));
-  return `<div class="ostage" aria-label="Your ship">${msg?`<div class="omsg">${msg}</div>`:''}<div class="oscale"><div class="oship">
-    <i class="oflame" style="width:${fw}px;left:${16-fw}px"></i>${OSHIP_SVG}
-    ${R.hull<R.hullMax*.75?'<i class="odent" style="left:96px;top:56px"></i><i class="odent" style="left:206px;top:96px"></i><i class="odent" style="left:60px;top:92px"></i>':''}
-    <div class="ocargo${pop('mod')}">${up?cardHTML(up,{w:24}):''}</div>
-    <div class="owins">${win}</div>
-    <div class="opods">${pods}</div>
-  </div></div></div>`;
+  return `<div class="ostage" aria-label="Your ship">${msg?`<div class="omsg">${msg}</div>`:''}${shipMapHTML({btn:false,fresh})}</div>`;
 }
 function showShop(){
   const f=1-.2*R.bonus.disc,price=n=>Math.max(1,Math.round(n*PRICE_SCALE*f));
@@ -3039,7 +3058,7 @@ const CUP=spr(['..RRRRRR..','..RrRRRR..','.RRrRRRRR.','.RRrRRRRR.','.RRRRRRRR.',
 function shellGame(){return new Promise(async res=>{
   const prize=randCrew(1)[0];
   const win=rnd(3);SHELL_W=win;
-  screen('SHELL GAME',`<p>Watch the cup with the ${prize?`<b>${CREW_[prize].n}</b>`:'<b>¢20 chip</b>'}. Pick right and it's yours. Pick wrong and a card in your deck gets <b>${INK_LBL}</b>: the next time it scores for your team it counts for nothing (no Damage Points, no card upgrade), then the ink washes off.</p>
+  screen('SHELL GAME',`<p>Watch the cup with the ${prize?`<b>${CREW_[prize].n}</b>`:'<b>¢20 chip</b>'}. Pick right and it's yours. Pick wrong and a card in your deck gets <b>${INK_LBL}</b>: it's worth nothing the next time it would score for you (a trick your team wins, in a hand your team wins): no Damage Points, no card upgrade. That washes the ink off. Until then it stays inked, fight after fight.</p>
     <div class="shell" id="shell">${[0,1,2].map(i=>`<button class="opt cup" data-k="${i}" style="left:${i*33.3}%" disabled><img class="px" src="${CUP}" alt="Cup"></button>`).join('')}<div class="prize" id="prz" style="left:${win*33.3}%"><img class="px" src="${prize?CREW_[prize].img:ICON.coin}" alt=""></div></div>
     <p class="dim" id="shs">Here's the prize…</p>`);
   const cups=[...app.querySelectorAll('.cup')],at=[0,1,2];/* at[cup]=slot */
@@ -3653,10 +3672,11 @@ function showCodex(tab='crew'){
 }
 
 /* ============ PATCH NOTES (v0.23): player-facing changes, newest first. Add a block for every release. ============ */
-const GAME_VER='0.41.0';
+const GAME_VER='0.42.0';
 const PN_KEY='galactrix.seenver';
 const pnSeen=()=>{try{return localStorage.getItem(PN_KEY)===GAME_VER}catch(e){return true}};
 const PATCH=[
+ {v:'0.42.0',t:'Tester fixes',n:['The star map now has 3 lanes: one risky, one safe, one mixed. Each stop has a colored tile: Fight red, Elite purple, Boss deep red, Outpost gold, Chance pink, Salvage green, Encounter cyan.','Outposts show your ship like the SHIP screen. What you buy lands in its seat, hardpoint or cargo hold.','MENU now has GAMEPLAY and AUDIO pages. New in GAMEPLAY: auto-play your last card, and auto-play when only one card is legal (both off by default).','When a modifier stops you from calling trump, you pass automatically with a short note.','Clearer ink rules: an inked card scores nothing the next time it would score, then the ink washes off.','Landscape fixes: the Shell Game shows its cups, Outpost cards are no longer squished, and the table keeps its size when your hand is empty.','Cards no longer have a thin dark ring around their art.']},
  {v:'0.41.0',t:'Report a bug',n:['MENU › REPORT A BUG: describe what went wrong and send it. Your save goes with it, so the developer can load your exact game.','REPORT A HAND and SEND RUN TO DEV are now part of REPORT A BUG.']},
  {v:'0.40.7',t:'Trump buttons fixed',n:['Landscape: when you name a trump suit, each suit gets its own full-width button, with GO ALONE and PASS underneath. No more squashed labels.']},
  {v:'0.40.6',t:'Rusty Comet, redecorated',n:['The tutorial bar has new hand-drawn art.','Replay the tutorial any time from MENU › TUTORIAL. Your saved run waits for you.','Landscape tutorial: the practice score no longer overlaps itself.']},
@@ -3668,7 +3688,7 @@ const PATCH=[
  {v:'0.40',t:'Landscape, a new map and a new Outpost',n:['Landscape mode: turn your phone sideways. Your ship is along the top, the alien on the right, your hand along the bottom. Portrait still works.','New map: 4 lanes. Each stop links to only 1 or 2 stops on the next step, so your route matters. Riskier lanes have more Elites and Chance stops, and an Elite is followed by a reward.','Map stops: Fight, Elite, Outpost, Chance (was Gamble), Salvage and Encounter.','New anomalies: Lucky Star Slots and Asteroid Shortcut (Chance); Spell Swap, Jam the Hive and The Contract (Encounter).','The Outpost now has 5 slots: a Crew Mate, a Ship Upgrade, a Card Upgrade, Hull Repair and a Fuel Cell. Your ship hovers beside the shop and shows what you buy.','Supply Line now makes your first reroll at every Outpost free (Outposts no longer stock extra slots).']},
  {v:'0.39',t:'Balance pass',n:["Captain's Chair: you now deal every other hand instead of every hand.",'Sixth Card: you get the sixth card only on hands your team deals.','The Benny now costs 50% more at the Outpost and the Black Market.','Turncoat Tech no longer appears on Galaxy 1 and 2 Bosses (Elites can still have it).','Abandoned Shipyard: Reinforce the hull now gives +5 max Hull (was +8).','Wormhole: flying through costs 6 Hull (was 8).','Derelict Freighter: waking the cryo pod costs 8 Hull (was 10).','Drifting Merchant: plating now sells for ¢31 (was ¢25).','Ace No Face reworked: each trick you win with an Ace gives a growing Mult (×1.5, ×2, ×2.5…) until you play a Jack, Queen or King.','Patient Gunner reworked: ×2 Mult whenever the aliens call trump and your team still wins the hand.','Last Stand reworked: at 40% Hull or less, ×1.5 Mult and 25% less Hull damage.','First Strike: each first-hand win pays ¢1 more than the last.','Transmutation: 1 Fuel now turns into ¢4 (was ¢3). ¢5 still buys 1 Fuel.']},
  {v:'0.38',t:'New card art',n:['All 24 cards, the Joker and the card back are new pixel art by our lead artist.','The deck now uses classic suits: ♦ Diamonds and ♥ Hearts (the red pair), ♣ Clubs and ♠ Spades (the black pair). They replace Suns, Comets, Moons and Planets everywhere, including crew rules (Diamond tolls, Heart gifts).','Once trump is called, trump cards turn gold, and the Bowers show R (Right) and L (Left).']},
- {v:'0.37',t:'New anomalies',n:['Anomalies now come in 3 kinds, each with its own map icon: Gamble (dice), Encounter (alien) and Salvage (wrench).','Gamble: Zero-G Card Den (bet ¢10 on one hand of Euchre), Shell Game (follow the cup for a Crew Mate, or get a card INKED), Monkee Dare (win a hand on a lone call next fight for a rare Crew Mate).','INKED cards score nothing the next time they show up in a hand your team wins (no Damage Points, no upgrade), then the ink washes off.','Encounter: Alien Embassy (next fight starts with the Truce bar half full, but your damage is ×0.66), Black Market (half-price rare Crew Mate, but you are WANTED: +1 modifier next fight), Stowaway, Bower Shrine (upgrade a Jack for Hull).','Salvage: Mirror Nebula (copy an upgrade onto its twin card), Salvage Exchange (move an upgrade or scrap it for full price), Firmware Update (make your partner bolder or more cautious for the rest of the galaxy).','Drifting Merchant: you can no longer sell Hull plating that would destroy your ship.']},
+ {v:'0.37',t:'New anomalies',n:['Anomalies now come in 3 kinds, each with its own map icon: Gamble (dice), Encounter (alien) and Salvage (wrench).','Gamble: Zero-G Card Den (bet ¢10 on one hand of Euchre), Shell Game (follow the cup for a Crew Mate, or get a card INKED), Monkee Dare (win a hand on a lone call next fight for a rare Crew Mate).','INKED cards are worth nothing the next time it would score for you (a trick your team wins, in a hand your team wins): no Damage Points, no card upgrade. That washes the ink off. Until then it stays inked, fight after fight.','Encounter: Alien Embassy (next fight starts with the Truce bar half full, but your damage is ×0.66), Black Market (half-price rare Crew Mate, but you are WANTED: +1 modifier next fight), Stowaway, Bower Shrine (upgrade a Jack for Hull).','Salvage: Mirror Nebula (copy an upgrade onto its twin card), Salvage Exchange (move an upgrade or scrap it for full price), Firmware Update (make your partner bolder or more cautious for the rest of the galaxy).','Drifting Merchant: you can no longer sell Hull plating that would destroy your ship.']},
  {v:'0.36',t:'Longer galaxies',n:['Each galaxy is now 7 steps long instead of 5.','Steps are mixed: after the first row of fights, every step offers a mix of Fights, Elites, Outposts and Anomalies, so the path you pick decides what you face.','Each galaxy has 1–2 Elites (never in the first two steps), and the step before the Boss always has an Outpost in the middle lane.','The top bar now shows where you are as Galaxy and Step (e.g. Galaxy 2 · Step 4 of 7). The daily scorecard shows how far you got the same way.']},
  {v:'0.35',t:'New alien art',n:['Five crews have new art from our lead artist: the Silent Monkees, The Assassins, the Robot Fleet, the Void Wraiths and the Space Elves.','The Rave Wizards, Star Pirates, Crystal Hive and Gravity Golems keep their old look until their new art is ready.','Aliens show full body on fight intros, Boss intel, the Codex and the title screen, and their faces at the table.']},
  {v:'0.34',t:'Overkill',n:['When your hand breaks the Shields, the game now waits for you to tap CONTINUE, so you can see everything that fired and your final score.','Fight reports show what your hand really scored, even past the Shields that were left (OVERKILL now shows up).','New Crew Mate, Overkill: when your hand breaks their Shields, +¢1 for every 25% you scored above the Shields left (up to ¢12).','Going alone pays off: win all 5 tricks alone (a LONE MARCH) for another +4 Mult on top of the march and alone bonuses.','Card upgrades now only trigger on cards you or your partner play (not ones you capture from the aliens).','Quantum is +2 Mult (was +3).','Regular fights in Galaxy 3 now come with 1 modifier.','When everyone passes twice and the dealer is forced to call trump, their bubble now says STUCK and the hand log marks the call as forced.','Turncoat Tech: Quantum cards now hit you for +2 Hull damage (was +3), matching the Quantum nerf.','Reward screens (after a fight, Boss or truce) no longer cover the top bar, so you can tap SHIP to check your build before you pick.','Skipping a reward now pays ¢5.','The Outpost no longer has its own YOUR SHIP button: use SHIP in the top bar.','Losing credits is now explained: each loss floats its reason (Plunder, Sun Toll, Toll Booth, Turncoat), the first one in a fight shows a note, tap Credits to see what you lost this fight, and the fight report lists it.','Truce you earn while bidding now counts before Hull damage: if it fills the bar on a hand you lose, the truce ends the fight and you take no damage. Exception: going alone and falling short costs the Hull damage first, then its truce counts.','The "Your strongest suit" hint no longer counts your hidden card (Haunting, Fog of War).','Every description now uses the same words for the same things (call trump, the pool, Bowers, Hull damage and more), and How to Play explains builds, capstones, the Cargo Hold and going alone.']},
