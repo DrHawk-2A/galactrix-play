@@ -1209,23 +1209,74 @@ function runReport(end){
     crew:R.crew.slice(),ship:R.ship.slice(),upgrades:R.deck.filter(c=>c.mod&&!c.joker).map(c=>n(c)+':'+c.mod),bonus:R.bonus,
     fights:(R.log||[]).slice(),picks:(R.picks||[]).slice(-60),lastHands:typeof hlogText==='function'?hlogText().slice(-6000):''};
 }
-async function sendRun(end){
-  const rep=runReport(end),txt=JSON.stringify(rep);
-  const m=modal(`<h3>SEND RUN TO DEV</h3><p class="dim">Sends this run's details to the developer: your perks, every fight, what you picked and your last few hands. Nothing else about you.</p>
-    <textarea id="srN" rows="3" maxlength="600" placeholder="Anything to add? (optional: what felt off, too easy, too hard...)" style="width:100%;font:16px/1.2 'VT323',monospace;background:#0b0b26;color:var(--ink);border:2px solid var(--line);padding:6px"></textarea>
+/* ============ v0.41 bug reports: note + save + run + hand log, sent to a relay that opens a GitHub Issue ============ */
+const BUG_URL=window.__BUG_URL||''; /* relay (Cloudflare Worker) address; empty = share sheet / copy only */
+async function packCode(o){
+  const raw=new TextEncoder().encode(JSON.stringify(o));let bytes=raw,z='J';
+  try{if(window.CompressionStream){bytes=new Uint8Array(await new Response(new Blob([raw]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer());z='Z'}}catch(e){bytes=raw;z='J'}
+  let b='';for(let k=0;k<bytes.length;k+=0x8000)b+=String.fromCharCode.apply(null,bytes.subarray(k,k+0x8000));
+  return 'GX1'+z+':'+btoa(b);
+}
+async function unpackCode(t){
+  t=(t||'').replace(/\s+/g,'');
+  if(t[0]==='{')return JSON.parse(t);
+  const m=t.match(/GX1([ZJ]):([A-Za-z0-9+/=]+)/);if(!m)throw new Error('not a report code');
+  const bin=atob(m[2]),u=new Uint8Array(bin.length);for(let k=0;k<bin.length;k++)u[k]=bin.charCodeAt(k);
+  const txt=m[1]==='Z'?await new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('gzip'))).text():new TextDecoder().decode(u);
+  return JSON.parse(txt);
+}
+function bugFacts(end){
+  const view=app.dataset.view||'',f={v:GAME_VER,at:new Date().toISOString(),screen:`${innerWidth}x${innerHeight}${document.body.classList.contains('land')?' landscape':' portrait'}${document.body.classList.contains('sa')?' · Home Screen':''}`,
+    view,ua:navigator.userAgent.slice(0,160)};
+  if(TUT)f.where='Tutorial';
+  else if(B&&R)f.where=`Fight: ${B.name||B.crew} (${B.kind}) · hand ${B.handNo||0} · Shields ${Math.round(B.sh)}/${B.max}`;
+  else if(R)f.where=`Run: galaxy ${R.pool} · step ${R.row+1}`;else f.where='Title / menus';
+  if(R&&!TUT)Object.assign(f,{seed:R.seed||null,end:end||'in progress',hull:R.hull+'/'+R.hullMax,credits:R.credits,fuel:R.fuel,crew:R.crew.join(', '),ship:R.ship.join(', ')});
+  return f;
+}
+async function bugReport(end){
+  const isRun=!!end,title=isRun?'SEND RUN TO DEV':'REPORT A BUG';
+  const m=modal(`<h3>${title}</h3><p class="dim">${isRun?'Sends this run to the developer':'Tell us what went wrong. We\'ll send it to the developer'} with your save, so they can load your exact game. Nothing else about you.</p>
+    <textarea id="srN" rows="4" maxlength="800" placeholder="${isRun?'Anything to add? What felt off, too easy, too hard...':'What happened? What did you expect?'}" style="width:100%;font:16px/1.2 'VT323',monospace;background:#0b0b26;color:var(--ink);border:2px solid var(--line);padding:6px"></textarea>
     <p class="dim" id="srS"></p><div class="ctr2"><button class="btn" id="srGo">SEND</button><button class="btn g" id="srX">CANCEL</button></div>`);
   m.classList.add('sendrun');
   const S=m.querySelector('#srS'),go=m.querySelector('#srGo');
   m.querySelector('#srX').onclick=()=>m.remove();
-  go.onclick=async()=>{go.disabled=true;rep.note=m.querySelector('#srN').value.trim().slice(0,600);S.textContent='Sending...';
+  setTimeout(()=>m.querySelector('#srN').focus(),60);
+  go.onclick=async()=>{
+    go.disabled=true;S.textContent='Packing...';
+    const note=m.querySelector('#srN').value.trim().slice(0,800),facts=bugFacts(end);
+    const full={kind:isRun?'run':'bug',note,facts,save:loadSave(),live:R&&!TUT?JSON.parse(JSON.stringify(R)):null,run:R&&!TUT?runReport(end):null,hands:hlogText().slice(-24000)};
+    let code='';try{code=await packCode(full)}catch(e){code=JSON.stringify(full)}
     let ok=false;
-    try{const db=window.claude&&window.claude.use?await Promise.race([window.claude.use('db'),new Promise(r=>setTimeout(()=>r(null),10000))]):null;
-      const user=db&&window.claude.use?await window.claude.use('user'):null;
-      if(db&&user){const id=await user.id();await db.collection('runs/'+id+'/r').doc(Date.now().toString(36)+Math.random().toString(36).slice(2,6)).set(rep);ok=true}}catch(e){ok=false}
-    if(ok){S.textContent='Sent. Thanks, partner!';go.textContent='SENT';sfx('coin');setTimeout(()=>m.remove(),1400);return}
-    /* no database here (signed out, or an old link): fall back to copying the report */
-    const t=JSON.stringify(rep);S.innerHTML='Couldn\'t send from here. Copy the report and paste it to the developer instead.';
-    go.disabled=false;go.textContent='COPY REPORT';go.onclick=()=>copyText(t).then(ok=>{go.textContent=ok?'COPIED':'COPY FAILED'});
+    if(BUG_URL){S.textContent='Sending...';
+      try{const ctl=new AbortController(),to=setTimeout(()=>ctl.abort(),15000);
+        const r=await fetch(BUG_URL,{method:'POST',headers:{'content-type':'text/plain'},body:JSON.stringify({kind:full.kind,note,facts,hands:full.hands.slice(-12000),code}),signal:ctl.signal});
+        clearTimeout(to);const j=await r.json().catch(()=>({}));ok=r.ok&&!!j.ok;
+        if(ok){S.innerHTML=`Sent${j.number?` as report #${j.number}`:''}. Thanks, partner!`;go.textContent='SENT';sfx('coin');setTimeout(()=>m.remove(),1800);return}}
+      catch(e){ok=false}}
+    /* fallback: phone share sheet with the report file, else copy */
+    const file=`galactrix-${full.kind}-${Date.now().toString(36)}.txt`,body=`Galactrix ${title} · v${GAME_VER}\n${note||'(no note)'}\n\n${Object.entries(facts).map(([k,v])=>k+': '+v).join('\n')}\n\nLOAD CODE:\n${code}\n`;
+    S.innerHTML=BUG_URL?'Couldn\'t reach the developer. Share or copy the report instead.':'Share or copy the report and send it to the developer.';
+    go.disabled=false;
+    const canFile=navigator.canShare&&(()=>{try{return navigator.canShare({files:[new File([body],file,{type:'text/plain'})]})}catch(e){return false}})();
+    if(canFile){go.textContent='SHARE REPORT';go.onclick=async()=>{try{await navigator.share({title:'Galactrix bug report',text:note||'Galactrix report',files:[new File([body],file,{type:'text/plain'})]});go.textContent='SHARED'}catch(e){}}}
+    else{go.textContent='COPY REPORT';go.onclick=()=>copyText(body).then(c=>{go.textContent=c?'COPIED':'COPY FAILED'})}
+  };
+}
+const sendRun=end=>bugReport(end||'in progress');
+addEventListener('hashchange',()=>{if(location.hash==='#load'&&!document.querySelector('#ldT'))devLoad()});
+/* dev: open the game with #load to paste a LOAD CODE and step into that player's save */
+function devLoad(){
+  const m=modal(`<h3>LOAD REPORT</h3><p class="dim">Paste a report's LOAD CODE. This replaces the save on this device.</p><textarea id="ldT" rows="6" style="width:100%;font:13px/1.1 monospace;background:#0b0b26;color:var(--ink);border:2px solid var(--line);padding:6px"></textarea><p class="dim" id="ldS"></p><div class="ctr2"><button class="btn" id="ldGo">LOAD</button><button class="btn g" id="ldX">CANCEL</button></div>`);
+  const S=m.querySelector('#ldS');m.querySelector('#ldX').onclick=()=>{m.remove();history.replaceState(null,'',location.pathname+location.search)};
+  m.querySelector('#ldGo').onclick=async()=>{
+    try{const rep=await unpackCode(m.querySelector('#ldT').value),sv=rep.save||(rep.live?{v:1,R:rep.live,pending:null,t:Date.now()}:null);
+      if(!sv||!sv.R)throw new Error('This report has no save in it (it was sent from the tutorial or the title screen).');
+      localStorage.setItem(SAVE_KEY,JSON.stringify(sv));window.__LOADED=rep;
+      S.textContent=`Loaded v${rep.facts&&rep.facts.v} report: ${rep.facts&&rep.facts.where||''}`;
+      history.replaceState(null,'',location.pathname+location.search);setTimeout(()=>{m.remove();showTitle()},900)}
+    catch(e){S.textContent='Could not load: '+e.message}
   };
 }
 function addCrew(id){return new Promise(res=>{
@@ -1612,7 +1663,7 @@ function showCrew(){
 /* back to the title screen mid-run: stop the battle loop; the save made on entering this stop is kept */
 function toTitle(){EPOCH++;if(B)B.halt=true;B=null;waitCard=null;document.querySelectorAll('.modal').forEach(x=>x.remove());R=null;showTitle()}
 function showMenu(){
-  const m=sheet(`<h3>MENU</h3>${R&&R.seed&&!TUT?`<p class="dim seedln">${seedLabel()}</p>`:''}<div class="menu"><button class="btn g" id="mHow">HOW TO PLAY</button><button class="btn g" id="mCdx">CODEX</button>${R?'<button class="btn g" id="mDeck">YOUR DECK</button>':''}<button class="btn g" id="mSpd">GAME SPEED: ${SPEED>1?'FAST':'NORMAL'}</button><button class="btn g" id="mSnd">SOUND: ${muted?'OFF':'ON'}</button><label class="vol pb">VOLUME<input type="range" id="mVol" min="0" max="100" step="5" value="${Math.round(VOL*100)}" aria-label="Volume"><output id="mVolT">${Math.round(VOL*100)}</output></label>${R?'<button class="btn g" id="mLog">REPORT A HAND</button><button class="btn g" id="mSend">SEND RUN TO DEV</button>':''}${R&&!TUT?'<button class="btn r" id="mTitle">RETURN TO TITLE</button>':''}${TUT?'<button class="btn r" id="mExit">EXIT TUTORIAL</button>':'<button class="btn g" id="mTut">TUTORIAL</button>'}</div>`);
+  const m=sheet(`<h3>MENU</h3>${R&&R.seed&&!TUT?`<p class="dim seedln">${seedLabel()}</p>`:''}<div class="menu"><button class="btn g" id="mHow">HOW TO PLAY</button><button class="btn g" id="mCdx">CODEX</button>${R?'<button class="btn g" id="mDeck">YOUR DECK</button>':''}<button class="btn g" id="mSpd">GAME SPEED: ${SPEED>1?'FAST':'NORMAL'}</button><button class="btn g" id="mSnd">SOUND: ${muted?'OFF':'ON'}</button><label class="vol pb">VOLUME<input type="range" id="mVol" min="0" max="100" step="5" value="${Math.round(VOL*100)}" aria-label="Volume"><output id="mVolT">${Math.round(VOL*100)}</output></label><button class="btn g" id="mBug">REPORT A BUG</button>${R&&!TUT?'<button class="btn r" id="mTitle">RETURN TO TITLE</button>':''}${TUT?'<button class="btn r" id="mExit">EXIT TUTORIAL</button>':'<button class="btn g" id="mTut">TUTORIAL</button>'}</div>`);
   if(TUT)m.querySelector('#mExit').onclick=()=>{m.remove();tutClean();showTitle()};
   if(!TUT)m.querySelector('#mTut').onclick=()=>{ /* v0.40.6: replay the tutorial from any menu */
     const go=()=>{EPOCH++;if(B)B.halt=true;B=null;waitCard=null;document.querySelectorAll('.modal').forEach(x=>x.remove());R=null;sfx('ok');startTutorial()};
@@ -1624,8 +1675,7 @@ function showMenu(){
   m.querySelector('#mHow').onclick=()=>{m.remove();showHelp()};
   m.querySelector('#mCdx').onclick=()=>{m.remove();showCodex()};
   if(R)m.querySelector('#mDeck').onclick=()=>{m.remove();showDeck()};
-  if(R)m.querySelector('#mLog').onclick=()=>{m.remove();showHandLog()};
-  if(m.querySelector('#mSend'))m.querySelector('#mSend').onclick=()=>{m.remove();sendRun()};
+  m.querySelector('#mBug').onclick=()=>{m.remove();bugReport()};
   m.querySelector('#mSpd').onclick=e=>{SPEED=SPEED>1?1:2.5;e.target.textContent='GAME SPEED: '+(SPEED>1?'FAST':'NORMAL')};
   m.querySelector('#mSnd').onclick=e=>{muted=!muted;applyVol();e.target.textContent='SOUND: '+(muted?'OFF':'ON')};
   {const v=m.querySelector('#mVol'),vt=m.querySelector('#mVolT');let lt=0;
@@ -1878,6 +1928,7 @@ function showTitle(){
   };
   if(s)$('#cont').onclick=()=>{sfx('ok');resumeRun(s)};
   $('#how').onclick=showHelp;
+  if(location.hash==='#load'&&!document.querySelector('#ldT'))devLoad();
 }
 function showHelp(){
   const m=modal(`<p class="dim">New to Euchre? Play the TUTORIAL from the title screen: a guided practice match.</p><h3>THE GOAL</h3><p>Fly through 3 galaxies (the Solar System, Andromeda, the Whirlpool) and finally the Black Hole. Each galaxy is a map of 7 steps that ends with a Boss; most steps are card fights against alien crews. Win a fight by breaking their <b>SHIELDS</b> (the blue bar) or by making a <b>TRUCE</b> (the pink bar). If your <b>HULL</b> (the bar at the top) reaches 0, the run is over.</p>
@@ -2390,11 +2441,6 @@ function hlogPlay(p,c,t,why){
 }
 function hlogTrick(t){const L=HLOG[HLOG.length-1];if(L)L.lines.push(`  → ${seatN(t.winner)} wins trick ${B.hand.tricks.length} with ${cid(t.winCard)}`)}
 function hlogText(){return `Galactrix v${GAME_VER} · hand log\n`+(HLOG.length?HLOG.map(L=>[L.head,'Dealt: '+L.dealt,...L.lines,L.flags.length?'FLAGS: '+L.flags.join(' / '):'Flags: none'].join('\n')).join('\n\n'):'No hands played yet.')}
-function showHandLog(){
-  const m=sheet(`<h3>REPORT A HAND</h3><p class="dim">Saw a strange play? Copy this and paste it to the developer. It covers your last ${Math.max(1,HLOG.length)} hand${HLOG.length===1?'':'s'}, every card held, and why each computer player chose its card.</p><textarea id="hlt" readonly rows="10" style="width:100%;font:15px/1.15 'VT323',monospace;background:#0b0b26;color:var(--ink);border:2px solid var(--line);padding:6px"></textarea><div class="ctr2"><button class="btn" id="hlc">COPY</button></div>`);
-  const ta=m.querySelector('#hlt');ta.value=hlogText();
-  m.querySelector('#hlc').onclick=async e=>{try{await navigator.clipboard.writeText(ta.value);e.target.textContent='COPIED'}catch(err){ta.focus();ta.select();e.target.textContent='SELECTED: COPY IT'}};
-}
 
 /* ---- one hand ---- */
 /* plays a hand; a truce reached mid-hand sets B.halt, the next sleep() throws HALT and the hand stops right there */
@@ -3607,10 +3653,11 @@ function showCodex(tab='crew'){
 }
 
 /* ============ PATCH NOTES (v0.23): player-facing changes, newest first. Add a block for every release. ============ */
-const GAME_VER='0.40.7';
+const GAME_VER='0.41.0';
 const PN_KEY='galactrix.seenver';
 const pnSeen=()=>{try{return localStorage.getItem(PN_KEY)===GAME_VER}catch(e){return true}};
 const PATCH=[
+ {v:'0.41.0',t:'Report a bug',n:['MENU › REPORT A BUG: describe what went wrong and send it. Your save goes with it, so the developer can load your exact game.','REPORT A HAND and SEND RUN TO DEV are now part of REPORT A BUG.']},
  {v:'0.40.7',t:'Trump buttons fixed',n:['Landscape: when you name a trump suit, each suit gets its own full-width button, with GO ALONE and PASS underneath. No more squashed labels.']},
  {v:'0.40.6',t:'Rusty Comet, redecorated',n:['The tutorial bar has new hand-drawn art.','Replay the tutorial any time from MENU › TUTORIAL. Your saved run waits for you.','Landscape tutorial: the practice score no longer overlaps itself.']},
  {v:'0.40.5',t:'New home',n:['Copied daily scorecards now link to the Home Screen version of the game.']},
@@ -3657,7 +3704,7 @@ function showPatchNotes(){
   m.querySelector('#mc').onclick=()=>m.remove();m.onclick=e=>{if(e.target===m)m.remove()};
   m.querySelector('#mc').focus({preventScroll:true});
 }
-window.__G={map:{gen:()=>{genMap();return R.map}},ev:{show:t=>showEvent(t),list:()=>EVENTS,kinds:AN_KIND,get shell(){return SHELL_W}},cnt:{seen:(s,x)=>seenCount(s,x),hold:(s,x)=>holdCount(s,x)},arch:{ARCH,ARCH_OF,count:()=>archCount(),ready:()=>readyCaps(),top:()=>topArch(),lean:(k,p)=>leanPick(k,p),rare:s=>rareCrew(s),CREW,SHIP,MODS},alien:{roll:(k,g,c)=>rollMods(k,g,c),boss:g=>bossCrew(g),tier:MOD_TIER},music:{start:()=>musicStart(),get MUS(){return MUS},bus:(ac,d)=>musicBus(ac,d),tick:(ac,b,st,t)=>mTick(ac,b,st,t),e8:MUSIC.e8},win:h=>winBattle(h),neg:{ev:(k,n,l)=>negEvent(k,n,l),flush:H=>negFlush(H)},parting:H=>partingShot(H),seed:{clean:cleanSeed,daily:dailySeed},forceRng:f=>{RNG_FIX=f},shop:()=>showShop(),fight:(nd,m)=>startBattle(nd,m),gainCrew:id=>gainCrew(id),useShip:i=>useShip(i),showMap:()=>showMap(),get R(){return R},get B(){return B},set speed(v){SPEED=v},fx:{truce:()=>fxTruce(),shields:()=>fxShields(),boom:()=>fxBoom()},ai:{o1:()=>aiOrder1(0).order,b2:st=>aiBid2(0,st).suit,play:()=>B.hand.hands[0].indexOf(aiPlay(0)),play2:()=>B.hand.hands[2].indexOf(aiPlay(2)),dbg:{score:H=>scoreHand(H,false),resolve:()=>resolveHand(),topTrump:(c,p)=>topTrump(c,p),aiPlay:p=>aiPlay(p),oddsHand:h=>oddsHand(h),hlogText:()=>hlogText()},disc:()=>B.hand.hands[0].indexOf(discardChoice(B.hand.hands[0],B.hand.trump))},ui:{loseCr:(n,k)=>loseCr(n,k),dcard:w=>dailyCard(w),send:e=>sendRun(e),report:e=>runReport(e),fuelCost:id=>fuelCost(SHIP_[id]),addMod:(c,m)=>addMod(c,m),upg:()=>upgCount(),sell:b=>showSell(b||(()=>{})),poolSwap:(t,s2,m,c)=>poolSwap(t,s2,m,c),house:()=>houseRules(),heal:n=>heal(n)},h:{cardChips,jokerLive,legal,power,winnerOf,isRight,isLeft,isBower,effSuit,lowVal,team,hs:handStrength}};
+window.__G={map:{gen:()=>{genMap();return R.map}},ev:{show:t=>showEvent(t),list:()=>EVENTS,kinds:AN_KIND,get shell(){return SHELL_W}},cnt:{seen:(s,x)=>seenCount(s,x),hold:(s,x)=>holdCount(s,x)},arch:{ARCH,ARCH_OF,count:()=>archCount(),ready:()=>readyCaps(),top:()=>topArch(),lean:(k,p)=>leanPick(k,p),rare:s=>rareCrew(s),CREW,SHIP,MODS},alien:{roll:(k,g,c)=>rollMods(k,g,c),boss:g=>bossCrew(g),tier:MOD_TIER},music:{start:()=>musicStart(),get MUS(){return MUS},bus:(ac,d)=>musicBus(ac,d),tick:(ac,b,st,t)=>mTick(ac,b,st,t),e8:MUSIC.e8},win:h=>winBattle(h),neg:{ev:(k,n,l)=>negEvent(k,n,l),flush:H=>negFlush(H)},parting:H=>partingShot(H),seed:{clean:cleanSeed,daily:dailySeed},forceRng:f=>{RNG_FIX=f},shop:()=>showShop(),fight:(nd,m)=>startBattle(nd,m),gainCrew:id=>gainCrew(id),useShip:i=>useShip(i),showMap:()=>showMap(),get R(){return R},get B(){return B},set speed(v){SPEED=v},fx:{truce:()=>fxTruce(),shields:()=>fxShields(),boom:()=>fxBoom()},ai:{o1:()=>aiOrder1(0).order,b2:st=>aiBid2(0,st).suit,play:()=>B.hand.hands[0].indexOf(aiPlay(0)),play2:()=>B.hand.hands[2].indexOf(aiPlay(2)),dbg:{score:H=>scoreHand(H,false),resolve:()=>resolveHand(),topTrump:(c,p)=>topTrump(c,p),aiPlay:p=>aiPlay(p),oddsHand:h=>oddsHand(h),hlogText:()=>hlogText()},disc:()=>B.hand.hands[0].indexOf(discardChoice(B.hand.hands[0],B.hand.trump))},bug:{open:e=>bugReport(e),pack:o=>packCode(o),unpack:t=>unpackCode(t),facts:e=>bugFacts(e),hlog:()=>hlogText()},ui:{loseCr:(n,k)=>loseCr(n,k),dcard:w=>dailyCard(w),send:e=>sendRun(e),report:e=>runReport(e),fuelCost:id=>fuelCost(SHIP_[id]),addMod:(c,m)=>addMod(c,m),upg:()=>upgCount(),sell:b=>showSell(b||(()=>{})),poolSwap:(t,s2,m,c)=>poolSwap(t,s2,m,c),house:()=>houseRules(),heal:n=>heal(n)},h:{cardChips,jokerLive,legal,power,winnerOf,isRight,isLeft,isBower,effSuit,lowVal,team,hs:handStrength}};
 showTitle();
 }
 </script>
