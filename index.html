@@ -269,18 +269,19 @@ body:not(.land) #sub{min-height:2.2em}
 .oscale{position:absolute;left:50%;top:50%;width:300px;height:150px;transform:translate(-50%,-50%) scale(.82)}
 .oship{position:absolute;inset:0;animation:obob 2.6s ease-in-out infinite}
 .oship i{position:absolute;display:block}
-.oflame{top:66px;height:22px;background:linear-gradient(90deg,transparent,#ff8a1e 40%,#ffd24a);animation:oflk .18s steps(2) infinite;transform-origin:right center}
+.oart{position:absolute;inset:0;width:100%;height:100%}
+.oflame{top:62px;height:32px;background:linear-gradient(90deg,transparent,#ff8a1e 40%,#ffd24a);animation:oflk .18s steps(2) infinite;transform-origin:right center}
 .oeng{left:20px;top:62px;width:24px;height:30px;background:#4a4a7a}
 .ofin{left:40px;width:40px;height:36px;background:#34347a}.ofin.t{top:20px;clip-path:polygon(0 0,100% 100%,0 100%)}.ofin.b{top:98px;clip-path:polygon(0 0,100% 0,0 100%)}
 .ohull{left:40px;top:50px;width:210px;height:56px;background:#8a8ac0;border-top:4px solid #b9b9e6;border-bottom:4px solid #5a5a8e}
 .onose{left:250px;top:50px;width:46px;height:64px;background:#8a8ac0;clip-path:polygon(0 0,100% 50%,0 100%)}
 .odent{width:14px;height:9px;background:#2a2a4a;transform:rotate(18deg)}
-.ocargo{position:absolute;left:84px;top:58px;width:36px;height:46px;background:#1a1a3a;box-shadow:inset 0 0 0 2px #5a5a8e;display:grid;place-items:center}
+.ocargo{position:absolute;left:62px;top:60px;width:36px;height:40px;background:#1a1a3a;box-shadow:inset 0 0 0 2px #5a5a8e;display:grid;place-items:center}
 .ocargo .card{filter:drop-shadow(0 0 4px #5fd3ff)}
-.owins{position:absolute;left:136px;top:57px;display:grid;grid-template-columns:repeat(3,22px);gap:4px}
+.owins{position:absolute;left:118px;top:56px;display:grid;grid-template-columns:repeat(3,22px);gap:4px}
 .oship .owin{position:static;width:22px;height:22px;background:#0a0a22;box-shadow:inset 0 0 0 2px #5fd3ff;display:grid;place-items:center}
 .owin img{width:16px;height:16px}
-.opods{position:absolute;left:60px;top:112px;display:flex;gap:6px;flex-wrap:wrap;width:200px}
+.opods{position:absolute;left:160px;top:112px;display:flex;gap:6px;flex-wrap:wrap;width:120px}
 .oship .opod{position:static;width:30px;height:22px;background:#4a4a7a;box-shadow:inset 0 0 0 2px #8a8ac0;display:grid;place-items:center}
 .oship .opod.new{box-shadow:inset 0 0 0 2px #ffd24a}
 .opod img{width:16px;height:16px}
@@ -2859,6 +2860,22 @@ const rareCrewPrice=id=>id==='benny'?60:RARE_PRICE.crew; /* v0.39: The Benny cos
 const PRICE_SCALE=1.2;
 /* v0.40 (owner): the Outpost has exactly 5 slots (Crew Mate, Ship Upgrade, Card Upgrade, Hull Repair, Fuel Cell).
    Your ship hovers beside the shop and shows what you buy: crew in the windows, upgrades as pods, the upgraded card in the cargo hatch. */
+/* v0.40.4: side-view ship (tester: "the front of a spaceship"): engines at the back, swept wings, cockpit canopy and nose cone at the front */
+const OSHIP_SVG=`<svg class="oart" viewBox="0 0 300 150" aria-hidden="true" shape-rendering="crispEdges">
+ <polygon points="84,52 156,52 122,10 96,10" fill="#34347a"/><polygon points="96,10 122,10 128,18 100,18" fill="#5f5fd0"/>
+ <polygon points="84,104 156,104 122,146 96,146" fill="#26265e"/><polygon points="96,146 122,146 126,140 98,140" fill="#ff5c8a"/>
+ <rect x="16" y="60" width="14" height="14" fill="#7a7ab0"/><rect x="16" y="82" width="14" height="14" fill="#7a7ab0"/>
+ <rect x="12" y="62" width="4" height="10" fill="#2a2a50"/><rect x="12" y="84" width="4" height="10" fill="#2a2a50"/>
+ <rect x="28" y="56" width="18" height="44" fill="#4a4a7a"/>
+ <polygon points="44,48 200,44 238,50 268,62 294,78 268,94 238,106 200,112 44,108" fill="#8e8ec8"/>
+ <polygon points="44,48 200,44 238,50 268,62 294,78 44,74" fill="#b0b0e4"/>
+ <polygon points="44,100 200,104 238,100 268,92 294,78 268,94 238,106 200,112 44,108" fill="#62629e"/>
+ <rect x="44" y="48" width="4" height="60" fill="#5a5a8e"/><rect x="198" y="46" width="3" height="64" fill="#7a7ab8"/>
+ <polygon points="204,46 218,32 246,30 264,42 272,60 242,54 204,50" fill="#5fd3ff"/>
+ <polygon points="218,36 240,34 252,42 224,42" fill="#d6f5ff"/><polygon points="242,54 272,60 268,62 238,56" fill="#2f7fb0"/>
+ <polygon points="276,66 294,78 276,90 284,78" fill="#ff8a1e"/><polygon points="286,74 294,78 286,82" fill="#ffd24a"/>
+ <rect x="52" y="54" width="22" height="3" fill="#ff5c8a"/><rect x="52" y="99" width="22" height="3" fill="#ff5c8a"/>
+</svg>`;
 function shipStage(fresh,msg){
   const pop=k=>fresh===k?' opop':'';
   const win=Array.from({length:CREW_MAX},(_,i)=>{const id=R.crew[i];return `<i class="owin${id&&fresh==='crew:'+id&&i===R.crew.lastIndexOf(id)?' opop':''}">${id?`<img class="px" src="${CREW_[id].img}" alt="${CREW_[id].n}">`:''}</i>`}).join('');
@@ -2866,8 +2883,8 @@ function shipStage(fresh,msg){
   const lm=R.deck[R.lastMod],up=lm&&lm.mod?lm:R.deck.slice().reverse().find(c=>c.mod&&!c.joker);
   const fw=Math.round(8+34*Math.min(1,R.fuel/Math.max(1,R.fuelMax||6)));
   return `<div class="ostage" aria-label="Your ship">${msg?`<div class="omsg">${msg}</div>`:''}<div class="oscale"><div class="oship">
-    <i class="oflame" style="width:${fw}px;left:${20-fw}px"></i><i class="oeng"></i><i class="ofin t"></i><i class="ofin b"></i><i class="ohull"></i><i class="onose"></i>
-    ${R.hull<R.hullMax*.75?'<i class="odent" style="left:70px;top:62px"></i><i class="odent" style="left:228px;top:90px"></i><i class="odent" style="left:150px;top:98px"></i>':''}
+    <i class="oflame" style="width:${fw}px;left:${16-fw}px"></i>${OSHIP_SVG}
+    ${R.hull<R.hullMax*.75?'<i class="odent" style="left:96px;top:56px"></i><i class="odent" style="left:206px;top:96px"></i><i class="odent" style="left:60px;top:92px"></i>':''}
     <div class="ocargo${pop('mod')}">${up?cardHTML(up,{w:24}):''}</div>
     <div class="owins">${win}</div>
     <div class="opods">${pods}</div>
@@ -3601,10 +3618,11 @@ function showCodex(tab='crew'){
 }
 
 /* ============ PATCH NOTES (v0.23): player-facing changes, newest first. Add a block for every release. ============ */
-const GAME_VER='0.40.3';
+const GAME_VER='0.40.4';
 const PN_KEY='galactrix.seenver';
 const pnSeen=()=>{try{return localStorage.getItem(PN_KEY)===GAME_VER}catch(e){return true}};
 const PATCH=[
+ {v:'0.40.4',t:'A proper spaceship',n:['Your ship at the Outpost has been redrawn: engines at the back, swept wings, a cockpit canopy and a nose cone up front.']},
  {v:'0.40.3',t:'Home Screen fix',n:['Playing from your Home Screen in portrait: the top bar no longer hides under the clock and battery.']},
  {v:'0.40.2',t:'Landscape, tidied up',n:['Landscape fight screen lined up: your prompt and buttons on the left, the table and your hand in the middle, the alien on the right.','No more scrolling in landscape: the Outpost, events, partner pick, fight report, rules, menu, ship and sell screens all fit on one screen.','The Outpost shows its three big slots side by side, with Repair, Fuel and the buttons underneath.']},
  {v:'0.40.1',t:'Landscape fixes',n:['The title screen fits in landscape: art on the left, your run and the menu on the right.','In the Claude app, the game keeps its buttons clear of the app\'s own buttons in the top corners.','Smaller text on event screens in landscape.']},
