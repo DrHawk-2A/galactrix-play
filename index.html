@@ -722,6 +722,137 @@ body.tut-pts .tutpts{display:flex;justify-content:space-between;align-items:cent
 .land #ts .trow b{font-size:16px}
 .land #ts{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;padding:2px 10px;min-width:0;overflow:hidden}.land #ts .lbl{display:none}.land #ts .trow{width:100%}
 .land #ts .tpips i{width:11px;height:11px}
+
+/* ===== v0.40.2 landscape pass: tidy battle grid, no scrolling on game screens ===== */
+.evw{display:contents}.evl,.evr{display:contents}
+.land #app.battle{grid-template-columns:clamp(150px,20vw,210px) minmax(0,1fr) clamp(104px,14vw,150px) clamp(170px,21vw,230px);
+  grid-template-rows:auto minmax(0,1fr) auto;grid-template-areas:"top top ts left" "dock table table left" "dock hand hand left";gap:6px 8px}
+.land #dock{grid-area:dock;align-self:stretch;justify-content:center;max-height:none;overflow:hidden;z-index:6}
+.land #dock.box{padding:8px 10px;gap:6px}
+.land #dock .dhead{justify-content:center}
+.land #msg{font-size:17px;line-height:1.1}
+.land #sub{font-size:15px;line-height:1.15;min-height:0}
+.land #actrow .btn{min-height:38px;margin:3px 0;font-size:10px}
+.land #table{grid-area:table}
+.land #hand{grid-area:hand;justify-content:center;padding:2px 0 0}
+.land .felt{left:50%;transform:translateX(-50%);top:34px;bottom:2px;width:min(340px,56%)}
+.land #center{top:40px;bottom:6px;width:min(220px,40%)}
+.land .seat.top{top:0}
+.land .seat.left{left:2%;top:46%;transform:translateY(-50%)}
+.land .seat.right{right:2%;top:46%;transform:translateY(-50%)}
+.land .seat .av{width:40px;height:40px}
+.land #ts{padding:3px 8px}
+.land #ts .trow b{font-size:15px;gap:4px}.land #ts .trow b img{width:16px}
+.land #foe{padding:8px 10px;gap:3px;justify-content:flex-start}
+.land #foe .fhead{gap:8px}
+.land #foe .fhead b{font-size:9px;line-height:1.5}
+.land #foe .fhead small{font-size:15px}
+.land #foe .fhead img.por{width:36px;height:36px}
+.land #foe .fhead em{padding:4px 0;font-size:16px;margin-top:2px}
+.land #foe .want,.land #foe .mods{font-size:15px}
+/* screens */
+.land .scr{overflow:hidden;display:flex;flex-direction:column;min-height:0;padding:0 2px}
+.land .scr h2{font-size:11px;margin:0 0 4px}
+.land .scr>p{font-size:16px;margin:2px 0 6px}
+.land .opts{grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px;margin:4px 2px;align-items:stretch}
+.land .opt{padding:8px 10px;font-size:16px;line-height:1.12;margin:0}
+.land .opt b{font-size:9px}
+.land .opt>img.px{width:32px;height:32px}
+.land .ptopt em{font-size:15px}
+.land .ptopt>img{width:36px;height:36px}
+.land .scr>div:last-child .btn,.land .scr>.btn{min-height:40px;margin:4px}
+/* events: story on the left, choices on the right */
+.land .evw{display:grid;grid-template-columns:minmax(0,38%) minmax(0,1fr);gap:16px;align-items:center;flex:1;min-height:0;text-align:left}
+.land .evl{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px}
+.land .evl p{font-size:17px;margin:0}
+.land .evl .evk{font-size:9px}
+.land .evr{display:flex;flex-direction:column;justify-content:center;gap:6px}
+.land .evr .opts{grid-template-columns:1fr;margin:0}
+.land .evimg{width:52px;height:auto}
+/* Outpost: everything on one screen */
+.land .outpost{gap:8px}
+.land .oshop{width:min(440px,54%);overflow:hidden;gap:4px;justify-content:space-between}
+.land .oshop .opts{grid-template-columns:1fr;gap:4px;margin:0}
+.land .oshop .opt{padding:4px 8px;gap:0 8px;font-size:14px;line-height:1.08}
+.land .oshop .opt img.px{width:26px;height:26px}
+.land .oshop .opt .card{max-width:26px}
+.land .oshop .opt span{font-size:14px}
+.land .oshop .obtns .btn{min-height:34px;margin:2px;padding:6px 10px}
+.land .scr:has(.outpost)>h2{display:none}
+/* modals: wider, flowing into columns instead of scrolling */
+.land .modal{padding:6px}
+.land .mbody{max-width:min(94vw,820px);max-height:calc(100dvh - 12px);padding:10px 16px;font-size:16px}
+.land .mbody h3{font-size:11px;margin:4px 0}
+.land .mbody p{margin:3px 0}
+.land .bintel,.land .frep,.land #sellv{column-count:2;column-gap:22px}
+.land .bintel>*,.land .frep>*,.land #sellv>*{break-inside:avoid}
+.land .bintel .ctr2,.land .frep .ctr2{column-span:none}
+.land .frep .frhero{margin:4px 0}
+.land #sellv .opts{grid-template-columns:1fr}
+.land .mbody.introcard{max-width:min(94vw,820px);grid-template-columns:200px 1fr;font-size:15px;line-height:1.15}
+.land .mbody.introcard>div:last-child{column-count:2;column-gap:20px}
+.land .mbody.introcard>div:last-child>*{break-inside:avoid}
+.land .mbody.introcard h3{font-size:10px}
+.land .menu{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.land .menu .btn,.land .menu .vol{margin:0;min-height:40px}
+.land .mbody .ctr2 .btn{min-height:38px}
+
+.land .mbody.introcard .introL .ctr2{display:flex;flex-direction:column;align-items:stretch;gap:6px}
+.land .mbody.introcard .introL .ctr2 .btn{margin:0;width:100%;min-height:38px;font-size:9px;padding:8px 6px}
+.land #dock.box{padding:6px 8px;gap:4px}
+.land #msg{font-size:16px}.land #sub{font-size:14px}
+.land #actrow .btn{min-height:34px;margin:2px 0;padding:6px 6px}
+.land .oshop{width:min(560px,64%);display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:5px}
+.land .oshop .opts{display:contents}
+.land .oshop .opt{align-content:start;grid-template-columns:auto 1fr}
+.land .oshop .obtns{display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:2px}
+.land .oshop .obtns .btn{flex:1 1 40%;margin:0}
+.land #shipv{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:20px;align-items:start}
+.land #shipv>*{grid-column:2}
+.land #shipv>.shipmap{grid-column:1;grid-row:1 / span 8;height:min(72vh,300px);margin:0}
+
+.land .mbody.introcard .ctr2{display:flex;flex-direction:column;align-items:stretch;gap:6px;margin-top:6px}
+.land .mbody.introcard .ctr2 .btn{margin:0;width:100%;min-height:36px;font-size:9px;padding:8px 6px}
+.land #dock .tbtn{min-height:30px;padding:3px 8px}
+.land #dock .dhead:empty{display:none}
+.land .opts:has(.ptopt){grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:760px){
+ .land .opt{font-size:14px;padding:6px 8px}.land .ptopt em{font-size:14px}.land .scr>p{font-size:15px}
+ .land .oshop{width:74%;gap:4px}.land .oscale{transform:translate(-50%,-50%) scale(.55)}
+ .land .oshop .opt,.land .oshop .opt span{font-size:13px;line-height:1.05}.land .oshop .opt{padding:3px 6px}
+ .land .frep .frhero{padding:4px}.land .frep .frhero b{font-size:26px}.land .frgrid .frrow{padding:3px 6px}
+ .land .mbody{font-size:15px;padding:8px 12px}
+}
+
+.land .ptopt{grid-template-columns:1fr;justify-items:start}
+.land .ptopt>img{grid-row:auto}
+.land .ptopt span,.land .ptopt b{grid-column:1}
+.land .oshop{grid-auto-rows:auto}
+@media (max-width:760px){.land .ptopt{font-size:13px}.land .ptopt em{font-size:13px}.land .ptopt>img{width:28px;height:28px}
+ .land .frrow small{display:none}.land .frrow b{font-size:18px}.land .frep .frprog{font-size:14px;margin:2px 0}}
+
+@media (max-width:760px){
+ .land #app.battle{grid-template-columns:clamp(140px,20vw,210px) minmax(0,1fr) 96px clamp(160px,21vw,230px)}
+ .land #top .hullstat{min-width:84px}.land #top .bar>span{font-size:13px}
+ .land #top .tbtn{padding:0 6px;min-width:0}.land #top .stat{gap:3px}
+ .land .oshop .opt{padding:2px 6px}.land .oshop{gap:3px}
+}
+
+/* Outpost: the three big slots side by side, Repair / Fuel / buttons underneath */
+.land .oshop{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:minmax(0,1fr) auto;width:min(600px,66%)}
+.land .oshop .opt{grid-template-columns:1fr;align-content:start;justify-items:start}
+.land .oshop .opt>img.px,.land .oshop .opt>.card{grid-row:auto}
+.land .oshop .opt b,.land .oshop .opt span{grid-column:1}
+.land .oshop .opt:nth-child(n+4){align-content:center}
+/* Sell: names and prices only, in a grid */
+.land #sellv{column-count:auto;display:grid;grid-template-columns:minmax(150px,26%) minmax(0,1fr);gap:4px 16px;align-items:start}
+.land #sellv>*{grid-column:1}
+.land #sellv>.opts{grid-column:2;grid-row:1 / span 4;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:4px}
+.land #sellv .opt{padding:4px 6px}
+.land #sellv .opt>span{font-size:0;line-height:0}.land #sellv .opt>span .pr{font-size:15px;line-height:1.2}
+.land #sellv .opt>img.px{width:24px;height:24px}
+@media (max-width:760px){.land .oshop{width:74%}.land .mbody.introcard{font-size:14px}.land .mbody.introcard h3{margin:2px 0}}
+.land .frep .frhero{padding:6px 8px;margin:2px 0}.land .frep .frhero b{font-size:30px}.land .frgrid .frrow{padding:4px 8px}
 </style>
 </head>
 <body>
@@ -2079,7 +2210,7 @@ function renderSeats(){
 function turn(p){document.querySelectorAll('.seat').forEach(s=>s.classList.toggle('turn',s.id==='seat'+p));app.classList.toggle('myturn',p===0)}
 function renderHand(){
   const H=B.hand,h=H.shown?H.hands[0].slice(0,H.shown[0]):H.hands[0],six=h.length>5,lg=waitCard&&waitCard.mode==='play'?waitCard.legal:null;
-  const avail=($('#hand').clientWidth||320)-6,cw=Math.max(40,Math.min(isLand()?Math.max(56,Math.min(84,Math.floor(innerHeight*.16))):56,Math.floor(avail/h.length)-10));
+  const avail=($('#hand').clientWidth||320)-6,cw=Math.max(40,Math.min(isLand()?Math.max(50,Math.min(84,Math.floor(innerHeight*.155))):56,Math.floor(avail/h.length)-10));
   $('#hand').innerHTML=h.map((c,i)=>cardHTML(c,{i,tab:1,w:cw,hide:c===H.obscured,cls:(c.id===H.revealed?'flip ':'')+(B.tutLock?(c.id===B.tutLock?'legal tut-hi':'illegal'):B.pick?'legal':waitCard?(lg?(lg.includes(c)?'legal':'illegal'):'legal'):'')})).join('');
 }
 function renderTrick(win){
@@ -2946,7 +3077,7 @@ function showEvent(force){
   const all=EVENTS.filter(e=>!g||e.g===g),pool=all.filter(e=>!e.can||e.can());
   const ev=force?EVENTS.find(e=>e.t===force):pick(pool.length?pool:all),K=AN_KIND[ev.g];
   const d=ev.d.replace('{P}',PT().n);
-  screen(ev.t,`<p class="evk">${K.n}</p><img class="px evimg" src="${ev.img?ev.img():SPR.anomaly}" alt=""><p>${d}</p><div class="opts">${ev.o.map((o,i)=>{const ok=!o.ok||o.ok();return `<button class="opt pb" data-i="${i}" style="grid-template-columns:1fr"${ok?'':' disabled'}><b>${o.l}</b><span style="grid-column:1">${o.e}${ok?'':` <i>(${o.no||'can\'t afford'})</i>`}</span></button>`}).join('')}</div>${canBack()?backBtn('gb'):''}`);
+  screen(ev.t,`<div class="evw"><div class="evl"><p class="evk">${K.n}</p><img class="px evimg" src="${ev.img?ev.img():SPR.anomaly}" alt=""><p>${d}</p></div><div class="evr"><div class="opts">${ev.o.map((o,i)=>{const ok=!o.ok||o.ok();return `<button class="opt pb" data-i="${i}" style="grid-template-columns:1fr"${ok?'':' disabled'}><b>${o.l}</b><span style="grid-column:1">${o.e}${ok?'':` <i>(${o.no||'can\'t afford'})</i>`}</span></button>`}).join('')}</div>${canBack()?backBtn('gb'):''}</div></div>`);
   if($('#gb'))$('#gb').onclick=goBack;
   app.querySelectorAll('.opt:not([disabled])').forEach(b=>b.onclick=async()=>{
     delete R.back;app.querySelectorAll('.opt').forEach(x=>x.disabled=true);
@@ -3466,10 +3597,11 @@ function showCodex(tab='crew'){
 }
 
 /* ============ PATCH NOTES (v0.23): player-facing changes, newest first. Add a block for every release. ============ */
-const GAME_VER='0.40.1';
+const GAME_VER='0.40.2';
 const PN_KEY='galactrix.seenver';
 const pnSeen=()=>{try{return localStorage.getItem(PN_KEY)===GAME_VER}catch(e){return true}};
 const PATCH=[
+ {v:'0.40.2',t:'Landscape, tidied up',n:['Landscape fight screen lined up: your prompt and buttons on the left, the table and your hand in the middle, the alien on the right.','No more scrolling in landscape: the Outpost, events, partner pick, fight report, rules, menu, ship and sell screens all fit on one screen.','The Outpost shows its three big slots side by side, with Repair, Fuel and the buttons underneath.']},
  {v:'0.40.1',t:'Landscape fixes',n:['The title screen fits in landscape: art on the left, your run and the menu on the right.','In the Claude app, the game keeps its buttons clear of the app\'s own buttons in the top corners.','Smaller text on event screens in landscape.']},
  {v:'0.40',t:'Landscape, a new map and a new Outpost',n:['Landscape mode: turn your phone sideways. Your ship is along the top, the alien on the right, your hand along the bottom. Portrait still works.','New map: 4 lanes. Each stop links to only 1 or 2 stops on the next step, so your route matters. Riskier lanes have more Elites and Chance stops, and an Elite is followed by a reward.','Map stops: Fight, Elite, Outpost, Chance (was Gamble), Salvage and Encounter.','New anomalies: Lucky Star Slots and Asteroid Shortcut (Chance); Spell Swap, Jam the Hive and The Contract (Encounter).','The Outpost now has 5 slots: a Crew Mate, a Ship Upgrade, a Card Upgrade, Hull Repair and a Fuel Cell. Your ship hovers beside the shop and shows what you buy.','Supply Line now makes your first reroll at every Outpost free (Outposts no longer stock extra slots).']},
  {v:'0.39',t:'Balance pass',n:["Captain's Chair: you now deal every other hand instead of every hand.",'Sixth Card: you get the sixth card only on hands your team deals.','The Benny now costs 50% more at the Outpost and the Black Market.','Turncoat Tech no longer appears on Galaxy 1 and 2 Bosses (Elites can still have it).','Abandoned Shipyard: Reinforce the hull now gives +5 max Hull (was +8).','Wormhole: flying through costs 6 Hull (was 8).','Derelict Freighter: waking the cryo pod costs 8 Hull (was 10).','Drifting Merchant: plating now sells for ¢31 (was ¢25).','Ace No Face reworked: each trick you win with an Ace gives a growing Mult (×1.5, ×2, ×2.5…) until you play a Jack, Queen or King.','Patient Gunner reworked: ×2 Mult whenever the aliens call trump and your team still wins the hand.','Last Stand reworked: at 40% Hull or less, ×1.5 Mult and 25% less Hull damage.','First Strike: each first-hand win pays ¢1 more than the last.','Transmutation: 1 Fuel now turns into ¢4 (was ¢3). ¢5 still buys 1 Fuel.']},
