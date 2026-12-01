@@ -853,6 +853,10 @@ body.tut-pts .tutpts{display:flex;justify-content:space-between;align-items:cent
 .land #sellv .opt>img.px{width:24px;height:24px}
 @media (max-width:760px){.land .oshop{width:74%}.land .mbody.introcard{font-size:14px}.land .mbody.introcard h3{margin:2px 0}}
 .land .frep .frhero{padding:6px 8px;margin:2px 0}.land .frep .frhero b{font-size:30px}.land .frgrid .frrow{padding:4px 8px}
+
+/* v0.40.3 Home Screen app in portrait: keep clear of the status bar (clock, battery) and the home bar */
+body.sa:not(.land) #app{padding-top:calc(env(safe-area-inset-top) + 6px);padding-bottom:max(8px,env(safe-area-inset-bottom))}
+body.sa .modal{padding-top:max(16px,calc(env(safe-area-inset-top) + 6px));padding-bottom:max(16px,env(safe-area-inset-bottom))}
 </style>
 </head>
 <body>
@@ -3597,10 +3601,11 @@ function showCodex(tab='crew'){
 }
 
 /* ============ PATCH NOTES (v0.23): player-facing changes, newest first. Add a block for every release. ============ */
-const GAME_VER='0.40.2';
+const GAME_VER='0.40.3';
 const PN_KEY='galactrix.seenver';
 const pnSeen=()=>{try{return localStorage.getItem(PN_KEY)===GAME_VER}catch(e){return true}};
 const PATCH=[
+ {v:'0.40.3',t:'Home Screen fix',n:['Playing from your Home Screen in portrait: the top bar no longer hides under the clock and battery.']},
  {v:'0.40.2',t:'Landscape, tidied up',n:['Landscape fight screen lined up: your prompt and buttons on the left, the table and your hand in the middle, the alien on the right.','No more scrolling in landscape: the Outpost, events, partner pick, fight report, rules, menu, ship and sell screens all fit on one screen.','The Outpost shows its three big slots side by side, with Repair, Fuel and the buttons underneath.']},
  {v:'0.40.1',t:'Landscape fixes',n:['The title screen fits in landscape: art on the left, your run and the menu on the right.','In the Claude app, the game keeps its buttons clear of the app\'s own buttons in the top corners.','Smaller text on event screens in landscape.']},
  {v:'0.40',t:'Landscape, a new map and a new Outpost',n:['Landscape mode: turn your phone sideways. Your ship is along the top, the alien on the right, your hand along the bottom. Portrait still works.','New map: 4 lanes. Each stop links to only 1 or 2 stops on the next step, so your route matters. Riskier lanes have more Elites and Chance stops, and an Elite is followed by a reward.','Map stops: Fight, Elite, Outpost, Chance (was Gamble), Salvage and Encounter.','New anomalies: Lucky Star Slots and Asteroid Shortcut (Chance); Spell Swap, Jam the Hive and The Contract (Encounter).','The Outpost now has 5 slots: a Crew Mate, a Ship Upgrade, a Card Upgrade, Hull Repair and a Fuel Cell. Your ship hovers beside the shop and shows what you buy.','Supply Line now makes your first reroll at every Outpost free (Outposts no longer stock extra slots).']},
