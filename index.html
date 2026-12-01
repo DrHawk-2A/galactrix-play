@@ -872,6 +872,19 @@ body.sa .modal{padding-top:max(16px,calc(env(safe-area-inset-top) + 6px));paddin
 @keyframes oglow{0%{box-shadow:0 0 0 0 var(--gold)}40%{box-shadow:0 0 0 4px var(--gold)}100%{box-shadow:0 0 0 0 transparent}}
 .menu .mnote{margin:2px 0 4px;font-size:16px;text-align:center;grid-column:1/-1}
 .land .frgrid:has(.frrow:nth-child(7)){grid-template-columns:repeat(3,minmax(0,1fr))} /* 7+ report tiles: 3 across so it fits without scrolling */
+/* v0.42.2: card pick lists (Salvage Exchange, Mirror Nebula...) fit landscape: compact tiles, list scrolls only if it must, LEAVE stays visible */
+.land .cpick{grid-template-columns:repeat(auto-fill,minmax(106px,1fr));gap:4px;overflow-y:auto;min-height:0;flex:1 1 auto;align-content:start}
+.land .cpick .opt{padding:3px 4px;min-height:0}
+.land .cpick .cl b{font-size:9px;line-height:1.3}
+.land .cpick .cl>span{min-width:0}
+.land .cpick .card{--w:26px!important}
+.land .cpick .cl{gap:4px}
+.land .scr:has(.cpick)>#sk{flex:none;margin-top:6px}
+/* v0.42.2: House Rules shows your hand */
+.modal.house .hhand{gap:4px;flex-wrap:nowrap}
+.land .modal.house .hgrp{display:flex;gap:18px;justify-content:center;align-items:flex-start}
+.land .modal.house .hgrp>div{flex:none;text-align:center}
+.land .modal.house .hgrp>div:nth-child(2){max-width:200px}
 </style>
 </head>
 <body>
@@ -1883,8 +1896,9 @@ function poolSwap(title,sub,max,can=()=>true){return new Promise(res=>{
 /* v0.30 House Rules: as dealer, trade the face-up card for a pool card before bidding */
 function houseRules(){return new Promise(res=>{
   const H=B.hand,m=modal(`<h3>HOUSE RULES</h3><p class="dim">You're dealing. Swap the face-up card for a pool card, or keep it.</p>
-   <p class="dim">Face-up card</p><div class="row">${cardHTML(H.up,{w:44})}</div>
-   <p class="dim">Pool: tap one to make it the face-up card</p><div class="row">${H.kitty.map((c,i)=>`<button class="tkc" data-pp="${i}">${cardHTML(c,{w:44})}</button>`).join('')}</div>
+   <div class="hgrp"><div><p class="dim">Face-up card</p><div class="row">${cardHTML(H.up,{w:44})}</div></div>
+   <div><p class="dim">Pool: tap one to make it the face-up card</p><div class="row">${H.kitty.map((c,i)=>`<button class="tkc" data-pp="${i}">${cardHTML(c,{w:44})}</button>`).join('')}</div></div>
+   <div><p class="dim">Your hand</p><div class="row hhand">${H.hands[0].map(c=>cardHTML(c,{w:34})).join('')}</div></div></div>
    <div class="ctr2"><button class="btn g" id="mc">KEEP IT</button></div>`);
   m.classList.add('house');
   m.querySelectorAll('[data-pp]').forEach(b=>b.onclick=()=>{const k=+b.dataset.pp,o=H.up;H.up=H.kitty[k];H.kitty[k]=o;m.remove();showUp(true);sfx('card');crewCall('house','SWAPPED');setMsg(`House Rules: the ${cardName(H.up)} is face up.`);res(true)});
@@ -3053,7 +3067,7 @@ const mirrorable=()=>R.deck.filter(c=>c.mod&&!c.joker&&twinOf(c)&&!twinOf(c).mod
 const upgraded=()=>R.deck.filter(c=>c.mod&&!c.joker);
 /* a screen of .opt choices that resolves with the picked index (or -1 for the last "leave" button) */
 function choosePick(title,body,items,leave='LEAVE'){return new Promise(res=>{
-  screen(title,`${body}<div class="opts">${items.map((h,i)=>`<button class="opt pb" data-i="${i}" style="grid-template-columns:1fr">${h}</button>`).join('')}</div><button class="btn g" id="sk">${leave}</button>`);
+  screen(title,`${body}<div class="opts cpick">${items.map((h,i)=>`<button class="opt pb" data-i="${i}" style="grid-template-columns:1fr">${h}</button>`).join('')}</div><button class="btn g" id="sk">${leave}</button>`);
   app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{sfx('ok');res(+b.dataset.i)});$('#sk').onclick=()=>res(-1);
 })}
 const cardLine=(c,extra='')=>`<span class="cl">${cardHTML(c,{w:34})}<span><b>${cardName(c)}</b>${c.mod?` · ${MODS[c.mod].name}`:''}${extra}</span></span>`;
@@ -3695,10 +3709,11 @@ function showCodex(tab='crew'){
 }
 
 /* ============ PATCH NOTES (v0.23): player-facing changes, newest first. Add a block for every release. ============ */
-const GAME_VER='0.42.1';
+const GAME_VER='0.42.2';
 const PN_KEY='galactrix.seenver';
 const pnSeen=()=>{try{return localStorage.getItem(PN_KEY)===GAME_VER}catch(e){return true}};
 const PATCH=[
+ {v:'0.42.2',t:'Bug fixes',n:['Salvage Exchange and other card pick lists now fit a landscape screen.','House Rules shows your hand while you choose the face-up card.']},
  {v:'0.42.1',t:'Trash talk',n:['Whoever wins a trick now says something. Your partner has its own voice, and every alien crew talks (or thumps) in character.']},
  {v:'0.42.0',t:'Tester fixes',n:['The star map now has 3 lanes: one risky, one safe, one mixed. Each stop has a colored tile: Fight red, Elite purple, Boss deep red, Outpost gold, Chance pink, Salvage green, Encounter cyan.','Outposts show your ship like the SHIP screen. What you buy lands in its seat, hardpoint or cargo hold.','MENU now has GAMEPLAY and AUDIO pages. New in GAMEPLAY: auto-play your last card, and auto-play when only one card is legal (both off by default).','When a modifier stops you from calling trump, you pass automatically with a short note.','Clearer ink rules: an inked card scores nothing the next time it would score, then the ink washes off.','Landscape fixes: the Shell Game shows its cups, Outpost cards are no longer squished, and the table keeps its size when your hand is empty.','Cards no longer have a thin dark ring around their art.']},
  {v:'0.41.0',t:'Report a bug',n:['MENU › REPORT A BUG: describe what went wrong and send it. Your save goes with it, so the developer can load your exact game.','REPORT A HAND and SEND RUN TO DEV are now part of REPORT A BUG.']},
