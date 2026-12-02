@@ -918,6 +918,21 @@ body.incoming .hullstat .bar{animation:incoming .38s steps(2) infinite}
 #jlab .jdemo{display:flex;align-items:center;gap:12px;margin:8px 0}#jlab .jdemo .bar{flex:1}#jlab #jlN{font:14px 'Press Start 2P',monospace;color:var(--gold);min-width:70px}
 #jlab .jgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:4px;margin-top:6px}#jlab .jgrid .btn{font-size:9px;padding:8px 4px}
 body:not(.land) #sub .tip{position:absolute;left:8px;right:8px;bottom:6px;margin:0;font-size:15px;line-height:1.15}
+.sx.capglow{box-shadow:0 0 0 2px var(--cg),0 0 10px 2px var(--cg);animation:capglow 1.8s ease-in-out infinite}
+@keyframes capglow{50%{box-shadow:0 0 0 2px var(--cg),0 0 18px 5px var(--cg)}}
+.capnote{display:block;margin-top:6px;color:#fff6c0;font-style:normal}
+p.capnote{font-size:.95em;margin:4px 0 0}
+@media (prefers-reduced-motion:reduce){.sx.capglow{animation:none}}
+/* v0.44: Boss and Elite rewards now often have 4 options; in landscape show 4 as a 2x2 grid so the long perk texts fit without scrolling */
+.land .opts:has(>.opt:nth-child(4):last-child){grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.land .opts:has(>.opt:nth-child(4):last-child) .opt{padding-top:6px;padding-bottom:6px}
+.land .opts:has(>.opt:nth-child(4):last-child) .opt span{font-size:14px;line-height:1.05}
+.land .opts:has(>.opt:nth-child(4):last-child) .opt b i{display:inline;margin-left:6px}
+.land .opts:has(>.opt:nth-child(4):last-child) .opt>img.px{width:26px;height:26px}
+@media (max-width:720px){.land .opts:has(>.opt:nth-child(4):last-child) .opt span{font-size:13px}.land .scr:has(.opts>.opt:nth-child(4):last-child) p.dim{margin:0 0 2px}.land .scr:has(.opts>.opt:nth-child(4):last-child) h2{margin-bottom:0}}
+body.trucefx::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:86;box-shadow:inset 0 0 0 4px #ff7ad9,inset 0 0 36px 8px rgba(255,122,217,.55);animation:trucefx .9s ease-out forwards}
+@keyframes trucefx{0%{opacity:0}15%{opacity:1}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){body.trucefx::before{animation:none;opacity:.8}}
 /* ===== v0.43 juice ===== */
 .bar>b.gh{position:absolute;inset:0 auto 0 0;width:0;background:#fff;opacity:.55;transition:width .55s ease-in .3s}
 #pxfx{position:fixed;left:0;top:0;width:100vw;height:100vh;pointer-events:none;z-index:85;image-rendering:pixelated}
@@ -1149,12 +1164,16 @@ const isLeft=(c,tr)=>!!tr&&c.rank==='J'&&c.suit===SUITS[tr].mate;
 const isBower=(c,tr)=>isRight(c,tr)||isLeft(c,tr);
 /* v0.30 The Benny: the Joker is live only on hands your team calls trump (or before anyone has) */
 const jokerLive=()=>{const H=typeof B!=='undefined'&&B&&B.hand;return !H||H.maker==null||team(H.maker)===0};
-const deadJoker=c=>!!c.joker&&!jokerLive();
-const effSuit=(c,tr)=>c.joker?(jokerLive()?(tr||'X'):'X'):isLeft(c,tr)?tr:c.suit;
+const deadJoker=c=>!!c.joker&&(!jokerLive()||!!c.jkA);
+/* v0.44: remember which side holds the Joker; call again whenever hands are swapped */
+/* did your team hold the Joker this hand? (played it, or your partner sat out holding it) */
+const jkHeld=H=>H.tricks.some(t=>t.plays.some(x=>x.card.joker&&team(x.p)===0))||(H.sit===2&&H.hands[2].some(c=>c.joker));
+function markJoker(H){for(const c of R.deck)if(c.joker)c.jkA=0;[1,3].forEach(p=>H.hands[p].forEach(c=>{if(c.joker)c.jkA=1}))}
+const effSuit=(c,tr)=>c.joker?(jokerLive()&&!c.jkA?(tr||'X'):'X'):isLeft(c,tr)?tr:c.suit;
 const isTrump=(c,tr)=>!!tr&&effSuit(c,tr)===tr;
 const JOKER=()=>({id:'JK',suit:'X',rank:'JK',mod:null,joker:true});
 function power(c,tr,led){
-  if(c.joker)return !jokerLive()?0:tr?101:6;
+  if(c.joker)return !jokerLive()||c.jkA?0:tr?101:6;
   if(isRight(c,tr))return 100;if(isLeft(c,tr))return 99;
   const ri=RANKS.indexOf(c.rank);
   if(isTrump(c,tr))return 50+ri;
@@ -1165,8 +1184,8 @@ function power(c,tr,led){
 const lowVal=(c,tr)=>power(c,tr,effSuit(c,tr));
 const nullField=()=>!!(typeof B!=='undefined'&&B&&B.mods&&B.mods.includes('nullfield'));
 const legal=(h,led,tr)=>{if(!led)return h.slice();const f=h.filter(c=>effSuit(c,tr)===led);if(f.length)h.forEach(c=>{if(deadJoker(c)&&!f.includes(c))f.push(c)});return f.length&&!nullField()?f.concat(h.filter(c=>c.mod==='prism'&&!f.includes(c))):f.length?f:h.slice()};
-const cardChips=(c,tr)=>c.joker?(jokerLive()?20:0):isRight(c,tr)?15:isLeft(c,tr)?12:CHIPS[c.rank]+(c.suit===tr?3:0);
-const cardName=c=>c.joker?(jokerLive()?'The Benny (Joker)':'The Benny (blank Joker)'):`${c.rank} of ${SUITS[c.suit].name}`;
+const cardChips=(c,tr)=>c.joker?(jokerLive()&&!c.jkA?20:0):isRight(c,tr)?15:isLeft(c,tr)?12:CHIPS[c.rank]+(c.suit===tr?3:0);
+const cardName=c=>c.joker?(jokerLive()&&!c.jkA?'The Benny (Joker)':'The Benny (blank Joker)'):`${c.rank} of ${SUITS[c.suit].name}`;
 const team=p=>p%2;
 const isFarmer=h=>h.filter(c=>c.rank==='9'||c.rank==='10').length>=4;
 const aceNoFace=h=>h.filter(c=>'JQK'.includes(c.rank)).length<=1&&h.some(c=>c.rank==='A');
@@ -1190,8 +1209,8 @@ function cardHTML(c,o={}){
   if(deadJoker(c))cls.push('dead');
   if(c.mod)cls.push('m-'+c.mod);
   if(c.ink)cls.push('ink');
-  const bw=c.joker&&jokerLive()?'<em class="bw">B</em>':'';
-  const lab=`${cardName(c)}${c.joker?(jokerLive()?', best bower':', blank: worth nothing this hand'):isRight(c,tr)?', right bower':isLeft(c,tr)?', left bower':isTrump(c,tr)?', trump':''}${c.mod?', '+MODS[c.mod].name:''}${c.ink?', inked: worth nothing the next time it would score, then the ink washes off':''}`;
+  const bw=c.joker&&jokerLive()&&!c.jkA?'<em class="bw">B</em>':'';
+  const lab=`${cardName(c)}${c.joker?(jokerLive()&&!c.jkA?', best bower':', blank: worth nothing this hand'):isRight(c,tr)?', right bower':isLeft(c,tr)?', left bower':isTrump(c,tr)?', trump':''}${c.mod?', '+MODS[c.mod].name:''}${c.ink?', inked: worth nothing the next time it would score, then the ink washes off':''}`;
   return `<div class="${cls.join(' ')}" style="--w:${o.w||56}px"${o.i!=null?` data-i="${o.i}"`:''}${o.tab?' role="button" tabindex="0"':''} aria-label="${lab}" data-cid="${c.id}"><img class="face px" src="${cardArt(c,tr)}" alt="">${bw}${c.mod?`<span class="md">${MODS[c.mod].tag}</span>`:''}${c.ink?'<span class="ik" aria-hidden="true">INK</span>':''}</div>`;
 }
 const backHTML=(w=44,cls='')=>`<div class="card back art ${cls}" style="--w:${w}px"><img class="face px" src="${CARD_ART.back}" alt=""></div>`;
@@ -1228,7 +1247,7 @@ const CREW=[
  {id:'odds',n:'Never Tell Me The Odds',ic:'chip',c:'#ffd24a',d:'When your cards make a poker hand as play starts: Three of a Kind +¢1, Straight +¢2, Flush +¢2, Full House +¢3, Four of a Kind +¢5.',play:H=>oddsPay(H)},
  {id:'firststrike',n:'First Strike',ic:'bolt',c:'#5dffa0',d:'When you win a fight in its first hand: +1 Fuel and +¢3. Each time it happens again this run, it pays ¢1 more (¢4, then ¢5, and so on).'},
  /* RARE crew (v0.24): only from the ~10% rare roll at Outposts */
- {id:'benny',rare:1,n:'The Benny',ic:'star',c:'#ff7ad9',d:'Adds a Joker to the deck that only you or your partner can be dealt. On hands your team calls trump, it beats every other card, counts as trump and gives +20 Damage Points. On hands the aliens call trump, it goes blank: worth 0 and never wins a trick (you can always play it to get rid of it).'},
+ {id:'benny',rare:1,n:'The Benny',ic:'star',c:'#ff7ad9',d:'Adds a Joker to the deck. If your team holds it on a hand your team calls trump, it beats every other card, counts as trump and gives +20 Damage Points. If an alien is dealt it, or the aliens call trump, it\'s blank: worth 0 and never wins a trick. The house always wins: if your team calls trump while holding it and gets euchred, take double Hull damage.'},
  {id:'captain',rare:1,n:"Captain's Chair",ic:'ring',c:'#ffd24a',d:'You deal every other hand, so on those hands you can always pick up the face-up card (and you are stuck with the last call).'},
  {id:'sixth',rare:1,n:'Sixth Card',ic:'chip',c:'#5fd3ff',d:'On hands your team deals, you are dealt 6 cards. Once trump is called, drop 1 into the pool (the face-down cards left over after the deal).'},
  {id:'double',rare:1,n:'Double Down',ic:'bolt',c:'#ff3d55',d:'On hands you call trump: ×2 Mult. If you get euchred on one: ×2 Hull damage.',hand:S=>{if(S.H.maker===0)S.xmult(2,'DOUBLE DOWN ×2')},dmg:(d,H)=>H.maker===0?d*2:d},
@@ -1426,13 +1445,26 @@ const SHIP=[
  {id:'jam',n:'Signal Jammer',ic:'bolt',c:'#ff3d55',cost:3,per:1,win:['react'],d:'Once per fight, when an alien calls trump: cancel the call. Bidding continues.',use:()=>B.winRes({jam:true})},
  {id:'wild',n:'Wild Star',ic:'star',c:'#fff6c0',cost:3,win:['preplay','play'],cond:()=>B.hand.kitty.length>0,d:'During a hand, before you play: swap one of your cards for the best upgraded card in the pool (or the best card, if none is upgraded).',use:async()=>{const H=B.hand,c=await pickCard('Tap a card to swap for the best pool card.');const ks=H.kitty.filter(x=>x.mod&&!x.joker),best=(ks.length?ks:H.kitty).slice().sort((a,b)=>lowVal(b,H.trump)-lowVal(a,H.trump))[0];H.kitty[H.kitty.indexOf(best)]=c;H.hands[0][H.hands[0].indexOf(c)]=best;if(H.obscured===c)H.obscured=null;setMsg(`Wild Star! You get the ${cardName(best)}.`)}},
  {id:'override',n:'Trump Override',ic:'bolt',c:'#ff8a1e',cost:4,per:1,win:['preplay'],d:'Once per fight, before play: change trump to any suit.',use:async()=>{const s=await chooseSuit('OVERRIDE TRUMP',SUIT_IDS.filter(x=>x!==B.hand.trump));B.hand.trump=s;setMsg(`Trump overridden: ${SUITS[s].name}!`)}},
- {id:'crewswap',n:'Hand Heist',ic:'swap',c:'#5dffa0',cost:4,per:1,win:['preplay','play'],cond:()=>{const H=B.hand;return heistTargets().length>0&&(!H.cur||!H.cur.plays.length)},d:'Once per fight, during a hand: swap your cards with one alien\'s cards.',use:async()=>{const H=B.hand,ts=heistTargets(),p=ts.length>1?+(await chooseSeat('HAND HEIST',ts)):ts[0];[H.hands[0],H.hands[p]]=[H.hands[p],H.hands[0]];H.obscured=null;sortHand(H.hands[0],H.trump);setMsg(`You stole ${N(p)}'s hand!`)}},
+ {id:'crewswap',n:'Hand Heist',ic:'swap',c:'#5dffa0',cost:4,per:1,win:['preplay','play'],cond:()=>{const H=B.hand;return heistTargets().length>0&&(!H.cur||!H.cur.plays.length)},d:'Once per fight, during a hand: swap your cards with one alien\'s cards.',use:async()=>{const H=B.hand,ts=heistTargets(),p=ts.length>1?+(await chooseSeat('HAND HEIST',ts)):ts[0];[H.hands[0],H.hands[p]]=[H.hands[p],H.hands[0]];markJoker(H);H.obscured=null;sortHand(H.hands[0],H.trump);setMsg(`You stole ${N(p)}'s hand!`)}},
  /* RARE ship upgrades (v0.24) */
  {id:'stack',rare:1,n:'Stack the Deck',ic:'swap',c:'#ff7ad9',cost:4,per:1,win:['deal'],d:'Once per fight, before bidding: pick red (Diamonds + Hearts) or black (Clubs + Spades). You get both Jacks of that pair, so if either suit becomes trump you hold both Bowers (the Jack of trump and the other Jack of the same color, the two highest trumps).',use:async()=>{const s=await chooseSuit('STACK THE DECK',['S','M'],{S:'WARM',M:'COOL'});stackDeck(s)}},
  {id:'xray',rare:1,n:'X-Ray Specs',ic:'eye',c:'#ffffff',cost:5,per:1,win:ANY,info:1,d:'Once per fight: see your partner\'s and both aliens\' cards for the rest of the hand.',use:()=>{const H=B.hand;H.xray={upto:99};xrayDraw();setMsg('X-Ray Specs on: every hand is visible until this hand ends.')}},
  {id:'tele',rare:1,n:'Telekinesis',ic:'ring',c:'#c29bff',cost:3,win:['preplay','play'],cond:()=>{const H=B.hand;return !!H.trump&&H.sit!==2&&!H.tk},d:'During a hand: for the rest of the hand, you choose every card your partner plays.',use:()=>{B.hand.tk=1;setMsg(`Telekinesis: you play ${PT().n}'s cards this hand.`)}},
  {id:'hyper',rare:1,n:'Hyperjump',ic:'bolt',c:'#b98cff',cost:3,win:[],map:1,d:'Once per galaxy, on the map: skip the next stop and still move ahead.'},
  {id:'transmute',rare:1,n:'Transmutation',ic:'orb',c:'#5dffa0',cost:0,win:[],any:1,d:`Any time: turn 1 Fuel into ¢${TM_SELL}, or ¢${TM_BUY} into 1 Fuel. Tap it on YOUR SHIP, or open UPGRADES.`},
+ /* v0.44 RARE ship upgrades (owner-approved Dec 2): one per build that had none, plus Overdrive and Fabricator */
+ {id:'tractor',rare:1,n:'Tractor Beam',ic:'ring',c:'#ffd24a',cost:2,per:1,win:['deal'],cond:()=>!!B.hand.up&&!B.hand.upTaken,d:'Once per fight, before bidding: swap one of your cards with the face-up card. You choose what gets offered as trump.',
+  use:async()=>{const H=B.hand,c=await pickCard('Tap a card to swap with the face-up card.');if(!c||c.joker){toast('Tractor Beam','The Joker can\'t be the face-up card.');return false}const i=H.hands[0].indexOf(c),o=H.up;H.up=c;H.hands[0][i]=o;if(H.obscured===c)H.obscured=null;showUp(true);sortHand(H.hands[0],null);setMsg(`Tractor Beam: the ${cardName(c)} is face up.`)}},
+ {id:'cloak',rare:1,n:'Cloaking Device',ic:'orb',c:'#9aa3b8',cost:2,per:1,win:['deal','bid','preplay','play'],cond:()=>!B.hand.cloak,d:'Once per fight, during a hand: if your team loses this hand, take no Hull damage.',use:()=>{B.hand.cloak=1;setMsg('Cloaking Device on: no Hull damage if this hand is lost.')}},
+ {id:'emissary',rare:1,n:'Emissary Drone',ic:'ring',c:'#ff7ad9',cost:2,per:1,win:['deal','bid','preplay','play'],cond:()=>!!B.negotiable&&!B.hand.emi,d:'Once per fight, during a hand: Truce you earn this hand counts double.',use:()=>{B.hand.emi=1;setMsg('Emissary Drone out: Truce counts double this hand.')}},
+ {id:'overdrive',rare:1,n:'Overdrive',ic:'bolt',c:'#ff3d55',cost:6,per:1,win:['preplay'],cond:()=>!B.hand.od,d:'Once per fight, before play: if your team wins this hand, ×3 Mult. If your team loses it, take double Hull damage.',use:()=>{B.hand.od=1;setMsg('OVERDRIVE: win for ×3 Mult, lose for double damage.')}},
+ {id:'royal',rare:1,n:'Royal Summons',ic:'crystal',c:'#ff9f43',cost:2,win:['deal'],cond:()=>{const H=B.hand;return !H.royal&&H.kitty.some(c=>!c.joker&&'JQKA'.includes(c.rank))},d:'Once per hand, before bidding: swap your lowest card for a random Jack, Queen, King or Ace from the pool (the face-down cards left over after the deal).',
+  use:()=>{const H=B.hand,h=H.hands[0],low=h.filter(c=>!c.joker).sort((a,b)=>RANKS.indexOf(a.rank)-RANKS.indexOf(b.rank))[0],fs=H.kitty.filter(c=>!c.joker&&'JQKA'.includes(c.rank));if(!low||!fs.length)return false;const f=pick(fs);H.kitty[H.kitty.indexOf(f)]=low;h[h.indexOf(low)]=f;if(H.obscured===low)H.obscured=null;H.royal=1;sortHand(h,null);setMsg(`Royal Summons: your ${cardName(low)} becomes the ${cardName(f)}.`)}},
+ {id:'sleeve',rare:1,n:'Ace in the Sleeve',ic:'star',c:'#2fd1c5',cost:3,per:1,win:['play'],cond:()=>!!waitCard&&waitCard.mode==='play'&&sleeveCards().length>0,d:'Once per fight, on your turn: play a card from the pool (the face-down cards left over after the deal) instead of one of yours. One of your cards goes into the pool in its place. It still has to follow suit.',use:()=>aceSleeve()},
+ {id:'fabricator',rare:1,n:'Fabricator',ic:'gear',c:'#3dffb0',cost:3,per:1,win:['deal','bid','preplay'],cond:()=>{const h=B.hand.hands[0];return h.some(c=>c.mod&&!c.joker)&&h.some(c=>!c.mod&&!c.joker)},d:'Once per fight, before play: copy the upgrade on one of your cards onto another card in your hand, for the rest of this fight.',
+  use:async()=>{const a=await pickCard('Tap an upgraded card to copy.');if(!a||!a.mod||a.joker){toast('Fabricator','Pick a card with an upgrade first.');return false}
+   const b=await pickCard(`Tap a card to copy ${MODS[a.mod].name} onto.`);if(!b||b.mod||b.joker){toast('Fabricator','Pick a card without an upgrade.');return false}
+   b.mod=a.mod;b.tmod=1;setMsg(`Fabricator: the ${cardName(b)} has ${MODS[a.mod].name} for this fight.`)}},
  {id:'polarity',n:'Polarity Flip',ic:'orb',c:'#ff7ad9',cost:3,per:1,win:['preplay','play'],cond:()=>!B.hand.cur||!B.hand.cur.plays.length,d:'Once per fight, before play or between tricks: trump switches to its sister suit (Diamonds and Hearts, Clubs and Spades), so most of the trumps the caller was counting on stop being trump. The two Bowers swap ranks. If your team wins the hand: +4 Mult.',use:()=>{const H=B.hand;H.trump=SUITS[H.trump].mate;H.flipped=1;setMsg(`Polarity flipped! Trump is now ${SUITS[H.trump].name}.`)}},
  {id:'redraw2',n:'Second Draw',ic:'swap',c:'#2fd1c5',cost:1,win:[],draw:1,d:'After the draw for the deal: if an alien won it, you may spend 1 Fuel to draw again.'}
 ];
@@ -1449,14 +1481,14 @@ const CREWS={
    wants:'They respect efficiency. Win a trick with your lowest winning card when a bigger one would also have won (+3). Call trump and take exactly 3 tricks (+4): once your team has 3, you may STAND DOWN and give up the rest. No wasted effort.',short:'Wants: stand down at 3 · lowest winner'},
  monkee:{n:'Silent Monkees',boss:'King Monkee',names:['Ook','Bobo','Mungo','Kiki','Bonzo'],thr:3.8,neg:4,
    rules:'Always eager to call and often go alone. A lone Monkee march hits you for double, but a lone call that takes only 3 or 4 tricks backfires and damages their own Shields.',
-   wants:'They only respect those who stand up to them. Euchre a Monkee call (+3), euchre a Monkee going alone (+5), go alone yourself (+4), or march (+3).',short:'Wants: euchre them · go alone · march'},
+   wants:'They only respect those who stand up to them. Euchre a Monkee call (+3), euchre a Monkee going alone (+5), win a hand going alone yourself (+4), or march (+3).',short:'Wants: euchre them · win alone · march'},
  elves:{n:'Space Elves',boss:'Elf Magnate',names:['Fennel','Lirael','Thistle','Brindle','Sorrel'],thr:5.5,neg:14,
    rules:'Merchants with a toll: every Diamond you play costs ¢2. Every Club your team captures pays ¢1.',
    wants:'To an Elf, peace is a trade. Pay TRIBUTE before bidding (¢5 for +4), pay the toll on each Diamond you play (+1), and gift a Heart by playing one into a trick an Elf wins (+2).',short:'Wants: tribute · Diamond tolls · Heart gifts'},
  /* PLACEHOLDER crews (v0.20) */
  pirates:{n:'Star Pirates',boss:'Dread Captain Vex',names:['Rook','Salt','Bilge','Marrow','Gaff'],thr:5.3,neg:8,
    rules:'Bold bidders. Plunder: every trick they win steals ¢1 from you.',
-   wants:'Pirates respect daring. Trump one of their tricks out from under them (+2), go alone (+4), or march (+3). Their special move: PAY RANSOM before bidding (¢6 for +5).',short:'Wants: ransom · trump in · go alone · march'},
+   wants:'Pirates respect daring. Trump one of their tricks out from under them (+2), win a hand going alone (+4), or march (+3). Their special move: PAY RANSOM before bidding (¢6 for +5).',short:'Wants: ransom · trump in · win alone · march'},
  hive:{n:'Crystal Hive',boss:'The Hive Queen',names:['Prism','Facet','Shard','Lumen','Quartz'],thr:5.5,neg:9,
    rules:'Regrowth: every hand you lose, their Shields regrow 6% of their maximum.',
    wants:'The Hive hums in harmony and loves precision. Call trump and take exactly 3 tricks (+4), or win a trick with a lowly 9 or 10 (+3). Their special move: HOLD THE NOTE, stopping at exactly 3 tricks on your call.',short:'Wants: hold the note at 3 · 9/10 wins'},
@@ -1465,18 +1497,18 @@ const CREWS={
    wants:'The Wraiths are lonely. Gift them a Heart by playing one into a trick a Wraith wins (+2), or give them a good scare by euchring them (+3). Their special move: SLOW-PLAY, passing while holding 3+ cards of a suit you could call (+5).',short:'Wants: slow-play · Heart gifts · euchre them'},
  golems:{n:'Gravity Golems',boss:'The Mountain',names:['Basalt','Grit','Slab','Ore','Cairn'],thr:6,neg:4,
    rules:'Heavy hitters, slow movers. A hand they call and make costs you 1 extra point, but their Shields are 20% thinner.',
-   wants:'Golems only respect strength. Euchre them (+4), march (+3), or go alone (+4, their special move).',short:'Wants: euchre them · march · go alone'},
+   wants:'Golems only respect strength. Euchre them (+4), march (+3), or win a hand going alone (+4, their special move).',short:'Wants: euchre them · march · win alone'},
  /* PLACEHOLDER crew (v0.25, tester idea): glass cannons */
  assassins:{n:'The Assassins',boss:'The Silent Blade',names:['Knife','Whisper','Vesper','Shiv','Nyx'],thr:5.5,neg:15,
    rules:'Glass cannons: their Shields are 40% thinner, but they hit 30% harder. Before bidding, one of them swaps its worst card for a random one of your cards.',
    wants:'Assassins respect finesse. Every trick your team wins without trump earns +1, but every trick won with trump costs 1. Their special move: BLOOD PRICE, giving up 5 Hull before bidding for +4.',short:'Wants: blood price · win without trump'},
  locals:{n:'Shane & Colten',boss:'',names:['Shane','Colten'],thr:5.5,neg:14,
    rules:'Two regulars at the Rusty Comet. They play honest, steady Euchre.',
-   wants:'Bar regulars respect nerve. Go alone (+4), march (+3), or euchre them (+3). Their special move: BUY A ROUND before bidding (¢5 for +4).',short:'Wants: go alone · march · euchre them · buy a round'},
+   wants:'Bar regulars respect nerve. Win a hand going alone (+4), march (+3), or euchre them (+3). Their special move: BUY A ROUND before bidding (¢5 for +4).',short:'Wants: win alone · march · euchre them · buy a round'},
  void:{n:'The Black Hole',boss:'THE BLACK HOLE',names:['Umbra','Nihil'],thr:5,neg:0,
    rules:'Nothing escapes. It sees every card and cannot be reasoned with.',wants:'',short:''}
 };
-const NEGL={trumpIn:'Trumped in',bower:'Bower win',low:'9/10 win',slowplay:'Slow-play',minWin:'Lowest winner',exact:'Exactly 3',euchre:'Euchred them',euchreAlone:'Euchred a loner',alone:'Went alone',march:'March',toll:'Diamond toll',gift:'Heart gift',tribute:'Tribute',finesse:'Won without trump',brute:'Won with trump'};
+const NEGL={trumpIn:'Trumped in',bower:'Bower win',low:'9/10 win',slowplay:'Slow-play',minWin:'Lowest winner',exact:'Exactly 3',euchre:'Euchred them',euchreAlone:'Euchred a loner',alone:'Won alone',march:'March',toll:'Diamond toll',gift:'Heart gift',tribute:'Tribute',finesse:'Won without trump',brute:'Won with trump'};
 const NEGV={wizards:{bower:2,low:3,slowplay:5},robot:{minWin:3,exact:4},monkee:{euchre:3,euchreAlone:5,alone:4,march:3},elves:{toll:1,gift:2,tribute:4},locals:{tribute:4,alone:4,march:3,euchre:3,euchreAlone:3},
  pirates:{trumpIn:2,alone:4,march:3,tribute:5},hive:{exact:4,low:3},wraiths:{gift:2,euchre:3,euchreAlone:3,slowplay:5},golems:{euchre:4,euchreAlone:5,march:3,alone:4},assassins:{finesse:1,brute:-1,tribute:4}};
 const AIMODS={
@@ -1735,6 +1767,8 @@ const SHIP_SVG=`<svg viewBox="0 0 100 130" preserveAspectRatio="none" aria-hidde
 </svg>`;
 const MOUNTS=[[50,5],[8,89],[92,89],[20,79],[80,79],[14,84],[86,84]],SEATS=[[41,38],[59,38],[41,53.5],[59,53.5],[41,69],[59,69]];
 /* v0.42: the ship diagram is shared by the SHIP screen (tappable buttons) and the Outpost (display only; fresh = what was just bought) */
+/* v0.44: tapping a glowing perk names the capstone its build unlocked */
+const capLine=id=>{const k=ARCH_OF[id];return k&&capReady(k)&&ARCH[k].cap!==id?`<em class="capnote" style="--cg:${ARCH[k].c}">★ Capstone unlocked: <b style="color:${ARCH[k].c}">${CREW_[ARCH[k].cap].n}</b>. Look for it at Outposts, Elites and Bosses.</em>`:''};
 function shipMapHTML(o={}){
   const sel=o.sel||null,btn=o.btn!==false,fresh=o.fresh||'',P=PT();
   const at=([x,y])=>`left:${x}%;top:${y/130*100}%`,ic=src=>`<img class="px" src="${src}" alt="">`;
@@ -1743,13 +1777,15 @@ function shipMapHTML(o={}){
   const pop=hit=>hit?' opop':'';
   const mounts=Array.from({length:R.shipMax},(_,i)=>MOUNTS[i]||MOUNTS[MOUNTS.length-1]);
   const fu=Array.from({length:R.fuelMax},(_,i)=>`<i class="${i<R.fuel?'on':''}"></i>`).join(''),hp=R.hull/R.hullMax*100;
+  /* v0.44 (owner): perks whose build has unlocked its capstone glow in that build's color */
+  const cg=id=>{const k=ARCH_OF[id];return k&&capReady(k)?` capglow cg-${k}`:''};
   const lm=R.deck[R.lastMod],up=!btn&&fresh==='mod'&&(lm&&lm.mod?lm:R.deck.slice().reverse().find(c=>c.mod&&!c.joker));
   return `<div class="shipmap">${SHIP_SVG}
       <div class="sxhull${pop(fresh==='repair')}" style="${at([50,27])}" role="meter" aria-label="Hull ${R.hull} of ${R.hullMax}"><i style="width:${hp}%;background:${hp>50?'var(--good)':hp>25?'var(--gold)':'var(--mult)'}"></i><span>HULL ${R.hull}/${R.hullMax}</span></div>
       ${el(`sx bridge ${isSel('p')}`,at([50,17.5]),`data-k="p" aria-label="Partner ${P.n}"`,ic(ptSpr()))}
-      ${SEATS.map((pos,i)=>{const id=R.crew[i];return el(`sx seat ${id?'':'empty'} ${isSel('c',i)}${pop(id&&fresh==='crew:'+id&&i===R.crew.lastIndexOf(id))}`,at(pos),`data-k="c" data-i="${i}" aria-label="${id?CREW_[id].n:'Empty seat'}"`,id?ic(CREW_[id].img):'')}).join('')}
-      ${mounts.map((pos,i)=>{const id=R.ship[i];return el(`sx mount ${id?'':'empty'} ${btn&&id&&usable(i)?'ready':''} ${isSel('s',i)}${pop(id&&fresh==='ship:'+id&&i===R.ship.lastIndexOf(id))}`,at(pos),`data-k="s" data-i="${i}" aria-label="${id?SHIP_[id].n:'Empty hardpoint'}"`,id?ic(SHIP_[id].img):'')}).join('')}
-      ${el(`sx hold ${isSel('h')}`,at([50,84.5]),`data-k="h" aria-label="Cargo hold, ${upgCount()} of ${upgMax()} upgraded cards"`,'CARGO')}
+      ${SEATS.map((pos,i)=>{const id=R.crew[i];return el(`sx seat ${id?'':'empty'} ${isSel('c',i)}${pop(id&&fresh==='crew:'+id&&i===R.crew.lastIndexOf(id))}${id?cg(id):''}`,at(pos),`data-k="c" data-i="${i}" aria-label="${id?CREW_[id].n:'Empty seat'}"`,id?ic(CREW_[id].img):'')}).join('')}
+      ${mounts.map((pos,i)=>{const id=R.ship[i];return el(`sx mount ${id?'':'empty'} ${btn&&id&&usable(i)?'ready':''} ${isSel('s',i)}${pop(id&&fresh==='ship:'+id&&i===R.ship.lastIndexOf(id))}${id?cg(id):''}`,at(pos),`data-k="s" data-i="${i}" aria-label="${id?SHIP_[id].n:'Empty hardpoint'}"`,id?ic(SHIP_[id].img):'')}).join('')}
+      ${el(`sx hold ${isSel('h')}${capReady('upgrade')?' capglow cg-upgrade':''}`,at([50,84.5]),`data-k="h" aria-label="Cargo hold, ${upgCount()} of ${upgMax()} upgraded cards"`,'CARGO')}
       ${up?`<div class="sxnew opop" style="${at([50,84.5])}">${cardHTML(up,{w:30})}</div>`:''}
       <div class="sxfuel${pop(fresh==='fuel')}" style="${at([50,101])}" aria-label="Fuel ${R.fuel} of ${R.fuelMax}">${fu}<span>FUEL ${R.fuel}/${R.fuelMax}</span></div>
      </div>`;
@@ -1758,16 +1794,17 @@ function showCrew(){
   const P=PT(),m=modal('<div id="shipv"></div>');m.onclick=e=>{if(e.target===m)m.remove()};
   let sel=null;
   const detail=()=>{
-    if(!sel)return `<p class="dim sxhint">Tap any part of your ship: your partner on the bridge, Crew Mates in their seats, Ship Upgrades on the hull, or the cargo hold.</p>`;
+    const rc=readyCaps();
+    if(!sel)return `<p class="dim sxhint">Tap any part of your ship: your partner on the bridge, Crew Mates in their seats, Ship Upgrades on the hull, or the cargo hold.</p>${rc.length?`<p class="capnote">★ Capstone unlocked: ${rc.map(id=>`<b style="color:${ARCH[ARCH_OF[id]].c}">${CREW_[id].n}</b>`).join(', ')}. Glowing perks are its build. Look for it at Outposts, Elites and Bosses.</p>`:''}`;
     const [k,i]=sel;
     if(k==='p')return `<div class="item cdx"><img class="px" src="${ptSpr()}" alt=""><b>${P.n}<i>PARTNER · ${P.style.toUpperCase()}</i></b><span>${P.d}</span><span>+ ${P.perk}<br>− ${P.draw}</span></div>`;
     if(k==='c'){const id=R.crew[i];if(!id)return `<div class="item cdx mod"><b>Empty seat<i>CREW ${R.crew.length}/${CREW_MAX}</i></b><span>Recruit Crew Mates from fight rewards, Outposts and Anomalies. Your ship has ${CREW_MAX} seats.</span></div>`;
-      const C=CREW_[id];return `<div class="item cdx"><img class="px" src="${C.img}" alt=""><b>${C.n}<i>${C.rare?'RARE ':''}CREW MATE</i></b><span>${C.d}</span></div>`}
+      const C=CREW_[id];return `<div class="item cdx"><img class="px" src="${C.img}" alt=""><b>${C.n}<i>${C.rare?'RARE ':''}CREW MATE</i></b><span>${C.d}</span>${capLine(id)}</div>`}
     if(k==='s'){const id=R.ship[i];if(!id)return `<div class="item cdx mod"><b>Empty hardpoint<i>UPGRADES ${R.ship.length}/${R.shipMax}</i></b><span>Install Ship Upgrades from fight rewards, Outposts and Anomalies.</span></div>`;
       const d=SHIP_[id],ok=usable(i);
       const tag=`${d.rare?'RARE · ':''}${d.cost?fuelCost(d)+' FUEL'+(fuelCost(d)>d.cost?' (SIPHON)':''):'FREE'}${d.per?' · ONCE PER FIGHT':''}`;
       const note=d.any?'':d.map?`<em>${R.hyperPool===R.pool?'Used in this galaxy.':'Use it from the star map.'}</em>`:ok?'':`<em>${!B?'Usable during fights.':hasMod('noship')?'Offline: EMP Field.':d.per&&(B.used[i]||0)>=d.per?'Already used this fight.':R.fuel<fuelCost(d)?`Needs ${fuelCost(d)} Fuel.`:'Usable '+d.win.map(w=>WINNAME[w]).join(', ')+'.'}</em>`;
-      return `<div class="item cdx"><img class="px" src="${d.img}" alt=""><b>${d.n}<i>${tag}</i></b><span>${d.d}</span>${note}${d.any?'<button class="btn" data-tm="1">TRANSMUTE</button>':ok?`<button class="btn" data-use="${i}">USE · ${d.cost} FUEL</button>`:''}</div>`}
+      return `<div class="item cdx"><img class="px" src="${d.img}" alt=""><b>${d.n}<i>${tag}</i></b><span>${d.d}</span>${capLine(id)}${note}${d.any?'<button class="btn" data-tm="1">TRANSMUTE</button>':ok?`<button class="btn" data-use="${i}">USE · ${d.cost} FUEL</button>`:''}</div>`}
     if(k==='t'){const L=truceBonuses();return `<div class="item cdx mod"><b>Truce bonuses<i>${L.length} ACTIVE</i></b><span>${L.length?L.map(x=>`<b class="tb">${x.n}</b> ${x.d}`).join('<br>'):'None yet. Win a fight by truce to pick one. One-time rewards (Hull Plating, Clone Crew, Spare Parts) apply at once and are not listed here.'}</span></div>`}
     if(k==='h'){const mods=R.deck.filter(c=>c.mod);return `<div class="item cdx mod"><b>Cargo hold<i>${mods.length} UPGRADED CARD${mods.length===1?'':'S'}</i></b><span>${mods.length?'Your upgraded cards. A card upgrade triggers when your team plays that card and wins the trick.':'No upgraded cards yet. Find card upgrades in rewards, Outposts and Anomalies.'}</span><div class="sxcargo">${mods.map(c=>cardHTML(c,{w:34})).join('')}</div></div>`}
     return '';
@@ -2218,6 +2255,21 @@ function houseRules(){return new Promise(res=>{
   m.querySelectorAll('[data-pp]').forEach(b=>b.onclick=()=>{const k=+b.dataset.pp,o=H.up;H.up=H.kitty[k];H.kitty[k]=o;m.remove();showUp(true);sfx('card');crewCall('house','SWAPPED');setMsg(`House Rules: the ${cardName(H.up)} is face up.`);res(true)});
   m.querySelector('#mc').onclick=()=>{m.remove();res(false)};
 })}
+/* v0.44 Ace in the Sleeve: pool cards you could legally play right now */
+const sleeveCards=()=>{const H=B.hand;if(!H.cur)return [];return H.kitty.filter(k=>legal(H.hands[0].concat([k]),H.cur.led,H.trump).includes(k))};
+function aceSleeve(){return new Promise(res=>{
+  const H=B.hand,L=sleeveCards();let pk=null;
+  const m=modal('');m.classList.add('pswap');
+  const draw=()=>{m.querySelector('.mbody').innerHTML=`<h3>ACE IN THE SLEEVE</h3><p class="dim">${pk?'Now tap one of your cards to tuck into the pool.':'Tap a pool card to play.'}</p>
+    <p class="dim">Pool</p><div class="row">${L.map((c,i)=>`<button class="tkc${pk===c?' sel':''}" data-pp="${i}">${cardHTML(c,{w:44})}</button>`).join('')}</div>
+    <p class="dim">Your hand</p><div class="row">${H.hands[0].map((c,i)=>`<button class="tkc" data-ph="${i}" ${pk?'':'disabled'}>${cardHTML(c,{w:40,hide:c===H.obscured})}</button>`).join('')}</div>
+    <div class="ctr2"><button class="btn g" id="mc">CANCEL</button></div>`;
+    m.querySelectorAll('[data-pp]').forEach(b=>b.onclick=()=>{pk=L[+b.dataset.pp];sfx('card');draw()});
+    m.querySelectorAll('[data-ph]').forEach(b=>b.onclick=()=>{if(!pk)return;const h=H.hands[0],i=+b.dataset.ph,out=h[i];H.kitty[H.kitty.indexOf(pk)]=out;h[i]=pk;if(H.obscured===out)H.obscured=null;m.remove();
+      setMsg(`Ace in the Sleeve: you play the ${cardName(pk)}.`);sfx('coin');const w=waitCard;if(w&&w.mode==='play'){waitCard=null;B.lastRect=null;w.res(pk)}res(true)});
+    m.querySelector('#mc').onclick=()=>{m.remove();res(false)}};
+  draw();
+})}
 const heistTargets=()=>{const H=B.hand;return [1,3].filter(p=>p!==H.sit&&H.hands[p].length===H.hands[0].length&&H.hands[p].length>0)};
 function chooseSeat(title,seats){return new Promise(res=>{
   const m=modal(`<h3>${title}</h3><p class="dim">Whose hand do you take?</p><div class="ctr2">${seats.map(p=>`<button class="btn b" data-s="${p}">${N(p).toUpperCase()}</button>`).join('')}</div>`);
@@ -2342,7 +2394,7 @@ function showHelp(){
   <p><b>Crew Mates</b>: bonuses that work on their own, for example extra Mult when your team wins a trick with a Queen. Your ship has 6 seats.</p>
   <p><b>Card upgrades</b>: a card upgrade improves one card in your deck for the rest of the run. It fires when you or your partner play that card in a trick your team wins. Your <b>Cargo Hold</b> carries up to 6 upgraded cards; a new one when you're full asks which to scrap.</p>
   <p><b style="color:var(--gold)">CREDITS</b> (¢): spend them at Outposts. Don't like the stock? REROLL it; each reroll costs a little more. Need room or cash? SELL Crew Mates, Ship Upgrades and card upgrades for half price.</p>
-  <h3>BUILDS</h3><p>Every Crew Mate and Ship Upgrade belongs to one of 7 builds, shown by the <b>frame</b> around its picture: Dealer (gold card back), Trump (suit-gem corners), Tank (riveted steel), Upgrades (green circuit), Crew &amp; Partner (blue), Gambler (neon pink with dice pips) and Diplomat (soft pink). Outposts lean a little toward builds you've started. Own 2 or more of one build and its rare <b>capstone</b> can show up.</p>
+  <h3>BUILDS</h3><p>Every Crew Mate and Ship Upgrade belongs to one of 9 builds, shown by the <b>frame</b> around its picture: Dealer (gold card back), Card Sharp (teal card edge), Trump (suit-gem corners), Tank (riveted steel), Upgrades (green circuit), Crew &amp; Partner (blue), Gambler (neon pink with dice pips), Diplomat (soft pink) and Face Value (orange with a gold crown). Outposts lean a little toward builds you've started. Own 2 or more of one build and its rare <b>capstone</b> unlocks: its perks glow on YOUR SHIP, and it can show up at Outposts, Elites and Bosses (or trade 2 of the build's perks for it at a Retrofit Dock).</p>
   <h3>TIPS</h3><p>The gold line in the bottom panel always says what to do now, and the line under it explains why. Cards you can't play are dimmed. MENU › GAME SPEED makes the aliens play faster. Tap SHIP any time to see your crew, Ship Upgrades and Cargo Hold. Each run has a seed (shown in the MENU): enter it with SEED RUN to replay that run. The DAILY RUN is the same for everyone and gives you one try a day, plus a scorecard to share.</p>
   <div class="ctr2"><button class="btn" id="mc">GOT IT</button></div>`);
   m.querySelector('#mc').onclick=()=>m.remove();
@@ -2372,19 +2424,21 @@ const modOpt=(o,x='')=>`${cardHTML({...o.card,mod:o.mod},{w:44,cls:'cfr'})}<b>${
    No text tags: a perk's build shows as the frame around its art. Outposts lean a little toward the builds you own,
    and each build has one rare capstone that's only offered once you own 2+ of its perks. */
 const ARCH={
- dealer:{c:'#ffd24a',cap:'house',ids:['captain','sixth','stuck','under','cargo','pickup','redeal','scan','house']},
- sharp:{c:'#2fd1c5',cap:'dealmein',ids:['sleight','colddeck','skim','hotpotato','redraw2','steal','overkill','firststrike','dealmein']}, /* v0.43 Card Sharp */
- trump:{c:'#ff5c8a',cap:'crown',ids:['override','jam','stack','polarity','twin','fullburn','lead','benny','patient','crown']},
- tank:{c:'#9aa3b8',cap:'armor',ids:['shieldwall','farmer','laststand','comeback','bulkhead','dmgctl','thorns','armor']},
- upgrade:{c:'#3dffb0',cap:'mforge',ids:['forge','wild','parting','cleanroom','biggerhold','arsenal','mforge']},
+ dealer:{c:'#ffd24a',cap:'house',ids:['captain','sixth','stuck','under','cargo','pickup','redeal','scan','tractor','house']},
+ sharp:{c:'#2fd1c5',cap:'dealmein',ids:['sleight','colddeck','skim','hotpotato','redraw2','steal','overkill','firststrike','sleeve','dealmein']}, /* v0.43 Card Sharp */
+ trump:{c:'#ff5c8a',cap:'crown',ids:['override','jam','stack','polarity','twin','fullburn','lead','benny','patient','overdrive','crown']},
+ tank:{c:'#9aa3b8',cap:'armor',ids:['shieldwall','farmer','laststand','comeback','bulkhead','dmgctl','thorns','cloak','armor']},
+ upgrade:{c:'#3dffb0',cap:'mforge',ids:['forge','wild','parting','cleanroom','biggerhold','arsenal','fabricator','mforge']},
  crew:{c:'#5fa8ff',cap:'twinlink',ids:['wingman','tele','crewswap','comm','deep','xray','twinlink']},
  gamble:{c:'#ff3dd0',cap:'dice',ids:['double','slots','poker','odds','momentum','streak','transmute','dice']},
- diplo:{c:'#ff7ad9',cap:'ambass',ids:['envoy','peace','olive','gift','immune','ambass']},
- face:{c:'#ff9f43',cap:'court',ids:['acenoface','lonecomet','queen','moon','junk','ransom','court']}}; /* v0.43 Face Value. Hyperjump has no build since v0.43 */
+ diplo:{c:'#ff7ad9',cap:'ambass',ids:['envoy','peace','olive','gift','immune','emissary','ambass']},
+ face:{c:'#ff9f43',cap:'court',ids:['acenoface','lonecomet','queen','moon','junk','ransom','royal','court']}}; /* v0.43 Face Value. Hyperjump has no build since v0.43 */
 const SHARP_IDS=new Set(ARCH.sharp.ids),GAMBLE_IDS=new Set(ARCH.gamble.ids.filter(x=>x!=='dice'));
 const ARCH_OF={};for(const[k,a]of Object.entries(ARCH))a.ids.forEach(id=>ARCH_OF[id]=k);
+{const st=document.createElement('style');st.textContent=Object.entries(ARCH).map(([k,a])=>`.cg-${k}{--cg:${a.c}}`).join('');document.head.appendChild(st)}
+
 /* pixel frames (12x12) drawn around the 8x8 perk icons */
-const FRAME_PAL={A:'#ffd24a',a:'#8a2030',b:'#b8902a',e:'#5a4a90',G:'#ff3d55',H:'#ffd24a',I:'#5fd3ff',J:'#5dffa0',f:'#ffffff',S:'#9aa3b8',s:'#4c5468',r:'#eef2ff',C:'#0c3a2a',c:'#3dffb0',n:'#c8ffe8',B:'#2a6aff',d:'#8fd0ff',N:'#ff3dd0',k:'#2a0a3a',p:'#ffffff',P:'#ff7ad9',q:'#ffc8ee'};
+const FRAME_PAL={A:'#ffd24a',a:'#8a2030',b:'#b8902a',e:'#5a4a90',G:'#ff3d55',H:'#ffd24a',I:'#5fd3ff',J:'#5dffa0',f:'#ffffff',S:'#9aa3b8',s:'#4c5468',r:'#eef2ff',C:'#0c3a2a',c:'#3dffb0',n:'#c8ffe8',B:'#2a6aff',d:'#8fd0ff',N:'#ff3dd0',k:'#2a0a3a',p:'#ffffff',P:'#ff7ad9',q:'#ffc8ee',T:'#2fd1c5',t:'#0f5a55',O:'#ff9f43',o:'#7a3a10',Q:'#ffd24a'};
 function frameAt(k,x,y){
   const r0=x===0||x===11||y===0||y===11,r1=!r0&&(x===1||x===10||y===1||y===10),cn=(x<2||x>9)&&(y<2||y>9);
   if(!r0&&!r1)return '.';
@@ -2395,6 +2449,9 @@ function frameAt(k,x,y){
   if(k==='crew'){if(r0)return 'B';return (x+y)%2?'d':'.'}
   if(k==='gamble'){if(r0)return 'N';return cn||x===5&&y===1||x===6&&y===10?'p':'k'}
   if(k==='diplo'){if(r0)return cn?'.':'P';return cn?'P':(x+y)%3?'.':'q'}
+  /* v0.44: frames for the v0.43 builds (they had none). Card Sharp: a card edge with white stripes and dark corners. Face Value: orange with a gold crown on top */
+  if(k==='sharp'){if(r0)return (x+y)%3===0?'f':'T';return cn?'t':'.'}
+  if(k==='face'){if(y===0&&(x===3||x===6||x===8||x===5))return 'Q';if(y===1&&x>=3&&x<=8)return 'Q';if(r0)return 'O';return cn?'o':'.'}
   return '.';
 }
 function framedIcon(ic,c,k){
@@ -2421,14 +2478,21 @@ function leanPick(kind,p,skip=[]){
   const a=L.filter(r=>!r.rare&&ARCH_OF[r.id]===k&&!own.includes(r.id)&&!skip.includes(r.id)).map(r=>r.id);
   return a.length?{id:pick(a),k}:null;
 }
-const LEAN={crew:.35,ship:.20,reward:.25},BOSS_CAP=.08,OVERKILL_MAX=12;
+const LEAN={crew:.35,ship:.20,reward:.25},OVERKILL_MAX=12;
+/* v0.44 (owner, Dec 2): rares and capstones drop more often. Boss: 50% a rare option, split 50/50 between your top build's capstone and a regular rare.
+   Elite: 30% a rare option. Fight: 10% the card upgrade is rare (Prism/Anchor). Rare rolls at Outposts lean 75% to your top build's capstone. */
+const BOSS_RARE=.5,ELITE_RARE=.3,FIGHT_RARE_MOD=.1,CAP_LEAN=.75;
 CREW.concat(SHIP).forEach(r=>{r.img=ARCH_OF[r.id]?framedIcon(r.ic,r.c,ARCH_OF[r.id]):r.raw});
 const leanCls=k=>k?` lean" style="--lc:${ARCH[k].c}`:'';
 const randCrew=n=>shuffle(CREW.filter(r=>!r.rare&&!R.crew.includes(r.id)).map(r=>r.id)).slice(0,n);
 const rareCrew=(skip=[])=>{const caps=readyCaps().filter(id=>!skip.includes(id)),t=topArch(),tc=t&&ARCH[t].cap;
-  if(tc&&caps.includes(tc)&&rng()<.5)return tc;
+  if(tc&&caps.includes(tc)&&rng()<CAP_LEAN)return tc;
   const a=CREW.filter(r=>r.rare&&(!r.cap||caps.includes(r.id))&&!R.crew.includes(r.id)&&!skip.includes(r.id)).map(r=>r.id);return a.length?pick(a):null};
 const randShip=n=>shuffle(SHIP.filter(r=>!r.rare&&!R.ship.includes(r.id)).map(r=>r.id)).slice(0,n);
+const regRare=(skip=[])=>{const a=CREW.filter(r=>r.rare&&!r.cap&&!R.crew.includes(r.id)&&!skip.includes(r.id)).map(r=>r.id);return a.length?pick(a):null};
+/* boss split: half the time your top build's capstone (if you've unlocked it), otherwise a regular rare */
+function bossRare(skip=[]){const t=topArch(),tc=t&&ARCH[t].cap,caps=readyCaps().filter(id=>!skip.includes(id));
+  if(tc&&caps.includes(tc)&&rng()<.5)return tc;return regRare(skip)||(caps.length?pick(caps):null)}
 const rareShip=()=>{const a=SHIP.filter(r=>r.rare&&!R.ship.includes(r.id)).map(r=>r.id);return a.length?pick(a):null};
 /* v0.30 Cargo Hold: at most upgMax() upgraded cards (8 with Bigger Hold). A new upgrade on a plain card asks which upgrade to scrap; resolves false if you keep your cards */
 const UPG_BASE=6,upgMax=()=>UPG_BASE+(R&&R.crew&&R.crew.includes('biggerhold')?2:0),upgCount=()=>R.deck.filter(c=>c.mod&&!c.joker).length;
@@ -2660,15 +2724,17 @@ function updShield(){
   jShield();
 }
 function announce(t){const e=$('#sr');if(e){e.textContent='';setTimeout(()=>{e.textContent=t},30)}}
+/* v0.44 (owner): the screen's border flashes the truce color whenever an action earns Truce */
+function truceFx(){const b=document.body;b.classList.remove('trucefx');void b.offsetWidth;b.classList.add('trucefx');clearTimeout(JL.tf);JL.tf=setTimeout(()=>b.classList.remove('trucefx'),900)}
 function negEvent(k,n=1,later=false){
   if(!B||!B.negotiable)return;
   const v=(NEGV[B.crew]||{})[k];if(!v||!n)return;
-  const gain=v<0?v*n:v*n*(1+.5*R.bonus.neg)*(hasMod('noneg')?.5:1);
+  const gain=v<0?v*n:v*n*(1+.5*R.bonus.neg)*(hasMod('noneg')?.5:1)*(B.hand&&B.hand.emi?2:1); /* v0.44 Emissary Drone */
   const why=k==='tribute'&&GEST[B.crew]?GEST[B.crew].why:NEGL[k]||'';
   /* v0.28.2: truce earned while bidding counts once the hand is over (see negFlush) */
-  if(later&&B.hand&&!B.tut){(B.hand.negPend=B.hand.negPend||[]).push([k,n]);if(gain>0)floatText($('#ngB'),`+${fmt(Math.round(gain*10)/10)} TRUCE AFTER THE HAND${why?' · '+why:''}`,'#c98ab8');return}
+  if(later&&B.hand&&!B.tut){(B.hand.negPend=B.hand.negPend||[]).push([k,n]);if(gain>0&&k!=='alone')truceFx();if(gain>0)floatText($('#ngB'),`+${fmt(Math.round(gain*10)/10)} TRUCE ${k==='alone'?'IF YOU WIN THE HAND':'AFTER THE HAND'}${why?' · '+why:''}`,'#c98ab8');return}
   if(gain<0&&B.neg<=0)return;
-  B.neg=Math.max(0,B.neg+gain);
+  B.neg=Math.max(0,B.neg+gain);if(gain>0)truceFx();
   if(B.neg>=B.negMax&&(!B.tut||B.tutFree))B.halt=true;if(gain>0)sfx('neg');
   const g=fmt(Math.round(Math.abs(gain)*10)/10);
   floatText($('#ngB'),`${gain<0?'−':'+'}${g} TRUCE${why?' · '+why:''}`,gain<0?'#9aa3c8':'#ff7ad9');updShield();
@@ -2750,7 +2816,7 @@ async function runBattle(me){
 function handStrength(h,t){
   let s=0;
   for(const c of h){
-    if(c.joker)s+=3.5;else if(isRight(c,t))s+=3;else if(isLeft(c,t))s+=2.5;
+    if(c.joker)s+=c.jkA?0:3.5;else if(isRight(c,t))s+=3;else if(isLeft(c,t))s+=2.5;
     else if(c.suit===t)s+={A:1.6,K:1.4,Q:1.2,'10':1,'9':.9}[c.rank];
     else if(c.rank==='A')s+=.8;
   }
@@ -2888,14 +2954,14 @@ function dealHand(){
   for(let i=0;i<5;i++)for(let p=0;p<4;p++)H.hands[p].push(deck.pop());
   H.up=deck.pop();H.kitty=deck.slice();
   if(H.up.joker){const k=H.kitty.pop();H.kitty.unshift(H.up);H.up=k}
-  {const jp=[1,3].find(p=>H.hands[p].some(c=>c.joker)),ki=H.kitty.findIndex(c=>c.joker);
-   if(jp!=null||ki>=0){const to=H.hands[pick([0,2])],ti=rnd(to.length),src=jp!=null?H.hands[jp]:H.kitty,si=jp!=null?src.findIndex(c=>c.joker):ki;[src[si],to[ti]]=[to[ti],src[si]]}}
+  /* v0.44 (owner, Benny rework A): the Joker is dealt like any card. An alien's Joker is always blank (markJoker). */
+  markJoker(H);
   if(hasCrew('sixth')&&H.kitty.length>1&&B.dealer%2===0)H.hands[0].push(H.kitty.pop());
   if(B.crew==='wizards'){const i=rnd(5),k=rnd(H.kitty.length),a=H.hands[0][i];H.hands[0][i]=H.kitty[k];H.kitty[k]=a;H.note=`A Rave Wizard swapped away your ${cardName(a)}!`}
   if(hasMod('extracard')){
     const p=pick([1,3]),h=H.hands[p],rv=c=>RANKS.indexOf(c.rank);
     const worst=h.slice().sort((a,b)=>rv(a)-rv(b))[0],best=H.kitty.slice().sort((a,b)=>rv(b)-rv(a))[0];
-    h[h.indexOf(worst)]=best;H.kitty[H.kitty.indexOf(best)]=worst;
+    h[h.indexOf(worst)]=best;H.kitty[H.kitty.indexOf(best)]=worst;markJoker(H);
   }
   if(hasMod('obscure')||B.crew==='wraiths'){H.obscured=pick(H.hands[0]);H.obsAt=rnd(H.hands[0].length)}
   sortHand(H.hands[0],null);
@@ -2960,7 +3026,7 @@ async function bidding(){
   /* Assassins (v0.25, owner pick A): before bidding, one of them swaps its worst card for a random card of yours */
   if(B.crew==='assassins'){
     const p=pick([1,3]),h=H.hands[p],rv=c=>c.joker?99:RANKS.indexOf(c.rank),worst=h.slice().sort((a,b)=>rv(a)-rv(b))[0],i=rnd(H.hands[0].length),mine=H.hands[0][i];
-    h[h.indexOf(worst)]=mine;H.hands[0][i]=worst;if(H.obscured===mine)H.obscured=null;sortHand(H.hands[0],null);renderAll();
+    h[h.indexOf(worst)]=mine;H.hands[0][i]=worst;markJoker(H);if(H.obscured===mine)H.obscured=null;sortHand(H.hands[0],null);renderAll();
     const L=HLOG[HLOG.length-1];if(L)L.lines.push(`Assassin swap: ${seatN(p)} took ${cid(mine)}, gave ${cid(worst)}.`);
     await banner(`ASSASSIN'S SWAP<small>${N(p)} took your ${cardName(mine)} and left you the ${cardName(worst)}.</small>`,2200,'bad');
   }
@@ -3075,7 +3141,7 @@ async function playTricks(){
     if(team(w.p)===1&&hasMod('turncoat')&&!hasCrew('cleanroom')&&t.plays.some(x=>x.card.mod==='anchor')){H.tc[1]++;t.anchor=1;floatText($('#trk'),'TURNCOAT ANCHOR: +1 ALIEN TRICK','#ff3d55')}
     if(team(w.p)===0&&!hasMod('nullfield')&&t.plays.some(x=>x.card.mod==='anchor')){t.anchor=1;floatText($('#trk'),'ANCHOR CAUGHT: +1 MULT PER TRICK WON','#ffd24a')}
     turn(-1);await hitstop(90);renderTrick(w.p);updTricks();jTrickPop(t,w);
-    if(team(w.p)===0&&hasCrew('envoy')&&B.negotiable&&!B.tut&&(w.card.rank==='9'||w.card.rank==='10')&&B.neg<B.negMax){B.neg=Math.min(B.negMax,B.neg+1);if(B.neg>=B.negMax)B.halt=true;sfx('neg');floatText($('#ngB'),'+1 TRUCE · Envoy','#ff7ad9');crewCall('envoy','+1 TRUCE');updShield()}
+    if(team(w.p)===0&&hasCrew('envoy')&&B.negotiable&&!B.tut&&(w.card.rank==='9'||w.card.rank==='10')&&B.neg<B.negMax){B.neg=Math.min(B.negMax,B.neg+1);truceFx();if(B.neg>=B.negMax)B.halt=true;sfx('neg');floatText($('#ngB'),'+1 TRUCE · Envoy','#ff7ad9');crewCall('envoy','+1 TRUCE');updShield()}
     say(w.p,winLine(w.p),team(w.p)===0?'call':'pass');
     if(w.p===0&&t.pLegal){
       const others=Math.max(...t.plays.filter(x=>x.p!==0).map(x=>power(x.card,tr(),t.led)));
@@ -3155,6 +3221,7 @@ function scoreHand(H,half){
     else{if(my>=5)S.mult(4,'MARCH +4');if(H.alone)S.mult(4,'ALONE +4');if(H.alone&&my>=3&&B&&B.dare)B.dareHit=true;if(H.alone&&my>=5)S.mult(4,'LONE MARCH +4')}
   }else S.xmult(.5,'LOWERED BAR');
   if(B&&B.embassy)S.xmult(.66,'PEACE TALKS ×0.66');
+  if(H.od){src='ship:overdrive';S.xmult(3,'OVERDRIVE ×3')}
   inked.forEach(c=>{c.ink=false});
   return {steps,total:Math.floor(chips*mult),cred};
 }
@@ -3212,10 +3279,19 @@ async function resolveHand(){
   status('Hand over');
   let won=false,dealt=0;
   /* truce earned while bidding counts before scoring or Hull damage: a full bar ends the fight with no damage (owner, v0.34) */
-  /* exception (owner): a lone call that fails takes its Hull damage first, then its truce counts */
-  const lateNeg=my<3&&H.alone&&mk===0?(H.negPend||[]).filter(x=>x[0]==='alone'):[];
-  if(lateNeg.length)H.negPend=H.negPend.filter(x=>x[0]!=='alone');
-  negFlush(H);if(B.negotiable&&B.neg>=B.negMax)await sleep(0);
+  /* v0.44 (owner, Dec 2): a lone call earns its truce only if your team wins the hand; a failed lone call earns none (was: damage first, then truce) */
+  const lateNeg=[];
+  if(my<3&&H.alone&&mk===0&&H.negPend)H.negPend=H.negPend.filter(x=>x[0]!=='alone');
+  negFlush(H);
+  /* v0.44 (owner): ALL truce the hand earns counts before any scoring or damage, so a full bar ends the fight before Shields or Hull are hit.
+     Was: Exactly 3 / euchre / march and Olive Branch landed after the damage. The failed-lone-call exception above is unchanged. */
+  {const n0=B.neg,lost=!(my>=3||(R.bonus.low&&my===2));
+   if(mk===0&&my===3)negEvent('exact');
+   if(mk===1&&my>=3)negEvent(H.alone?'euchreAlone':'euchre');
+   if(my>=5)negEvent('march');
+   if(lost&&hasCrew('olive')&&B.negotiable&&B.neg<B.negMax){B.neg=Math.min(B.negMax,B.neg+1);if(B.neg>=B.negMax&&!B.tut)B.halt=true;sfx('neg');truceFx();floatText($('#ngB'),'+1 TRUCE · Olive Branch','#ff7ad9');crewCall('olive','+1 TRUCE');updShield()}
+   if(B.negotiable&&B.neg>=B.negMax)await sleep(0);
+   if(B.neg>n0)await sleep(700); /* let the truce land before the scoring starts */}
   if(my>=5){marchFx();if(B.st)B.st.marches=(B.st.marches||0)+1}
   if(my>=3||(R.bonus.low&&my===2)){
     if(my>=3)jCelebrate(my>=5?'march':mk===1?'euchre':null,H.alone&&mk===0);
@@ -3255,8 +3331,11 @@ async function resolveHand(){
         if(add||nx||g){dmg=Math.round((dmg+add)*1.5**nx);if(g)loseCr(g,'turncoat');
           why+=` Turncoat Tech: your upgraded cards hit back${add?` (+${add} Hull)`:''}${nx?` (×${1.5**nx} Hull)`:''}${g?`, and they took ¢${g}`:''}.`}
       }
+      if(mk===0&&jkHeld(H)&&R.crew.includes('benny')&&!hasMod('nocrew')&&dmg>0){dmg*=2;why+=' The house always wins: euchred holding The Benny, double Hull damage.'}
+      if(H.od&&dmg>0){dmg*=2;why+=' Overdrive backfired: double Hull damage.'}
       const raw=dmg;
       if(!hasMod('nocrew'))for(const id of R.crew)if(CREW_[id].dmg){const d0=dmg;dmg=CREW_[id].dmg(dmg,H);if(dmg!==d0)crewCall(id,dmg===0?'NO DAMAGE':dmg<d0?(dmg===Math.ceil(d0/2)?'HALF DAMAGE':'DAMAGE −'+Math.round((1-dmg/d0)*100)+'%'):'DAMAGE ×'+Math.round(dmg/d0*100)/100)}
+      if(H.cloak&&dmg>0){dmg=0;why+=' Cloaking Device: no Hull damage.'}
       let toll='';
       if(hasMod('tax')&&R.credits>0){const t=loseCr(3,'tax');toll=` Toll Booth: −¢${t}.`}
       if(dmg>0)jIncoming(1900);
@@ -3265,7 +3344,6 @@ async function resolveHand(){
       if(dmg>0){dmgHull(dmg);sfx('hit');floatText($('#hbI'),'-'+dmg,'#ff3d55');
         if(hasCrew('thorns')){B.thorns=(B.thorns||0)+1;crewCall('thorns',`THORN ${B.thorns}`)}
         if(hasCrew('dmgctl')&&!H.dcUsed){H.dcUsed=1;gainFuel(1);crewCall('dmgctl','+1 FUEL')}}
-      if(!won&&hasCrew('olive')&&B.negotiable&&B.neg<B.negMax){B.neg=Math.min(B.negMax,B.neg+1);if(B.neg>=B.negMax)B.halt=true;sfx('neg');floatText($('#ngB'),'+1 TRUCE · Olive Branch','#ff7ad9');crewCall('olive','+1 TRUCE');updShield()}
       if(!won)promptMe('Hand lost.',`${why} −${dmg} Hull.${toll}`);
     }
     if(lateNeg.length){H.negPend=lateNeg;negFlush(H)}
@@ -3276,9 +3354,6 @@ async function resolveHand(){
     const moons=cap.filter(c=>c.suit==='M').length;
     if(moons){R.credits+=moons;floatText($('#crT'),`+¢${moons}`,'#ffd24a')}
   }
-  if(mk===0&&my===3)negEvent('exact');
-  if(mk===1&&my>=3)negEvent(H.alone?'euchreAlone':'euchre');
-  if(my>=5)negEvent('march');
   if(won)gainFuel(1+(my>=5?1:0)+R.bonus.fuel);
   if(my>=3){R.streak++;R.lossStreak=0;R.wins++}else{R.streak=0;R.lossStreak++}
   R.hands++;updHUD();
@@ -3317,9 +3392,9 @@ async function winBattle(how,kind,one){
   let opts=[];
   const lr=leanPick('crew',LEAN.reward),c=(lr?[lr.id]:[]).concat(randCrew(3).filter(id=>!lr||id!==lr.id)).slice(0,k==='fight'?1:2),s=randShip(1);
   c.forEach((id,j)=>opts.push({html:crewOpt(id),lean:j===0&&lr?lr.k:null,f:()=>addCrew(id)}));
-  if(k==='boss'){const caps=readyCaps();if(caps.length&&rng()<BOSS_CAP){const id=pick(caps);opts.push({html:crewOpt(id),rare:1,f:()=>addCrew(id)})}}
+  if((k==='boss'&&rng()<BOSS_RARE)||(k==='elite'&&rng()<ELITE_RARE)){const id=k==='boss'?bossRare(c):rareCrew(c);if(id)opts.push({html:crewOpt(id),rare:1,f:()=>addCrew(id)})}
   s.forEach(id=>opts.push({html:shipOpt(id),f:()=>gainShip(id)}));
-  if(k==='fight')genMods(1).forEach(o=>opts.push({html:modOpt(o),f:()=>addMod(o.card,o.mod)}));
+  if(k==='fight')genMods(1,rng()<FIGHT_RARE_MOD).forEach(o=>opts.push({html:modOpt(o),rare:!!MODS[o.mod].rare,f:()=>addMod(o.card,o.mod)}));
   await choose(how==='truce'?'SPOILS':k==='boss'?'BOSS DEFEATED':'SHIELDS DOWN',head+(opts.length?'<p class="dim">Choose one reward:</p>':''),opts,opts.length?SKIP_CR:true,true);
   fxClear();
   if(k==='boss'){R.pool++;genMap()}
@@ -3368,7 +3443,7 @@ function fightReport(st,crWin,fuWin){return new Promise(res=>{
 /* Outpost (v0.22): REROLL swaps the Crew Mates, Ship Upgrade and card mods; ¢5, +¢2 per reroll, resets each Outpost */
 const REROLL_BASE=6,REROLL_STEP=2; /* v0.25: ¢6 (was ¢5), +¢2 each time */
 /* rare items (v0.24): each Crew/Ship/card slot has RARE_CHANCE to hold a rare instead */
-const RARE_CHANCE=.10,RARE_PRICE={crew:40,ship:35,mod:22};
+const RARE_CHANCE=.20, /* v0.44: was .10 */RARE_PRICE={crew:40,ship:35,mod:22};
 const rareCrewPrice=id=>id==='benny'?60:RARE_PRICE.crew; /* v0.39: The Benny costs +50% */
 /* v0.25: every Outpost price (and the reroll) +20% */
 const PRICE_SCALE=1.2;
@@ -3438,8 +3513,8 @@ const jackOf=s=>R.deck.find(x=>!x.joker&&x.rank==='J'&&x.suit===s);
 const mirrorable=()=>R.deck.filter(c=>c.mod&&!c.joker&&twinOf(c)&&!twinOf(c).mod);
 const upgraded=()=>R.deck.filter(c=>c.mod&&!c.joker);
 /* a screen of .opt choices that resolves with the picked index (or -1 for the last "leave" button) */
-function choosePick(title,body,items,leave='LEAVE'){return new Promise(res=>{
-  screen(title,`${body}<div class="opts cpick">${items.map((h,i)=>`<button class="opt pb" data-i="${i}" style="grid-template-columns:1fr">${h}</button>`).join('')}</div><button class="btn g" id="sk">${leave}</button>`);
+function choosePick(title,body,items,leave='LEAVE',wide=false){return new Promise(res=>{ /* wide (v0.44): full perk tiles, like rewards, instead of compact card tiles */
+  screen(title,`${body}<div class="opts${wide?'':' cpick'}">${items.map((h,i)=>`<button class="opt pb" data-i="${i}"${wide?'':' style="grid-template-columns:1fr"'}>${h}</button>`).join('')}</div><button class="btn g" id="sk">${leave}</button>`);
   app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{sfx('ok');res(+b.dataset.i)});$('#sk').onclick=()=>res(-1);
 })}
 const cardLine=(c,extra='')=>`<span class="cl">${cardHTML(c,{w:34})}<span><b>${cardName(c)}</b>${c.mod?` · ${MODS[c.mod].name}`:''}${extra}</span></span>`;
@@ -3572,10 +3647,25 @@ const EVENTS=[
  {g:'salvage',t:'FUEL DEPOT',img:()=>SPR.an_salvage,d:'A refinery orbiting a gas giant. The pumps still work.',o:[
    {l:'Fill the tanks',e:'+4 Fuel',f:()=>{gainFuel(4);return 'Tanks topped up.'}},
    {l:'Sell your fuel',e:'Lose all Fuel, +¢4 per Fuel sold',f:()=>{const n=R.fuel;R.fuel=0;R.credits+=4*n;return `Sold ${n} Fuel for ¢${4*n}.`}}]},
+ /* v0.44 (owner): trade 2 perks of a build for its capstone */
+ {g:'salvage',t:'RETROFIT DOCK',img:()=>SPR.an_salvage,can:()=>tradeBuilds().length>0,d:'A retrofit crew can rebuild two of your parts into something much better.',o:[
+   {l:'Trade in',e:'Give up 2 Crew Mates or Ship Upgrades from the same build. Get that build\'s capstone.',f:async()=>{
+     const ks=tradeBuilds();let k=ks[0];
+     if(ks.length>1){const i=await choosePick('RETROFIT DOCK','<p>Which capstone do you want?</p>',ks.map(k=>{const C=CREW_[ARCH[k].cap];return `<img class="px" src="${C.img}" alt=""><b>${C.n}<i>RARE CAPSTONE</i></b><span>${C.d}</span>`}),'CANCEL',true);if(i<0)return 'Maybe next time.';k=ks[i]}
+     const cap=ARCH[k].cap,gone=[];
+     for(let n=0;n<2;n++){const L=tradeParts(k).filter(x=>!gone.some(g=>g.k===x.k&&g.id===x.id));
+       const i=await choosePick('RETROFIT DOCK',`<p>Give up ${n?'one more':'two'} to build <b>${CREW_[cap].n}</b>:</p>`,L.map(x=>{const d=x.k==='crew'?CREW_[x.id]:SHIP_[x.id];return `<img class="px" src="${d.img}" alt=""><b>${d.n}<i>${x.k==='crew'?'CREW MATE':'SHIP UPGRADE'}</i></b><span>${d.d}</span>`}),'CANCEL',true);
+       if(i<0)return 'You keep your parts.';gone.push(L[i])}
+     for(const x of gone){if(x.k==='crew')dropCrew(R.crew.indexOf(x.id));else R.ship.splice(R.ship.indexOf(x.id),1)}
+     if(!await addCrew(cap)){for(const x of gone){if(x.k==='crew')gainCrew(x.id);else R.ship.push(x.id)}return 'You keep your parts.'}
+     jot('trade',gone.map(x=>x.id).join('+')+'>'+cap);updHUD();return `${gone.map(x=>(x.k==='crew'?CREW_:SHIP_)[x.id].n).join(' and ')} became ${CREW_[cap].n}.`}},
+   {l:'Leave',e:'Nothing happens',f:()=>'You fly on.'}]},
  {g:'salvage',t:'ABANDONED SHIPYARD',img:()=>SPR.an_salvage,d:'Half-built hulls hang in the dark.',o:[
    {l:'Scavenge parts',e:'Gain a random Ship Upgrade',f:async()=>{const s=randShip(1)[0];if(s){await gainShip(s);return `Installed: ${SHIP_[s].n}.`}return 'Nothing useful.'}},
    {l:'Reinforce the hull',e:'+5 max Hull',f:()=>{R.hullMax+=5;heal(5);return '+5 max Hull.'}}]}
 ];
+const tradeParts=k=>R.crew.filter(id=>ARCH_OF[id]===k&&id!==ARCH[k].cap).map(id=>({k:'crew',id})).concat(R.ship.filter(id=>ARCH_OF[id]===k).map(id=>({k:'ship',id})));
+const tradeBuilds=()=>Object.keys(ARCH).filter(k=>!R.crew.includes(ARCH[k].cap)&&tradeParts(k).length>=2);
 async function shrine(suits){
   dmgHull(5);const js=suits.map(jackOf).filter(Boolean),j=js.find(c=>!c.mod)||pick(js);const m=rollMod();
   if(!await addMod(j,m))return 'You keep your old upgrades. The shrine keeps your plating anyway.';
@@ -4057,13 +4147,13 @@ const CDX_TABS=[
 const cdxRow=(img,name,tag,desc,extra='')=>`<div class="item cdx"><img class="px" src="${img}" alt=""><b>${name}${tag?`<i>${tag}</i>`:''}</b><span>${desc}</span>${extra}</div>`;
 function cdxBody(tab){
   if(tab==='crew')return `<p class="cdxi">Crew Mates are passive bonuses. Once recruited they stay for the whole run and trigger on their own when your team scores. Find them as fight rewards, at Outposts and in Anomalies. Rare ones only turn up at Outposts (about 1 slot in 10). You can have up to 6.</p>`+
-    CREW.map(r=>cdxRow(r.img,r.n,r.rare?'RARE · OUTPOSTS ONLY':'',r.d)).join('');
+    CREW.map(r=>cdxRow(r.img,r.n,r.cap?'RARE CAPSTONE · OWN 2 OF ITS BUILD FIRST':r.rare?'RARE · OUTPOSTS, ELITES, BOSSES':'',r.d)).join('');
   if(tab==='ship')return `<p class="cdxi">Ship Upgrades are abilities you tap to use. In a fight, open UPGRADES and spend Fuel. Your team earns 1 Fuel per hand won, 2 for a march (max 6). Several upgrades work only once per fight. You can install up to 3.</p>`+
     SHIP.map(r=>cdxRow(r.img,r.n,`${r.rare?'RARE · ':''}${r.cost?r.cost+' FUEL':'FREE'}${r.per?' · ONCE PER FIGHT':''}`,r.d,r.win.length?`<em>Use: ${r.win.map(w=>WINNAME[w]).join(', ')}.</em>`:'')).join('');
   if(tab==='cards'){
     const smp={plasma:'SA',quantum:'MK',neutron:'PQ',gilded:'C10',prism:'CQ',anchor:'M9'};
     return `<p class="cdxi">A card upgrade improves one card in your deck for the rest of the run. It triggers when you or your partner play that card and your team wins the trick. Get them from rewards, Outposts, Anomalies and Field Forge. See yours in your SHIP's cargo hold or MENU › YOUR DECK.</p>`+
-      Object.entries(MODS).map(([k,m])=>{const id=smp[k];return `<div class="item cdx">${cardHTML({id,suit:id[0],rank:id.slice(1),mod:k},{w:40})}<b>${m.name}<i>${m.tag} · ${m.rare?'RARE · OUTPOSTS ONLY':k==='neutron'?'UNCOMMON':k==='gilded'?'UNCOMMON':'COMMON'}</i></b><span>${m.d}</span></div>`}).join('');
+      Object.entries(MODS).map(([k,m])=>{const id=smp[k];return `<div class="item cdx">${cardHTML({id,suit:id[0],rank:id.slice(1),mod:k},{w:40})}<b>${m.name}<i>${m.tag} · ${m.rare?'RARE · OUTPOSTS, FIGHT REWARDS':k==='neutron'?'UNCOMMON':k==='gilded'?'UNCOMMON':'COMMON'}</i></b><span>${m.d}</span></div>`}).join('');
   }
   if(tab==='truce')return `<p class="cdxi">Fill an alien crew's pink TRUCE bar and the fight ends peacefully. You get +¢5, the normal fight reward, and you pick one of three deal terms below. Each crew wants something different (see ALIENS). Bosses and the Black Hole never agree to a truce.</p>`+
     NEGB.map(b=>cdxRow(mkIcon('ring','#ff7ad9'),b.n,'DEAL TERMS',b.d)).join('');
@@ -4085,10 +4175,19 @@ function showCodex(tab='crew'){
 }
 
 /* ============ PATCH NOTES (v0.23): player-facing changes, newest first. Add a block for every release. ============ */
-const GAME_VER='0.43.0';
+const GAME_VER='0.44.0';
 const PN_KEY='galactrix.seenver';
 const pnSeen=()=>{try{return localStorage.getItem(PN_KEY)===GAME_VER}catch(e){return true}};
 const PATCH=[
+ {v:'0.44.0',t:'Rare finds',n:['Bosses: 50% chance to offer a rare Crew Mate. Half the time it\'s the capstone of your biggest build (once you\'ve unlocked it), otherwise a regular rare.',
+ 'Elites: 30% chance to offer a rare Crew Mate. Outposts: rare items show up twice as often (1 slot in 5), and a rare Crew Mate is your top build\'s capstone 75% of the time once it\'s unlocked.',
+ 'Fight rewards: the card upgrade is sometimes rare (Prism or Anchor).',
+ 'Own 2 perks of a build and its capstone unlocks: those perks now glow on YOUR SHIP, and tapping one names the capstone.',
+ 'New Salvage stop, RETROFIT DOCK: trade 2 Crew Mates or Ship Upgrades from one build for that build\'s capstone.',
+ 'Card Sharp and Face Value perks now have their own frames (teal card edge, orange with a gold crown).',
+ 'The Benny reworked: its Joker is now dealt like any card, so an alien can get it (it\'s blank in their hands). And the house always wins: get euchred on your own call while holding it and you take double Hull damage.',
+ 'Truce now always comes first: a hand\'s truce points (Exactly 3, euchre, march, going alone, Olive Branch) land before any damage, so a full bar ends the fight before Shields or Hull are hit. Going alone only earns its truce if you win the hand. The screen\'s border flashes pink whenever you earn Truce.',
+ 'Seven new rare Ship Upgrades: Tractor Beam (swap a card with the face-up card), Cloaking Device (no Hull damage this hand), Emissary Drone (double Truce this hand), Overdrive (6 Fuel: ×3 Mult if you win, double damage if you lose), Royal Summons (trade your lowest card for a face card, once per hand), Ace in the Sleeve (play a card from the pool) and Fabricator (copy an upgrade onto another card for the fight).']},
  {v:'0.43.0',t:'Card Sharp',n:['Each fight now opens with a draw for the deal: your dealer UFO deals cards face up around the table, and the first black Jack (Spades or Clubs) deals first. Tap the table to skip. Captain\'s Chair skips the draw: you deal.','New build, Card Sharp (teal frame): Sleight of Hand, Cold Deck, Skim, Hot Potato and the Second Draw Ship Upgrade work the draw. Hijack the Deal, Overkill and First Strike join it. Capstone: Deal Me In, the UFO draws before every hand.','New build, Face Value (orange frame): Ace No Face, Lone Comet, Void Queen, Moon Rock, Space Junk and the new King\'s Ransom. Capstone: Court Is in Session, +1 Mult for each Jack, Queen, King or Ace in a trick your team wins.','New Tank perks: Bulkhead (+10 max Hull), Damage Control (+1 Fuel when you take Hull damage) and Thorns (each hit you take powers up your next win). New Upgrade perks: Clean Room, Bigger Hold (8 upgraded cards) and Full Arsenal.','Reworked: Loaded Dice (Gamble perks can fire again, 1 in 4, and chain), Reactive Armor (Hull damage your perks prevent becomes Damage Points), Envoy (+1 Truce for a trick won with a 9 or 10), X-Ray Specs (once per fight, the whole hand), Wild Star (grabs the best upgraded card in the pool). Polarity Flip costs 3 Fuel.','New alien modifiers: Red Herring (red Jacks count in the draw) and Pit Boss (your Card Sharp perks do nothing).','Hyperjump no longer belongs to a build.',
  'Game feel pass: cards squash and click when you tap and play them; a wrong tap wiggles. Trick wins freeze for a beat, punch and spark (Bowers hit harder). Scores roll up and slam home, shaking more the bigger the hit.',
  'Health bars leave a pale trail when they drop, aliens flinch when hit, and credits fly into your counter. Big moments get a celebration: march, euchring them, winning alone, Shields down, Boss kills.',
@@ -4147,7 +4246,7 @@ function showPatchNotes(){
 }
 window.__G={map:{gen:()=>{genMap();return R.map}},ev:{show:t=>showEvent(t),list:()=>EVENTS,kinds:AN_KIND,get shell(){return SHELL_W}},cnt:{seen:(s,x)=>seenCount(s,x),hold:(s,x)=>holdCount(s,x)},arch:{ARCH,ARCH_OF,count:()=>archCount(),ready:()=>readyCaps(),top:()=>topArch(),lean:(k,p)=>leanPick(k,p),rare:s=>rareCrew(s),CREW,SHIP,MODS},alien:{roll:(k,g,c)=>rollMods(k,g,c),boss:g=>bossCrew(g),tier:MOD_TIER},music:{start:()=>musicStart(),get MUS(){return MUS},bus:(ac,d)=>musicBus(ac,d),tick:(ac,b,st,t)=>mTick(ac,b,st,t),e8:MUSIC.e8},win:h=>winBattle(h),neg:{ev:(k,n,l)=>negEvent(k,n,l),flush:H=>negFlush(H)},parting:H=>partingShot(H),seed:{clean:cleanSeed,daily:dailySeed},forceRng:f=>{RNG_FIX=f},shop:()=>showShop(),fight:(nd,m)=>startBattle(nd,m),gainCrew:id=>gainCrew(id),useShip:i=>useShip(i),showMap:()=>showMap(),get R(){return R},get B(){return B},set speed(v){SPEED=v},fx:{truce:()=>fxTruce(),shields:()=>fxShields(),boom:()=>fxBoom()},ai:{o1:()=>aiOrder1(0).order,b2:st=>aiBid2(0,st).suit,play:()=>B.hand.hands[0].indexOf(aiPlay(0)),play2:()=>B.hand.hands[2].indexOf(aiPlay(2)),dbg:{score:H=>scoreHand(H,false),resolve:()=>resolveHand(),topTrump:(c,p)=>topTrump(c,p),aiPlay:p=>aiPlay(p),oddsHand:h=>oddsHand(h),hlogText:()=>hlogText()},disc:()=>B.hand.hands[0].indexOf(discardChoice(B.hand.hands[0],B.hand.trump))},bug:{open:e=>bugReport(e),pack:o=>packCode(o),unpack:t=>unpackCode(t),facts:e=>bugFacts(e),hlog:()=>hlogText()},ui:{loseCr:(n,k)=>loseCr(n,k),dcard:w=>dailyCard(w),send:e=>sendRun(e),report:e=>runReport(e),fuelCost:id=>fuelCost(SHIP_[id]),addMod:(c,m)=>addMod(c,m),upg:()=>upgCount(),sell:b=>showSell(b||(()=>{})),poolSwap:(t,s2,m,c)=>poolSwap(t,s2,m,c),house:()=>houseRules(),heal:n=>heal(n)},h:{cardChips,jokerLive,legal,power,winnerOf,isRight,isLeft,isBower,effSuit,lowVal,team,hs:handStrength}};
 window.__G.lines=WIN_LINES; /* test hook (v0.42.1) */
-window.__G.t={updHUD,shake,burst,hitstop,coinFly,JX,upgMax,dealerDraw,hasCrew,drawWins,diceChain,setB:x=>{B=x},getB:()=>B,AIMODS,ARCH,CREW_,SHIP_}; /* test hooks (v0.43) */
+window.__G.t={crewOpt,shipOpt,rareCrew,readyCaps,updHUD,shake,burst,hitstop,coinFly,JX,upgMax,dealerDraw,hasCrew,drawWins,diceChain,setB:x=>{B=x},getB:()=>B,AIMODS,ARCH,CREW_,SHIP_}; /* test hooks (v0.43) */
 showTitle();
 }
 </script>
