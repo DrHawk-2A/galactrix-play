@@ -885,6 +885,56 @@ body.sa .modal{padding-top:max(16px,calc(env(safe-area-inset-top) + 6px));paddin
 .land .modal.house .hgrp{display:flex;gap:18px;justify-content:center;align-items:flex-start}
 .land .modal.house .hgrp>div{flex:none;text-align:center}
 .land .modal.house .hgrp>div:nth-child(2){max-width:200px}
+/* v0.43 dealer-draw robot */
+.ddbot{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:8;pointer-events:none}
+.ddbot img{width:60px;height:52px;display:block;filter:drop-shadow(0 3px 0 rgba(0,0,0,.5));animation:ufobob 1.1s ease-in-out infinite}
+@keyframes ufobob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@media (prefers-reduced-motion:reduce){.ddbot img{animation:none}}
+.slot.ddwin .card{box-shadow:0 0 0 3px #ffd24a,0 0 14px #ffd24a}
+/* v0.43 Loaded Dice chain: the score box shakes harder and glows hotter on each retrigger */
+#capt.ld1{animation:ldk1 .35s}#capt.ld2{animation:ldk2 .45s}#capt.ld3{animation:ldk3 .6s}
+@keyframes ldk1{25%{transform:translateX(-2px)}75%{transform:translateX(2px)}}
+@keyframes ldk2{20%{transform:translate(-4px,1px)}40%{transform:translate(4px,-1px)}60%{transform:translate(-3px,0)}80%{transform:translate(3px,1px)};box-shadow:0 0 12px #ffd24a}
+@keyframes ldk3{10%{transform:translate(-6px,2px) rotate(-1deg)}30%{transform:translate(6px,-2px) rotate(1deg)}50%{transform:translate(-5px,1px)}70%{transform:translate(5px,-1px)}90%{transform:translate(-2px,0)};filter:drop-shadow(0 0 10px #ff3dd0)}
+@media(prefers-reduced-motion:reduce){#capt.ld1,#capt.ld2,#capt.ld3{animation:none}}
+
+.bar>em.hpips{position:absolute;right:2px;bottom:calc(100% - 1px);display:flex;gap:3px;align-items:center;z-index:3;pointer-events:none;font:8px/1 'Press Start 2P',monospace;font-style:normal;text-shadow:1px 1px 0 #000}
+.bar>em.hpips:empty{display:none}
+.hpips i{background:#0a0a22;padding:1px 3px;border:1px solid currentColor}
+.hpips .thp{color:#7fe07f;font-style:normal;letter-spacing:-1px}.hpips .arp{color:#8fe8ff;font-style:normal}
+#table.tint::before{content:'';position:absolute;inset:0;pointer-events:none;z-index:1;background:radial-gradient(circle at 50% 50%,var(--tint) 0,transparent 70%);opacity:0;animation:tint 1.1s ease-out}
+@keyframes tint{15%{opacity:.35}100%{opacity:0}}
+#table.celeb .felt{animation:celeb .9s ease-out}
+@keyframes celeb{20%{filter:brightness(1.6) saturate(1.4)}}
+body.incoming .hullstat .bar{animation:incoming .38s steps(2) infinite}
+@keyframes incoming{50%{box-shadow:0 0 0 2px #ff3d55,0 0 14px #ff3d55;background:#3a0010}}
+.tapfoot{animation:tapfoot .5s steps(2) 4}
+@keyframes tapfoot{50%{translate:0 -3px;rotate:-4deg}}
+.ufopeek{position:absolute;right:-24px;opacity:0;bottom:12%;width:48px;height:42px;z-index:7;pointer-events:none;animation:ufopeek 3.6s ease-in-out forwards;filter:drop-shadow(0 3px 0 rgba(0,0,0,.5))}
+@keyframes ufopeek{0%{right:-24px;opacity:0}25%,72%{right:6px;opacity:1}35%{translate:0 -4px}48%{translate:0 2px}60%{translate:0 -3px}100%{right:-24px;opacity:0}}
+@media (prefers-reduced-motion:reduce){body.incoming .hullstat .bar,.tapfoot,.ufopeek{animation:none}}
+.tip{display:block;margin-top:8px;padding:6px 8px;border:2px dashed #3a3f7a;color:#c8d0f0;font-size:.92em}
+.tip b{color:var(--gold);font:9px 'Press Start 2P',monospace;margin-right:4px}
+#jlab .jdemo{display:flex;align-items:center;gap:12px;margin:8px 0}#jlab .jdemo .bar{flex:1}#jlab #jlN{font:14px 'Press Start 2P',monospace;color:var(--gold);min-width:70px}
+#jlab .jgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:4px;margin-top:6px}#jlab .jgrid .btn{font-size:9px;padding:8px 4px}
+body:not(.land) #sub .tip{position:absolute;left:8px;right:8px;bottom:6px;margin:0;font-size:15px;line-height:1.15}
+/* ===== v0.43 juice ===== */
+.bar>b.gh{position:absolute;inset:0 auto 0 0;width:0;background:#fff;opacity:.55;transition:width .55s ease-in .3s}
+#pxfx{position:fixed;left:0;top:0;width:100vw;height:100vh;pointer-events:none;z-index:85;image-rendering:pixelated}
+.coinfx{width:18px;height:18px;display:block;filter:drop-shadow(1px 1px 0 #000)}
+.crloss{animation:crloss .5s steps(5)}
+@keyframes crloss{30%{color:#ff3d55;scale:1.14}}
+.healfx .bar{animation:healfx .7s ease-out}
+@keyframes healfx{30%{box-shadow:0 0 0 2px #5dffa0,0 0 12px #5dffa0}}
+.flinch{animation:flinch .36s steps(4)}
+@keyframes flinch{25%{translate:-4px 0;filter:brightness(2.2)}50%{translate:4px 0;filter:brightness(1.4) saturate(2)}75%{translate:-2px 0}}
+body.lowhull::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:55;box-shadow:inset 0 0 70px 6px rgba(255,30,60,.5);animation:lowhb 1.4s ease-in-out infinite}
+@keyframes lowhb{0%,100%{opacity:.25}12%{opacity:1}26%{opacity:.4}38%{opacity:.85}}
+body.lowhull .hullstat .bar{animation:lowbar 1.4s steps(2) infinite}
+@keyframes lowbar{12%,38%{box-shadow:0 0 0 2px #ff3d55}}
+button:not(:disabled):active,[role=button]:active,.node:active{scale:.95}
+#hand .card.illegal{transition:filter .2s}
+@media (prefers-reduced-motion:reduce){body.lowhull::after,body.lowhull .hullstat .bar{animation:none}}
 </style>
 </head>
 <body>
@@ -931,15 +981,18 @@ function audio(){
 }
 const applyVol=()=>{if(MASTER)MASTER.gain.setTargetAtTime(muted?0:VOL,AC.currentTime,.03)};
 function setVol(v){VOL=Math.max(0,Math.min(1,v));try{localStorage.setItem('gx_vol',String(VOL))}catch(e){}applyVol()}
-function sfx(type,pm=1){
+function sfx(type,pm=1,gm=1){
   if(muted||!VOL)return;
   try{
     audio();
-    const P={card:[520,.05,'square'],chip:[700,.05,'square'],mult:[330,.08,'square'],x:[200,.2,'sawtooth'],laser:[1400,.3,'sawtooth'],hit:[110,.35,'square'],ok:[660,.15,'triangle'],coin:[1200,.08,'square'],neg:[900,.12,'triangle']}[type]||[440,.05,'square'];
+    const P={card:[520,.05,'square'],chip:[700,.05,'square'],mult:[330,.08,'square'],x:[200,.2,'sawtooth'],laser:[1400,.3,'sawtooth'],hit:[110,.35,'square'],ok:[660,.15,'triangle'],coin:[1200,.08,'square'],neg:[900,.12,'triangle'],tick:[1250,.025,'square'],thud:[150,.09,'triangle'],thwack:[300,.05,'square'],whoosh:[900,.28,'sawtooth'],spark:[1800,.07,'triangle'],beat:[70,.14,'sine'],alarm:[620,.22,'square'],slam:[90,.3,'square'],sizzle:[2400,.18,'sawtooth'],fan:[523,.5,'triangle']}[type]||[440,.05,'square'];
+    if(type!=='chip')pm*=1+(Math.random()-.5)*.07; /* v0.43 juice: small random pitch so repeats don't drone (cosmetic, never the seeded rng) */
     const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime;
     o.type=P[2];o.frequency.setValueAtTime(P[0]*pm,t);
-    if(type==='laser'||type==='hit')o.frequency.exponentialRampToValueAtTime(40,t+P[1]);
-    g.gain.setValueAtTime(.05,t);g.gain.exponentialRampToValueAtTime(.0001,t+P[1]);
+    if(type==='laser'||type==='hit'||type==='whoosh'||type==='slam'||type==='beat')o.frequency.exponentialRampToValueAtTime(type==='beat'?45:40,t+P[1]);
+    if(type==='alarm'){o.frequency.setValueAtTime(P[0]*pm,t);o.frequency.setValueAtTime(P[0]*pm*.75,t+P[1]/2)}
+    if(type==='fan')o.frequency.setValueAtTime(P[0]*pm*1.26,t+.12),o.frequency.setValueAtTime(P[0]*pm*1.5,t+.24),o.frequency.setValueAtTime(P[0]*pm*2,t+.36);
+    g.gain.setValueAtTime(.05*gm,t);g.gain.exponentialRampToValueAtTime(.0001,t+P[1]);
     o.connect(g).connect(MASTER);o.start(t);o.stop(t+P[1]+.02);
   }catch(e){}
 }
@@ -1009,6 +1062,8 @@ function musicStart(){
 }
 /* music starts on the first tap (browsers need a gesture), and the sound pauses while the game is in the background */
 document.addEventListener('pointerdown',()=>musicStart(),{once:true,capture:true});
+/* v0.43 juice: every button gives a tiny press tick (the visual press is CSS :active) */
+document.addEventListener('pointerdown',e=>{const b=e.target.closest&&e.target.closest('button:not(:disabled),[role=button],.node');if(b&&!b.closest('#hand'))sfx('tick',1.15,.45)},{capture:true});
 document.addEventListener('keydown',()=>musicStart(),{once:true,capture:true});
 document.addEventListener('visibilitychange',()=>{if(!AC)return;if(document.hidden)AC.suspend();else{AC.resume();if(MUS.on)MUS.next=Math.max(MUS.next,AC.currentTime+.1)}});
 
@@ -1042,6 +1097,8 @@ const SPR={
   void:spr(['...ooo...','.ooKKKoo.','.oKKKKKo.','YOKKKKKOY','OOOOOOOOO','YOKKKKKOY','.oKKKKKo.','.ooKKKoo.','...ooo...'],{o:'#4a2a8a',K:'#000000',O:'#ff8a1e',Y:'#ffd24a'})
 };
 SPR.hole=SPR.void;SPR.robo=SPR.droid;
+/* v0.43 dealer UFO (Claude placeholder, owner picked concept B; swap for the artist's mascot): idle, blink, spit */
+SPR.ufo=spr(['...............','.....VVVVV.....','...vvvvvvvvv...','....SSSSSSS....','..SSSSSSSSSSS..','.SSSSKSSSKSSSS.','.SSSPSSKSSPSSS.','RRYRRYRRRYRRYRR','.DDDDDDDDDDDDD.','....DDKKKDD....','...............','...............'],{V:'#2fbf6a',v:'#1c7a44',S:'#c8d0f0',R:'#9aa3c8',D:'#6a74a8',Y:'#ffd24a',K:'#1a1a2e',P:'#ff7ab0',W:'#ffffff',O:'#ff9f43'});SPR.ufoB=spr(['...............','.....VVVVV.....','...vvvvvvvvv...','....SSSSSSS....','..SSSSSSSSSSS..','.SSSSSSSSSSSSS.','.SSSPKSKSKPSSS.','RRYRRYRRRYRRYRR','.DDDDDDDDDDDDD.','....DDKKKDD....','...............','...............'],{V:'#2fbf6a',v:'#1c7a44',S:'#c8d0f0',R:'#9aa3c8',D:'#6a74a8',Y:'#ffd24a',K:'#1a1a2e',P:'#ff7ab0',W:'#ffffff',O:'#ff9f43'});SPR.ufoS=spr(['...............','.....VVVVV.....','...vvvvvvvvv...','....SSSSSSS....','..SSSSSSSSSSS..','.SSSSKSSSKSSSS.','.SSSPSKKKSPSSS.','RRYRRYRRRYRRYRR','.DDDDDDDDDDDDD.','....DDWWWDD....','......WOW......','......WWW......'],{V:'#2fbf6a',v:'#1c7a44',S:'#c8d0f0',R:'#9aa3c8',D:'#6a74a8',Y:'#ffd24a',K:'#1a1a2e',P:'#ff7ab0',W:'#ffffff',O:'#ff9f43'});
 SPR.X=spr(['P.......P','PP.....PP','PYP...PYP','PPPPPPPPP','.PWPPPWP.','.PPPPPPP.','..PWWWP..','...PPP...','....Y....'],{P:'#ff7ad9',Y:'#ffd24a',W:'#ffffff'});
 SPR.star=spr(['....Y....','....Y....','...YYY...','YYYYWYYYY','.YYYYYYY.','..YYYYY..','..YY.YY..','.YY...YY.','.Y.....Y.'],{Y:'#ffd24a',W:'#fff6c0'});
 /* PLACEHOLDER crews (v0.20): stand-ins until the owner's alien designs land */
@@ -1178,33 +1235,52 @@ const CREW=[
  {id:'momentum',rare:1,n:'Momentum',ic:'orb',c:'#ff8a1e',d:'When your team wins a hand: +half the Mult of your last winning hand. Resets each fight.',hand:S=>{const m=Math.floor((R.mom||0)/2);if(m)S.mult(m,'MOMENTUM +'+m)}},
  {id:'slots',rare:1,n:'Slot Machine',ic:'star',c:'#5dffa0',d:'When your team wins a hand: spin 3 reels. Two of a kind +3 Mult, three of a kind ×2 Mult, three stars ×3 Mult.',hand:S=>spinSlots(S)},
  /* v0.30 Diplomat crew (truce pink) */
- {id:'envoy',n:'Envoy',ic:'ring',c:'#ff7ad9',d:'Truce you earn +50%.'},
+ {id:'envoy',n:'Envoy',ic:'ring',c:'#ff7ad9',d:'When your team wins a trick with a 9 or 10: +1 Truce.'},
  {id:'peace',n:'Peacekeeper',ic:'ring',c:'#ff9ee0',d:'When a fight lets you make a truce: the Truce bar starts 25% full.'},
  {id:'olive',n:'Olive Branch',ic:'ring',c:'#ffb8e8',d:'When your team loses a hand: +1 Truce.'},
  {id:'gift',n:'Gift Exchange',ic:'ring',c:'#ff5fc8',d:'When you make a truce: choose from 4 truce bonuses instead of 3, and +¢5.'},
  {id:'immune',n:'Diplomatic Immunity',ic:'ring',c:'#e070ff',d:'While the Truce bar is more than half full: Hull damage −50%.',dmg:d=>B&&B.negotiable&&B.neg>B.negMax/2&&d>0?Math.ceil(d/2):d},
  /* v0.30 capstones (rare): offered only once you own 2+ perks of that build */
- {id:'armor',rare:1,cap:'tank',n:'Reactive Armor',ic:'ring',c:'#8fe8ff',d:'When you repair Hull: the amount is stored, then added as Damage Points to the next hand your team wins.',hand:S=>{if(R.armor){const a=R.armor;R.armor=0;S.chips(a,'ARMOR +'+a)}}},
+ {id:'armor',rare:1,cap:'tank',n:'Reactive Armor',ic:'ring',c:'#8fe8ff',d:'Hull damage your perks prevent (Shield Wall, Farmer\'s Almanac, Last Stand, Stuck Thrusters, Diplomatic Immunity) is stored, then added as Damage Points to the next hand your team wins.',hand:S=>{if(R.armor){const a=R.armor;R.armor=0;S.chips(a,'ARMOR +'+a)}}},
  {id:'house',rare:1,cap:'dealer',n:'House Rules',ic:'swap',c:'#ffd24a',d:'When you deal, before bidding: you may swap the face-up card for a card in the pool (the face-down cards left over after the deal).'},
  {id:'crown',rare:1,cap:'trump',n:'Crown Jewel',ic:'crystal',c:'#ffd24a',d:'On hands your team calls trump: each trump in a trick your team wins gives ×1.25 Mult.',card:(pl,S)=>{if(S.makerTeam===0&&isTrump(pl.card,S.tr))S.xmult(1.25,'CROWN ×1.25')}},
  {id:'mforge',rare:1,cap:'upgrade',n:'Master Forge',ic:'gear',c:'#ff4d5e',d:'Card upgrades that fire, fire twice.'},
  {id:'twinlink',rare:1,cap:'crew',n:'Twin Link',ic:'eye',c:'#5dffa0',d:'When your partner wins a trick: it counts as 2 tricks for Mult.',trick:(t,S)=>{if(t.winner===2)S.mult(1,'TWIN LINK +1')}},
- {id:'dice',rare:1,cap:'gamble',n:'Loaded Dice',ic:'star',c:'#5dffa0',d:'Slot Machine spins twice and keeps the better spin. Poker Face and Never Tell Me The Odds pay double (a Flush gives ×3 Mult instead of ×2).'},
+ {id:'dice',rare:1,cap:'gamble',n:'Loaded Dice',ic:'star',c:'#5dffa0',d:'Whenever one of your Gamble perks fires, 1 in 4 chance it fires again, and again (each retrigger rolls another 1 in 4).'},
  {id:'ambass',rare:1,cap:'diplo',n:'Ambassador',ic:'ring',c:'#ff7ad9',d:'You can make a truce with Bosses. Their Truce bar is twice as long.'},
  {id:'overkill',n:'Overkill',ic:'bolt',c:'#ff9a3d',d:'When your hand breaks their Shields: +¢1 for every 25% your Damage was above the Shields they had left (up to ¢12).'},
- {id:'patient',n:'Patient Gunner',ic:'chip',c:'#7a5cff',d:'When the aliens call trump and your team wins the hand anyway (3 or more tricks): ×2 Mult.',hand:S=>{if(S.makerTeam===1&&S.H.tc[0]>=3)S.xmult(2)}}
+ {id:'patient',n:'Patient Gunner',ic:'chip',c:'#7a5cff',d:'When the aliens call trump and your team wins the hand anyway (3 or more tricks): ×2 Mult.',hand:S=>{if(S.makerTeam===1&&S.H.tc[0]>=3)S.xmult(2)}},
+ /* v0.43 Card Sharp (owner-approved). Draw perks work in dealerDraw()/drawPerks() */
+ {id:'sleight',n:'Sleight of Hand',ic:'swap',c:'#2fd1c5',d:'In the draw for the deal, you get 2 cards each time around.'},
+ {id:'colddeck',n:'Cold Deck',ic:'ring',c:'#8fe8ff',d:"The aliens can't win the draw for the deal: your team always deals first."},
+ {id:'skim',n:'Skim',ic:'chip',c:'#ffd24a',d:'+¢1 for each upgraded card the dealer UFO deals in the draw for the deal.'},
+ {id:'hotpotato',n:'Hot Potato',ic:'bolt',c:'#ff8a1e',d:'If you or your partner get a Jack the first time around in the draw for the deal: that Jack gets a random card upgrade for this fight, and +¢5.'},
+ {id:'dealmein',rare:1,cap:'sharp',n:'Deal Me In',ic:'crystal',c:'#2fd1c5',d:'The dealer UFO draws for the deal before every hand, not just the first. (Captain\'s Chair still wins: you deal every other hand.)'},
+ /* v0.43 Tank */
+ {id:'bulkhead',n:'Bulkhead',ic:'ring',c:'#c0c8ff',d:'+10 max Hull.'},
+ {id:'dmgctl',n:'Damage Control',ic:'gear',c:'#ffb02e',d:'When you take Hull damage: +1 Fuel (once per hand).'},
+ {id:'thorns',n:'Thorns',ic:'crystal',c:'#7fe07f',d:'Each time you take Hull damage in a fight, the aliens get a Thorn. The next hand your team wins, each Thorn gives ×1.25 Mult, then the Thorns are used up.',hand:S=>{if(B&&B.thorns){const n=B.thorns;B.thorns=0;S.xmult(Math.round(1.25**n*100)/100,`THORNS ×${n}`)}}},
+ /* v0.43 Upgrade */
+ {id:'cleanroom',n:'Clean Room',ic:'ring',c:'#e8e6ff',d:"Your upgraded cards can't be inked, and Turncoat Tech can't turn them against you."},
+ {id:'biggerhold',n:'Bigger Hold',ic:'gear',c:'#3dffb0',d:'Your Cargo Hold holds 8 upgraded cards instead of 6.'},
+ {id:'arsenal',n:'Full Arsenal',ic:'bolt',c:'#3dffb0',d:'A trick your team wins with 3 upgraded cards in it: ×2 Mult. With all 4: ×3 Mult.',trick:(t,S)=>{const n=t.plays.filter(x=>x.card.mod&&!x.card.ink&&!x.card.joker).length;if(n>=4)S.xmult(3,'FULL ARSENAL ×3');else if(n===3)S.xmult(2,'ARSENAL ×2')}},
+ /* v0.43 Face Value */
+ {id:'ransom',n:"King's Ransom",ic:'chip',c:'#ffd24a',d:'On hands where a King is the face-up card and gets picked up: each King in a trick your team wins pays credits, ¢1 for the first, ¢2 for the next, and so on.',card:(pl,S)=>{if(pl.card.rank==='K'&&S.H.upTaken&&S.H.up&&S.H.up.rank==='K'){S.H.rn=(S.H.rn||0)+1;S.credits(S.H.rn)}}},
+ {id:'court',rare:1,cap:'face',n:'Court Is in Session',ic:'crystal',c:'#ff9f43',d:'Each Jack, Queen, King or Ace in a trick your team wins: +1 Mult.',card:(pl,S)=>{if(!pl.card.joker&&'JQKA'.includes(pl.card.rank))S.mult(1,'COURT +1')}}
 ];
 const CREW_=Object.fromEntries(CREW.map(r=>[r.id,r]));
 const SLOT_SYM=['S','C','M','P'],SLOT_STAR=.12;
+/* v0.43 Loaded Dice: 1 in 4 to fire again, chaining. Returns the number of extra fires. */
+const diceChain=()=>{if(!hasCrew('dice'))return 0;let k=0;while(k<8&&rng()<.25)k++;return k};
 function spinSlots(S){
   const r=()=>rng()<SLOT_STAR?'*':pick(SLOT_SYM),spin=()=>[r(),r(),r()];
   const val=rs=>{const n={};rs.forEach(x=>n[x]=(n[x]||0)+1);const top=Math.max(...Object.values(n));return n['*']===3?3:top===3?2:top===2?1:0};
-  let reels=spin();if(hasCrew('dice')){const b=spin();if(val(b)>val(reels))reels=b}
+  let reels=spin();
   S.H.slot=reels;
   const n={};reels.forEach(x=>n[x]=(n[x]||0)+1);const top=Math.max(...Object.values(n));
   if(n['*']===3)S.xmult(3,'JACKPOT ×3');else if(top===3)S.xmult(2,'TRIPLE ×2');else if(top===2)S.mult(3,'PAIR +3');
 }
-const hasCrew=id=>R.crew.includes(id)&&!hasMod('nocrew');
+const hasCrew=id=>R.crew.includes(id)&&!hasMod('nocrew')&&!(SHARP_IDS.has(id)&&hasMod('pitboss'));
 const hasCrewR=id=>R.crew.includes(id); /* outside a fight (B is cleared) */
 const almanac=h=>h.filter(c=>c.rank==='9'||c.rank==='10').length>=3;
 /* Never Tell Me The Odds (v0.25): best poker hand in your 5 cards when play starts pays credits */
@@ -1216,11 +1292,11 @@ function oddsHand(h){
   if(v[0]===4)return ['FOUR OF A KIND',5];if(v[0]===3&&v[1]===2)return ['FULL HOUSE',3];
   if(flush)return ['FLUSH',2];if(straight)return ['STRAIGHT',2];if(v[0]===3)return ['THREE OF A KIND',1];return null;
 }
-function oddsPay(H){const r=oddsHand(H.held);if(!r)return;if(hasCrew('dice'))r[1]*=2;R.credits+=r[1];floatText($('#crT'),`+¢${r[1]}`,'#ffd24a');updHUD();crewCall('odds',`${r[0]} +¢${r[1]}`)}
+function oddsPay(H){const r=oddsHand(H.held);if(!r)return;r[1]*=1+diceChain();R.credits+=r[1];floatText($('#crT'),`+¢${r[1]}`,'#ffd24a');updHUD();crewCall('odds',`${r[0]} +¢${r[1]}`)}
 /* v0.25: crew cap 6. addCrew asks who to replace when full; resolves false if the player keeps the current crew */
 const CREW_MAX=6;
-function gainCrew(id){R.crew.push(id);if(id==='benny'&&!R.deck.some(c=>c.joker))R.deck.push(JOKER())}
-function dropCrew(i){const id=R.crew.splice(i,1)[0];if(id==='benny'&&!R.crew.includes('benny'))R.deck=R.deck.filter(c=>!c.joker)}
+function gainCrew(id){R.crew.push(id);if(id==='bulkhead'){R.hullMax+=10;R.hull+=10}if(id==='benny'&&!R.deck.some(c=>c.joker))R.deck.push(JOKER())}
+function dropCrew(i){const id=R.crew.splice(i,1)[0];if(id==='bulkhead'){R.hullMax=Math.max(10,R.hullMax-10);R.hull=Math.min(R.hull,R.hullMax)}if(id==='benny'&&!R.crew.includes('benny'))R.deck=R.deck.filter(c=>!c.joker)}
 /* v0.31 run journal: what happened this run, for SEND RUN TO DEV */
 const jot=(k,v)=>{if(!R||TUT)return;(R.picks=R.picks||[]).push([R.pool,R.row,k,v]);if(R.picks.length>120)R.picks.shift()};
 function logFight(res){if(!R||!B||TUT)return;const st=B.st||{};(R.log=R.log||[]).push({g:R.pool,row:R.row,lvl:R.level,kind:B.kind,crew:B.crew,mods:B.mods,res,hands:st.hands,won:st.won,best:st.best,hullLost:st.hullLost,hull:R.hull,cr:R.credits,fuel:R.fuel,neg:B.negotiable?Math.round(B.neg)+'/'+B.negMax:null});if(R.log.length>20)R.log.shift()}
@@ -1287,7 +1363,23 @@ async function bugReport(end){
   };
 }
 const sendRun=end=>bugReport(end||'in progress');
-addEventListener('hashchange',()=>{if(location.hash==='#load'&&!document.querySelector('#ldT'))devLoad()});
+addEventListener('hashchange',()=>{if(location.hash==='#load'&&!document.querySelector('#ldT'))devLoad();if(location.hash==='#juice')juiceLab()});
+/* dev: open the game with #juice for the effects lab, to tune each effect on its own (the article's "toy box") */
+function juiceLab(){
+  const m=sheet(`<div id="jlab"><h3>JUICE LAB</h3><p class="dim">Effects: ${['OFF','LIGHT','FULL'][JX.lvl]} · Shake: ${JX.shake?'ON':'OFF'}${RM?' · reduced motion is ON (effects off)':''}</p>
+   <div class="jdemo"><div class="bar pb" id="jlB"><b class="gh" id="jlG"></b><i id="jlI" style="width:100%"></i><span>Demo bar</span></div>${cardHTML({id:'MJ',rank:'J',suit:'M',mod:null},{w:52,cls:'jlc'})}<b id="jlN">0</b></div>
+   <div class="menu jgrid" id="jfx"></div>
+   <div class="menu jgrid">${['card','tick','thud','thwack','chip','mult','x','coin','spark','slam','whoosh','sizzle','alarm','beat','fan','laser','hit'].map(k=>`<button class="btn" data-s="${k}">${k}</button>`).join('')}</div>`);
+  const q=x=>m.querySelector(x)||document.querySelector(x),card=()=>q('.jlc');
+  const FX=[['shake S',()=>shake(3)],['shake L',()=>shake(12,600)],['freeze+punch',async()=>{await hitstop(150);punch(card(),1.4,380)}],['squish',()=>squish(card(),200,.16)],['wiggle',()=>{wiggle(card());sfx('thud')}],
+   ['sparks',()=>burstAt(card(),{n:24})],['fountain',()=>burst(innerWidth/2,innerHeight*.7,{n:60,ang:-Math.PI/2,spread:.6,v:4.5,c:['#ffd24a','#5dffa0','#5fd3ff','#ff3dd0'],life:56})],
+   ['count up',()=>{const n=q('#jlN');countUp(n,(+n.dataset.v||0)+1234,600)}],
+   ['bar hit',()=>{const i=q('#jlI'),g=q('#jlG'),w=parseFloat(i.style.width)||100,n=w<15?100:w-20;g.style.transition=n>w?'none':'';g.style.width=n+'%';i.style.width=n+'%';burstAt(q('#jlB'),{n:12,c:['#5fd3ff','#fff']});shake(4)}],
+   ['glow',()=>glowPulse(card(),'#ff3dd0',900)],['coins',()=>{if($('#crT'))coinFly(5,ctr(card()));else toast('Coins','Open the lab during a run to see coins fly to the counter.')}],['incoming',()=>jIncoming(1600,'TEST')],
+   ['celebrate march',()=>{if($('#table'))jCelebrate('march');else toast('Table needed','Open the lab during a fight.')}]];
+  const fx=m.querySelector('#jfx');FX.forEach(([l,f])=>{const b=el('button','btn g',l.toUpperCase());b.onclick=()=>{try{f()}catch(e){console.warn(e)}};fx.appendChild(b)});
+  m.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>sfx(b.dataset.s));
+}
 /* dev: open the game with #load to paste a LOAD CODE and step into that player's save */
 function devLoad(){
   const m=modal(`<h3>LOAD REPORT</h3><p class="dim">Paste a report's LOAD CODE. This replaces the save on this device.</p><textarea id="ldT" rows="6" style="width:100%;font:13px/1.1 monospace;background:#0b0b26;color:var(--ink);border:2px solid var(--line);padding:6px"></textarea><p class="dim" id="ldS"></p><div class="ctr2"><button class="btn" id="ldGo">LOAD</button><button class="btn g" id="ldX">CANCEL</button></div>`);
@@ -1312,7 +1404,7 @@ function pokerHand(S){
   const h=S.H.dealt0.filter(c=>!c.joker),cnt={};if(h.length<5)return;h.forEach(c=>cnt[c.rank]=(cnt[c.rank]||0)+1);
   const v=Object.values(cnt).sort((a,b)=>b-a);
   const idx=h.map(c=>RANKS.indexOf(c.rank)).sort((a,b)=>a-b);
-  const k=hasCrew('dice')?2:1;
+  const k=1;
   if(h.every(c=>c.suit===h[0].suit))S.xmult(k+1,`FLUSH ×${k+1}`);
   if(v[0]===1&&idx[4]-idx[0]===4)S.chips(30*k,`STRAIGHT +${30*k}`);
   if(v[0]>=3)S.mult(6*k,`TRIPS +${6*k}`);else if(v[0]===2&&v[1]===2)S.mult(4*k,`TWO PAIR +${4*k}`);else if(v[0]===2)S.mult(2*k,`PAIR +${2*k}`);
@@ -1332,16 +1424,17 @@ const SHIP=[
  {id:'under',n:'Going Under',ic:'swap',c:'#7a5cff',cost:2,win:['deal','bid'],cond:()=>B.dealer===0&&B.hand.kitty.length>0&&B.hand.hands[0].some(c=>c.rank==='9'||c.rank==='10'),d:'Dealer only, before play: look at the pool (the face-down cards left over after the deal) and swap any of your 9s and 10s for pool cards you choose. If your team wins the hand: +2 Mult per card swapped.',use:async()=>{const H=B.hand,n=await poolSwap('GOING UNDER','Swap any of your 9s and 10s for pool cards. +2 Mult each if your team wins the hand.',9,c=>c.rank==='9'||c.rank==='10');H.under=(H.under||0)+n;setMsg(n?`You went under: ${n} card${n>1?'s':''} swapped.`:'Going Under: nothing swapped.')}},
  {id:'forge',n:'Field Forge',ic:'gear',c:'#ff4d5e',cost:3,per:1,win:['deal','bid','preplay'],info:1,d:'Once per fight, before play: give one of your cards a random card upgrade for the rest of the run.',use:async()=>{const c=await pickCard('Tap a card to upgrade.'),md=rollMod();if(!await addMod(c,md)){setMsg('Field Forge cancelled. Fuel refunded.');return false}setMsg(`${cardName(c)} gains ${MODS[c.mod].name}!`)}},
  {id:'jam',n:'Signal Jammer',ic:'bolt',c:'#ff3d55',cost:3,per:1,win:['react'],d:'Once per fight, when an alien calls trump: cancel the call. Bidding continues.',use:()=>B.winRes({jam:true})},
- {id:'wild',n:'Wild Star',ic:'star',c:'#fff6c0',cost:3,win:['preplay','play'],cond:()=>B.hand.kitty.length>0,d:'During a hand, before you play: swap one of your cards for the best card in the pool.',use:async()=>{const H=B.hand,c=await pickCard('Tap a card to swap for the best pool card.');const best=H.kitty.slice().sort((a,b)=>lowVal(b,H.trump)-lowVal(a,H.trump))[0];H.kitty[H.kitty.indexOf(best)]=c;H.hands[0][H.hands[0].indexOf(c)]=best;if(H.obscured===c)H.obscured=null;setMsg(`Wild Star! You get the ${cardName(best)}.`)}},
+ {id:'wild',n:'Wild Star',ic:'star',c:'#fff6c0',cost:3,win:['preplay','play'],cond:()=>B.hand.kitty.length>0,d:'During a hand, before you play: swap one of your cards for the best upgraded card in the pool (or the best card, if none is upgraded).',use:async()=>{const H=B.hand,c=await pickCard('Tap a card to swap for the best pool card.');const ks=H.kitty.filter(x=>x.mod&&!x.joker),best=(ks.length?ks:H.kitty).slice().sort((a,b)=>lowVal(b,H.trump)-lowVal(a,H.trump))[0];H.kitty[H.kitty.indexOf(best)]=c;H.hands[0][H.hands[0].indexOf(c)]=best;if(H.obscured===c)H.obscured=null;setMsg(`Wild Star! You get the ${cardName(best)}.`)}},
  {id:'override',n:'Trump Override',ic:'bolt',c:'#ff8a1e',cost:4,per:1,win:['preplay'],d:'Once per fight, before play: change trump to any suit.',use:async()=>{const s=await chooseSuit('OVERRIDE TRUMP',SUIT_IDS.filter(x=>x!==B.hand.trump));B.hand.trump=s;setMsg(`Trump overridden: ${SUITS[s].name}!`)}},
  {id:'crewswap',n:'Hand Heist',ic:'swap',c:'#5dffa0',cost:4,per:1,win:['preplay','play'],cond:()=>{const H=B.hand;return heistTargets().length>0&&(!H.cur||!H.cur.plays.length)},d:'Once per fight, during a hand: swap your cards with one alien\'s cards.',use:async()=>{const H=B.hand,ts=heistTargets(),p=ts.length>1?+(await chooseSeat('HAND HEIST',ts)):ts[0];[H.hands[0],H.hands[p]]=[H.hands[p],H.hands[0]];H.obscured=null;sortHand(H.hands[0],H.trump);setMsg(`You stole ${N(p)}'s hand!`)}},
  /* RARE ship upgrades (v0.24) */
  {id:'stack',rare:1,n:'Stack the Deck',ic:'swap',c:'#ff7ad9',cost:4,per:1,win:['deal'],d:'Once per fight, before bidding: pick red (Diamonds + Hearts) or black (Clubs + Spades). You get both Jacks of that pair, so if either suit becomes trump you hold both Bowers (the Jack of trump and the other Jack of the same color, the two highest trumps).',use:async()=>{const s=await chooseSuit('STACK THE DECK',['S','M'],{S:'WARM',M:'COOL'});stackDeck(s)}},
- {id:'xray',rare:1,n:'X-Ray Specs',ic:'eye',c:'#ffffff',cost:5,win:ANY,info:1,d:'Any time in a fight: see your partner\'s and both aliens\' cards until the current trick ends (the first trick, if play has not started).',use:()=>{const H=B.hand;H.xray={upto:H.tricks.length};xrayDraw();setMsg('X-Ray Specs on: every hand is visible this trick.')}},
+ {id:'xray',rare:1,n:'X-Ray Specs',ic:'eye',c:'#ffffff',cost:5,per:1,win:ANY,info:1,d:'Once per fight: see your partner\'s and both aliens\' cards for the rest of the hand.',use:()=>{const H=B.hand;H.xray={upto:99};xrayDraw();setMsg('X-Ray Specs on: every hand is visible until this hand ends.')}},
  {id:'tele',rare:1,n:'Telekinesis',ic:'ring',c:'#c29bff',cost:3,win:['preplay','play'],cond:()=>{const H=B.hand;return !!H.trump&&H.sit!==2&&!H.tk},d:'During a hand: for the rest of the hand, you choose every card your partner plays.',use:()=>{B.hand.tk=1;setMsg(`Telekinesis: you play ${PT().n}'s cards this hand.`)}},
  {id:'hyper',rare:1,n:'Hyperjump',ic:'bolt',c:'#b98cff',cost:3,win:[],map:1,d:'Once per galaxy, on the map: skip the next stop and still move ahead.'},
  {id:'transmute',rare:1,n:'Transmutation',ic:'orb',c:'#5dffa0',cost:0,win:[],any:1,d:`Any time: turn 1 Fuel into ¢${TM_SELL}, or ¢${TM_BUY} into 1 Fuel. Tap it on YOUR SHIP, or open UPGRADES.`},
- {id:'polarity',n:'Polarity Flip',ic:'orb',c:'#ff7ad9',cost:5,per:1,win:['preplay','play'],cond:()=>!B.hand.cur||!B.hand.cur.plays.length,d:'Once per fight, before play or between tricks: trump switches to its sister suit (Diamonds and Hearts, Clubs and Spades), so most of the trumps the caller was counting on stop being trump. The two Bowers swap ranks. If your team wins the hand: +4 Mult.',use:()=>{const H=B.hand;H.trump=SUITS[H.trump].mate;H.flipped=1;setMsg(`Polarity flipped! Trump is now ${SUITS[H.trump].name}.`)}}
+ {id:'polarity',n:'Polarity Flip',ic:'orb',c:'#ff7ad9',cost:3,per:1,win:['preplay','play'],cond:()=>!B.hand.cur||!B.hand.cur.plays.length,d:'Once per fight, before play or between tricks: trump switches to its sister suit (Diamonds and Hearts, Clubs and Spades), so most of the trumps the caller was counting on stop being trump. The two Bowers swap ranks. If your team wins the hand: +4 Mult.',use:()=>{const H=B.hand;H.trump=SUITS[H.trump].mate;H.flipped=1;setMsg(`Polarity flipped! Trump is now ${SUITS[H.trump].name}.`)}},
+ {id:'redraw2',n:'Second Draw',ic:'swap',c:'#2fd1c5',cost:1,win:[],draw:1,d:'After the draw for the deal: if an alien won it, you may spend 1 Fuel to draw again.'}
 ];
 const SHIP_=Object.fromEntries(SHIP.map(r=>[r.id,r]));
 SHIP.forEach(r=>{r.raw=mkIcon(r.ic,r.c)});
@@ -1387,6 +1480,8 @@ const NEGL={trumpIn:'Trumped in',bower:'Bower win',low:'9/10 win',slowplay:'Slow
 const NEGV={wizards:{bower:2,low:3,slowplay:5},robot:{minWin:3,exact:4},monkee:{euchre:3,euchreAlone:5,alone:4,march:3},elves:{toll:1,gift:2,tribute:4},locals:{tribute:4,alone:4,march:3,euchre:3,euchreAlone:3},
  pirates:{trumpIn:2,alone:4,march:3,tribute:5},hive:{exact:4,low:3},wraiths:{gift:2,euchre:3,euchreAlone:3,slowplay:5},golems:{euchre:4,euchreAlone:5,march:3,alone:4},assassins:{finesse:1,brute:-1,tribute:4}};
 const AIMODS={
+ redherring:{n:'Red Herring',d:'In the draw for the deal, red Jacks count too.'},
+ pitboss:{n:'Pit Boss',d:'Your Card Sharp perks do nothing this fight.'},
  nocrew:{n:'Crew Jammer',d:'Your Crew Mates do nothing.'},
  noship:{n:'EMP Field',d:'Your Ship Upgrades are offline.'},
  nobowers:{n:'Bower Ban',d:'Bowers give 0 Damage Points.'},
@@ -1510,7 +1605,7 @@ function showPartnerPick(){
 }
 /* v0.29: alien draws by galaxy. Tiers come from the v0.28 alien sims. Weights per galaxy; Elites draw one galaxy up;
    pairs that compound are pushed to late bosses. */
-const MOD_TIER={siphon:'B',nocrew:'S',nullfield:'S',turncoat:'S',extrahp:'S',armsrace:'A',extradmg:'A',noship:'A',nocall:'A',seekitty:'A',
+const MOD_TIER={redherring:'C',pitboss:'B',siphon:'B',nocrew:'S',nullfield:'S',turncoat:'S',extrahp:'S',armsrace:'A',extradmg:'A',noship:'A',nocall:'A',seekitty:'A',
   extracard:'B',nobowers:'B',seeyou:'B',bansuit:'C',tax:'C',obscure:'C',highneg:'C',noneg:'C'};
 const TIER_W={1:{S:.03,A:.12,B:1,C:1},2:{S:.3,A:1,B:1,C:1},3:{S:.6,A:.8,B:1,C:1}};
 const LATE_PAIR={'nocrew+nullfield':1,'nullfield+turncoat':1,'armsrace+extrahp':1,'extrahp+turncoat':1};
@@ -1606,7 +1701,7 @@ function hudHTML(){
   const lv=stepTxt(!B).toUpperCase();
   return `<header id="top">
   <div class="where"><b>${lv}</b><span>${POOLS[R.pool-1].n}</span></div>
-  <div class="stat hullstat"><img class="px" src="${ICON.heart}" alt="Hull"><div class="bar pb" role="meter" aria-label="Hull"><i id="hbI"></i><span id="hbT"></span></div></div>
+  <div class="stat hullstat"><img class="px" src="${ICON.heart}" alt="Hull"><div class="bar pb" role="meter" aria-label="Hull"><b class="gh" id="hbG"></b><i id="hbI"></i><span id="hbT"></span><em class="hpips" id="hpP" aria-hidden="true"></em></div></div>
   <div class="stat fu"><img class="px" src="${ICON.bolt}" alt=""><span id="fuT"></span><small>Fuel</small></div>
   <div class="stat cr" id="crS" role="button" tabindex="0" title="Where your credits went"><img class="px" src="${ICON.coin}" alt=""><span id="crT"></span><small>Credits</small></div>
   <button class="tbtn pb" id="crewBtn">SHIP<span id="crN" hidden></span></button>
@@ -1620,7 +1715,7 @@ function updHUD(){
   $('#hbI').style.width=p+'%';$('#hbI').style.background=p>50?'var(--good)':p>25?'var(--gold)':'var(--mult)';
   $('#hbT').textContent=`Hull ${R.hull}/${R.hullMax}`;
   const hb=$('#hbI').parentNode;hb.setAttribute('aria-valuemin',0);hb.setAttribute('aria-valuemax',R.hullMax);hb.setAttribute('aria-valuenow',R.hull);hb.setAttribute('aria-valuetext',`Hull ${R.hull} of ${R.hullMax}`);
-  $('#fuT').textContent=R.fuel;$('#crT').textContent=R.credits;$('#crN').textContent=R.crew.length;
+  $('#fuT').textContent=R.fuel;jCredits();jHull();$('#crN').textContent=R.crew.length;
   const sb=$('#upBtn');
   if(sb){const any=R.ship.some((id,i)=>usable(i));sb.classList.toggle('ready',any);sb.innerHTML=`<img class="px" src="${ICON.bolt}" alt="">${any?'UPGRADE READY':'UPGRADES'}`}
 }
@@ -1654,7 +1749,7 @@ function shipMapHTML(o={}){
       ${el(`sx bridge ${isSel('p')}`,at([50,17.5]),`data-k="p" aria-label="Partner ${P.n}"`,ic(ptSpr()))}
       ${SEATS.map((pos,i)=>{const id=R.crew[i];return el(`sx seat ${id?'':'empty'} ${isSel('c',i)}${pop(id&&fresh==='crew:'+id&&i===R.crew.lastIndexOf(id))}`,at(pos),`data-k="c" data-i="${i}" aria-label="${id?CREW_[id].n:'Empty seat'}"`,id?ic(CREW_[id].img):'')}).join('')}
       ${mounts.map((pos,i)=>{const id=R.ship[i];return el(`sx mount ${id?'':'empty'} ${btn&&id&&usable(i)?'ready':''} ${isSel('s',i)}${pop(id&&fresh==='ship:'+id&&i===R.ship.lastIndexOf(id))}`,at(pos),`data-k="s" data-i="${i}" aria-label="${id?SHIP_[id].n:'Empty hardpoint'}"`,id?ic(SHIP_[id].img):'')}).join('')}
-      ${el(`sx hold ${isSel('h')}`,at([50,84.5]),`data-k="h" aria-label="Cargo hold, ${upgCount()} of ${UPG_MAX} upgraded cards"`,'CARGO')}
+      ${el(`sx hold ${isSel('h')}`,at([50,84.5]),`data-k="h" aria-label="Cargo hold, ${upgCount()} of ${upgMax()} upgraded cards"`,'CARGO')}
       ${up?`<div class="sxnew opop" style="${at([50,84.5])}">${cardHTML(up,{w:30})}</div>`:''}
       <div class="sxfuel${pop(fresh==='fuel')}" style="${at([50,101])}" aria-label="Fuel ${R.fuel} of ${R.fuelMax}">${fu}<span>FUEL ${R.fuel}/${R.fuelMax}</span></div>
      </div>`;
@@ -1680,7 +1775,7 @@ function showCrew(){
   const draw=()=>{
     m.querySelector('#shipv').innerHTML=`<h3>YOUR SHIP</h3>
      ${shipMapHTML({sel})}
-     <p class="dim hold">CARGO HOLD: ${upgCount()}/${UPG_MAX} upgraded cards</p>
+     <p class="dim hold">CARGO HOLD: ${upgCount()}/${upgMax()} upgraded cards</p>
      <button class="tline pb ${sel&&sel[0]==='t'?'sel':''}" data-tl="1">TRUCE BONUSES: ${truceBonuses().length||'NONE'} ›</button>
      <div class="sxinfo" aria-live="polite">${detail()}</div>
      <div class="ctr2"><button class="btn" data-close>CLOSE</button></div>`;
@@ -1693,12 +1788,103 @@ function showCrew(){
   draw();
 }
 /* back to the title screen mid-run: stop the battle loop; the save made on entering this stop is kept */
+/* ============ v0.43 JUICE (owner-approved Dec 1; review in project doc claude/juice-review.md) ============
+   Feedback on the frequent actions first. Cosmetic only: Math.random, never the seeded rng.
+   Everything is off under reduced motion (RM), and Settings › Juice sets shake on/off and effects FULL/LIGHT/OFF. */
+const JX=(()=>{const d={shake:true,lvl:2};try{return Object.assign(d,JSON.parse(localStorage.getItem('gx_juice')||'{}'))}catch(e){return d}})();
+const saveJX=()=>{try{localStorage.setItem('gx_juice',JSON.stringify({shake:JX.shake,lvl:JX.lvl}))}catch(e){}};
+const jOn=()=>!RM&&JX.lvl>0,jFull=()=>jOn()&&JX.lvl>1;
+const jR=(a,b)=>a+Math.random()*(b-a);
+/* freeze frame: a short pause so a hit lands */
+const hitstop=ms=>jOn()?sleep(ms*(JX.lvl>1?1:.5)):Promise.resolve();
+/* screen shake on the independent `translate` property, so it never fights an element's own transform */
+function shake(px=4,ms=260,ex){
+  if(!jOn()||!JX.shake)return;const e=ex||app;if(!e||!e.animate)return;
+  px=Math.min(14,px)*(JX.lvl>1?1:.5);const n=7,k=[];
+  for(let i=0;i<=n;i++){const f=(1-i/n)*px;k.push({translate:i===n?'0px 0px':`${jR(-f,f).toFixed(1)}px ${jR(-f,f).toFixed(1)}px`})}
+  e.animate(k,{duration:ms/Math.max(1,SPEED*.8),easing:'linear'});
+}
+/* punch / squish / wiggle use the `scale` and `rotate` properties for the same reason */
+function punch(e,s=1.18,ms=220){if(!e||!e.animate||!jOn())return;e.animate([{scale:'1'},{scale:String(s),offset:.35},{scale:'1'}],{duration:ms/Math.max(1,SPEED*.8),easing:'ease-out'})}
+function squish(e,ms=170,a=.14){if(!e||!e.animate||!jOn())return;e.animate([{scale:'1 1'},{scale:`${1+a} ${1-a}`,offset:.35},{scale:`${1-a/3} ${1+a/3}`,offset:.7},{scale:'1 1'}],{duration:ms/Math.max(1,SPEED*.8),easing:'ease-out'})}
+function wiggle(e){if(!e||!e.animate||RM)return;e.animate([{rotate:'0deg'},{rotate:'-8deg'},{rotate:'7deg'},{rotate:'-4deg'},{rotate:'0deg'}],{duration:280})}
+function glowPulse(e,col='#ffd24a',ms=600){if(!e||!e.animate||!jOn())return;e.animate([{filter:`drop-shadow(0 0 0 ${col})`},{filter:`drop-shadow(0 0 8px ${col}) brightness(1.35)`,offset:.3},{filter:`drop-shadow(0 0 0 ${col})`}],{duration:ms})}
+/* numbers roll up instead of jumping */
+function countUp(e,to,ms=300,f=fmt){
+  if(!e)return;const from=e.dataset.v!=null?+e.dataset.v:(parseFloat(String(e.textContent).replace(/[^\d.-]/g,''))||0);e.dataset.v=to;
+  if(!jOn()||from===to||ms<=0||!isFinite(from)){e._cu=(e._cu||0)+1;e.textContent=f(to);return}
+  const t0=performance.now(),d=ms/Math.max(1,SPEED),tok=(e._cu||0)+1,whole=Number.isInteger(to)&&Number.isInteger(from);e._cu=tok;
+  const step=now=>{if(e._cu!==tok)return;const p=Math.min(1,(now-t0)/d),v=from+(to-from)*(1-Math.pow(1-p,3));e.textContent=f(p>=1?to:whole?Math.round(v):Math.round(v*100)/100);if(p<1)requestAnimationFrame(step)};
+  requestAnimationFrame(step);
+}
+/* pixel particles: one half-resolution canvas over everything, so each particle is a chunky 2px pixel */
+const PX={c:null,g:null,p:[],raf:0};
+function pxInit(){if(PX.c&&PX.c.isConnected)return;const c=document.createElement('canvas');c.id='pxfx';c.setAttribute('aria-hidden','true');document.body.appendChild(c);PX.c=c;PX.g=c.getContext('2d');
+  const rs=()=>{c.width=Math.ceil(innerWidth/2);c.height=Math.ceil(innerHeight/2)};rs();if(!PX.rs){PX.rs=1;addEventListener('resize',()=>{if(PX.c){PX.c.width=Math.ceil(innerWidth/2);PX.c.height=Math.ceil(innerHeight/2)}})}}
+function burst(x,y,o={}){
+  if(!jOn()||x==null)return;pxInit();
+  const n=Math.round((o.n||14)*(JX.lvl>1?1:.45)),cols=o.c||['#ffd24a','#ffffff'],sp=o.spread??Math.PI;
+  for(let i=0;i<n;i++){const a=o.ang!=null?o.ang+jR(-sp,sp):jR(0,Math.PI*2),v=jR(.35,1)*(o.v||3);
+    PX.p.push({x:x/2,y:y/2,vx:Math.cos(a)*v,vy:Math.sin(a)*v-(o.up||0),g:o.g??.12,l:0,L:(o.life||36)*jR(.7,1.25),s:o.s||(Math.random()<.5?2:1),c:cols[i%cols.length]})}
+  if(PX.p.length>420)PX.p.splice(0,PX.p.length-420);
+  if(!PX.raf)PX.raf=requestAnimationFrame(pxTick);
+}
+function pxTick(){
+  const g=PX.g,c=PX.c;if(!g)return;g.clearRect(0,0,c.width,c.height);
+  PX.p=PX.p.filter(p=>{p.l++;p.x+=p.vx;p.y+=p.vy;p.vy+=p.g;p.vx*=.97;if(p.l>p.L)return false;g.globalAlpha=p.l>p.L*.65?Math.max(0,1-(p.l-p.L*.65)/(p.L*.35)):1;g.fillStyle=p.c;g.fillRect(Math.round(p.x),Math.round(p.y),p.s,p.s);return true});
+  g.globalAlpha=1;PX.raf=PX.p.length?requestAnimationFrame(pxTick):0;
+}
+const burstAt=(e,o)=>{if(!e||!e.isConnected)return;const r=ctr(e);burst(r.x,r.y,o)};
+/* coins fly to the credit counter, each one a little higher */
+function coinFly(n,from){
+  const to=$('#crT');if(!to||!jOn()||n<=0)return false;const tc=ctr(to),f=from||{x:innerWidth/2,y:innerHeight*.45};
+  const k=Math.min(n,6);for(let i=0;i<k;i++)setTimeout(()=>{fly(`<img class="px coinfx" src="${ICON.coin}" alt="">`,{x:f.x+jR(-16,16),y:f.y+jR(-12,12)},tc,430,{s0:1.4,s1:.7}).then(()=>{sfx('coin',1+i*.1,.55);const s=$('#crS');if(s)punch(s,1.16,150)})},i*75/Math.max(1,SPEED));
+  return true;
+}
+/* HUD watcher: every change to credits, Hull and Shields gets feedback, wherever it came from */
+const JL={};
+function jCredits(){
+  const e=$('#crT');if(!e||!R)return;const v=R.credits;
+  if(JL.run!==R){JL.run=R;JL.cr=v;JL.hu=R.hull;JL.hm=R.hullMax}
+  const prev=JL.cr;JL.cr=v;
+  if(e.dataset.v==null){e.dataset.v=prev;e.textContent=prev}
+  if(v===prev&&+e.dataset.v===v)return;
+  if(v>prev){if(coinFly(v-prev,JX.crFrom))countUp(e,v,500);else countUp(e,v,0)}
+  else if(v<prev){countUp(e,v,320);const s=$('#crS');if(s&&jOn()){s.classList.remove('crloss');void s.offsetWidth;s.classList.add('crloss')}}
+  else countUp(e,v,0);
+  JX.crFrom=null;
+}
+function jHull(){
+  const g=$('#hbG');if(!R)return;const v=R.hull,prev=JL.hu??v,pm=JL.hm??R.hullMax;JL.hu=v;JL.hm=R.hullMax;
+  const w=(v/R.hullMax*100)+'%';
+  if(g){if(v<prev){g.style.transition='';g.style.width=w}else{g.style.transition='none';g.style.width=w}}
+  if(v<prev&&B){const d=prev-v;shake(3+d/R.hullMax*40,320);const hb=$('#hbI');if(hb)burstAt(hb.parentNode,{n:10,c:['#ff3d55','#ffd24a','#7a0018'],v:2.2,life:28})}
+  if(v>prev||R.hullMax>pm){const hs=document.querySelector('.hullstat');if(hs&&jOn()){hs.classList.remove('healfx');void hs.offsetWidth;hs.classList.add('healfx')}}
+  const pp=$('#hpP');if(pp){const th=B&&!hasMod('nocrew')?B.thorns||0:0,ar=R.crew.includes('armor')?R.armor||0:0,pth=JL.th??th,par=JL.ar??ar;JL.th=th;JL.ar=ar;
+    pp.innerHTML=(th?`<i class="thp">${'▲'.repeat(Math.min(th,6))}${th>6?'+':''}</i>`:'')+(ar?`<i class="arp">+${ar}</i>`:'');
+    if(th>pth){const x=pp.querySelector('.thp');punch(x,1.5,260);sfx('spark',.7,.6)}
+    if(th<pth&&pth){burstAt(pp,{n:10*Math.min(pth,4),c:['#7fe07f','#2fa84f','#fff'],v:2.6})}
+    if(ar>par){punch(pp.querySelector('.arp'),1.5,260)}
+    if(ar<par&&par){burstAt(pp,{n:16,c:['#8fe8ff','#5fd3ff','#fff'],v:2.4})}}
+  const low=!!(B&&!B.tut&&R.hull>0&&R.hull/R.hullMax<=.25&&jOn());document.body.classList.toggle('lowhull',low);
+  if(low&&!JL.low){sfx('beat',1,2);setTimeout(()=>sfx('beat',1.05,1.6),230)}JL.low=low;
+}
+function jShield(){
+  if(!B)return;const g=$('#shG'),v=B.sh,prev=B._jsh??v;B._jsh=v;
+  if(g){const w=(v/B.max*100)+'%';if(v<prev){g.style.transition='';g.style.width=w}else{g.style.transition='none';g.style.width=w}}
+  if(v<prev){const d=prev-v,f=d/B.max,por=document.querySelector('#foe .por');
+    if(por&&jOn()){por.classList.remove('flinch');void por.offsetWidth;por.classList.add('flinch')}
+    shake(3+f*22,340);burstAt($('#shB'),{n:12+Math.round(f*30),c:['#5fd3ff','#ffffff','#2a6ad0'],v:2.6,life:30});
+    for(const s of document.querySelectorAll('#seat1 .av,#seat3 .av'))if(jOn()){s.classList.remove('flinch');void s.offsetWidth;s.classList.add('flinch')}}
+}
 function toTitle(){EPOCH++;if(B)B.halt=true;B=null;waitCard=null;document.querySelectorAll('.modal').forEach(x=>x.remove());R=null;showTitle()}
 function showMenu(page){
   /* v0.42 (owner): settings grouped into submenus: GAMEPLAY (speed, autoplay) and AUDIO (sound, volume) */
   const m=sheet('<div id="mnu"></div>'),onoff=v=>v?'ON':'OFF';
   const go=pg=>{const box=m.querySelector('#mnu');
-    if(pg==='game'){box.innerHTML=`<h3>GAMEPLAY</h3><div class="menu"><button class="btn g" id="mSpd">GAME SPEED: ${SPEED>1?'FAST':'NORMAL'}</button><button class="btn g" id="mAuL" aria-pressed="${AUTO.last}">AUTO-PLAY LAST CARD: ${onoff(AUTO.last)}</button><button class="btn g" id="mAu1" aria-pressed="${AUTO.one}">AUTO-PLAY ONLY LEGAL CARD: ${onoff(AUTO.one)}</button><p class="dim mnote">Auto-play waits if a Ship Upgrade could be used on that play.</p><button class="btn" id="mBack">‹ BACK</button></div>`;
+    if(pg==='game'){box.innerHTML=`<h3>GAMEPLAY</h3><div class="menu"><button class="btn g" id="mSpd">GAME SPEED: ${SPEED>1?'FAST':'NORMAL'}</button><button class="btn g" id="mAuL" aria-pressed="${AUTO.last}">AUTO-PLAY LAST CARD: ${onoff(AUTO.last)}</button><button class="btn g" id="mAu1" aria-pressed="${AUTO.one}">AUTO-PLAY ONLY LEGAL CARD: ${onoff(AUTO.one)}</button><p class="dim mnote">Auto-play waits if a Ship Upgrade could be used on that play.</p><button class="btn g" id="mFx">EFFECTS: ${['OFF','LIGHT','FULL'][JX.lvl]}</button><button class="btn g" id="mShk" aria-pressed="${JX.shake}">SCREEN SHAKE: ${onoff(JX.shake)}</button>${RM?'<p class="dim mnote">Your device asks for reduced motion, so effects stay off.</p>':''}<button class="btn" id="mBack">‹ BACK</button></div>`;
+      box.querySelector('#mFx').onclick=()=>{JX.lvl=(JX.lvl+2)%3;saveJX();sfx('card');go('game');if(JX.lvl)burstAt(box.querySelector('#mFx'),{n:14})};
+      box.querySelector('#mShk').onclick=()=>{JX.shake=!JX.shake;saveJX();sfx('card');go('game');if(JX.shake)shake(5,260)};
       box.querySelector('#mSpd').onclick=e=>{SPEED=SPEED>1?1:2.5;e.target.textContent='GAME SPEED: '+(SPEED>1?'FAST':'NORMAL')};
       box.querySelector('#mAuL').onclick=()=>{AUTO.last=!AUTO.last;saveAuto();sfx('card');go('game')};
       box.querySelector('#mAu1').onclick=()=>{AUTO.one=!AUTO.one;saveAuto();sfx('card');go('game')};
@@ -1739,7 +1925,7 @@ function showShip(){
     const d=SHIP_[id],ok=usable(i);let why='';
     if(d.any)return `<div class="item"><img class="px" src="${d.img}" alt=""><b>${d.n} · RARE</b><span>${d.d}</span><button class="btn" data-tm="1">TRANSMUTE</button></div>`;
     if(d.map)return `<div class="item"><img class="px" src="${d.img}" alt=""><b>${d.n} · ${d.cost} FUEL · RARE</b><span>${d.d}</span><em>${R.hyperPool===R.pool?'Used in this galaxy.':'Use it from the map.'}</em></div>`;
-    if(!ok){if(!B)why='Usable during fights.';else if(hasMod('noship'))why='Offline: EMP Field.';else if(d.per&&(B.used[i]||0)>=d.per)why='Already used this fight.';else if(R.fuel<fuelCost(d))why=`Needs ${fuelCost(d)} Fuel.`;else why='Usable '+d.win.map(w=>WINNAME[w]).join(', ')+'.'}
+    if(!ok){if(!B)why='Usable during fights.';else if(hasMod('noship'))why='Offline: EMP Field.';else if(SHARP_IDS.has(R.ship[i])&&hasMod('pitboss'))why='Offline: Pit Boss.';else if(d.per&&(B.used[i]||0)>=d.per)why='Already used this fight.';else if(R.fuel<fuelCost(d))why=`Needs ${fuelCost(d)} Fuel.`;else why='Usable '+d.win.map(w=>WINNAME[w]).join(', ')+'.'}
     return `<div class="item"><img class="px" src="${d.img}" alt=""><b>${d.n} · ${fuelCost(d)} FUEL${fuelCost(d)>d.cost?' (SIPHON)':''}${d.per?' · 1/FIGHT':''}</b><span>${d.d}</span>${ok?`<button class="btn" data-use="${i}">USE</button>`:`<em>${why}</em>`}</div>`;
   }).join('');
   const m=sheet(`<h3>SHIP UPGRADES</h3><p class="dim">Fuel: ${R.fuel}/${R.fuelMax}. Each hand your team wins adds 1 Fuel (2 for a march).</p>${rows||'<p>No upgrades installed yet.</p>'}`);
@@ -1751,6 +1937,7 @@ function shipNote(t){toast('Ship upgrade',t)}
 function toast(t,d){const e=$('#toast');e.innerHTML='<b></b><span></span>';e.querySelector('b').textContent=t;e.querySelector('span').textContent=d||'';e.style.display='block';clearTimeout(toastT);toastT=setTimeout(()=>e.style.display='none',2800)}
 function floatText(elm,txt,col,ms=850){
   if(!elm)return;const r=elm.getBoundingClientRect();
+  if(/^\+¢/.test(txt)&&elm.id!=='crT'&&elm.id!=='crS')JX.crFrom={x:r.left+r.width/2,y:r.top+r.height/2};
   const f=el('div','float',txt);f.style.left=(r.left+r.width/2)+'px';f.style.top=r.top+'px';f.style.color=col||'#fff';
   if(ms!==850)f.style.animationDuration=ms+'ms';
   document.body.appendChild(f);setTimeout(()=>f.remove(),ms);
@@ -1764,7 +1951,7 @@ function loseCr(n,k){n=Math.min(n,R.credits);if(n<=0)return 0;R.credits-=n;const
 function crLossTxt(){const o=B&&B.st&&B.st.crOut;if(!o)return '';return Object.entries(o).map(([k,v])=>`${k[0]+k.slice(1).toLowerCase()} ¢${v}`).join(' · ')}
 /* v0.25: a Crew Mate callout every time one fires (scoring row while scoring, toast otherwise) */
 function crewCall(id,txt){
-  const C=CREW_[id];if(!C)return;
+  const C=CREW_[id];if(!C)return;if(window.__CC)window.__CC.push(id+':'+txt); /* test log */
   const row=document.querySelector('#capt.on .callouts');
   const nm=C.n.toUpperCase();if(txt.toUpperCase().startsWith(nm))txt=txt.slice(nm.length).trim();
   if(row){let e=row.querySelector(`.co[data-r="${id}"]`);if(!e){e=el('span','co',`<img class="px" src="${C.raw}" alt=""><b></b>`);e.dataset.r=id;e.dataset.n=0;row.appendChild(e)}
@@ -1780,6 +1967,89 @@ function fly(html,from,to,ms,o={}){
   const f=el('div','flyer',html);document.body.appendChild(f);
   const a=f.animate([{transform:`translate(${from.x}px,${from.y}px) translate(-50%,-50%) scale(${o.s0??1}) rotate(${o.r0??0}deg)`,opacity:o.o0??1},{transform:`translate(${to.x}px,${to.y}px) translate(-50%,-50%) scale(${o.s1??1}) rotate(0deg)`,opacity:o.o1??1}],{duration:ms/SPEED,easing:'cubic-bezier(.2,.7,.3,1)',fill:'forwards'});
   return a.finished.then(()=>f.remove(),()=>f.remove());
+}
+/* v0.43 first-dealer draw: the robot deals the deck face up, one card per seat starting with you, until a black Jack.
+   Seeded (rng), so a LOAD CODE replays the same draw. */
+const isBlackJack=c=>c&&!c.joker&&c.rank==='J'&&(ART_L[c.suit]==='C'||ART_L[c.suit]==='S');
+/* v0.43 overhaul: Red Herring (red Jacks count too), Sleight of Hand (2 cards to you each time around), Cold Deck (aliens can't win). */
+const drawWins=c=>c&&!c.joker&&c.rank==='J'&&(hasMod('redherring')||isBlackJack(c));
+/* v0.43 juice: a card flies face down, flips edge-on at the midpoint, and lands face up */
+async function jFlipFly(back,face,from,to,ms,r0=0){
+  if(RM||!from||!to)return;if(!jOn())return fly(face,from,to,ms,{s0:.3,r0});
+  const mx=(from.x+to.x)/2,my=(from.y+to.y)/2,ease='linear';
+  const mk=h=>{const f=el('div','flyer',h);document.body.appendChild(f);return f};
+  const a=mk(back),b=mk(face);b.style.visibility='hidden';
+  await a.animate([{transform:`translate(${from.x}px,${from.y}px) translate(-50%,-50%) scale(.35) rotate(${r0}deg)`},{transform:`translate(${mx}px,${my}px) translate(-50%,-50%) scale(0,.8) rotate(${r0/3}deg)`}],{duration:ms/2/SPEED,easing:ease,fill:'forwards'}).finished.catch(()=>{});
+  a.remove();b.style.visibility='';
+  await b.animate([{transform:`translate(${mx}px,${my}px) translate(-50%,-50%) scale(0,.8) rotate(${r0/3}deg)`},{transform:`translate(${to.x}px,${to.y}px) translate(-50%,-50%) scale(1) rotate(0deg)`}],{duration:ms/2/SPEED,easing:'cubic-bezier(.2,.7,.3,1)',fill:'forwards'}).finished.catch(()=>{});
+  b.remove();
+}
+function dealerDraw(){
+  reseed('draw',R.pool,R.row,R.col,B?B.handNo:0); /* own stream: same seed + same stop + same hand = same draw; deals are unaffected */
+  const deck=shuffle(R.deck.filter(c=>!c.joker).map(c=>({...c}))),seq=[],order=hasCrew('sleight')?[0,0,1,2,3]:[0,1,2,3],cold=hasCrew('colddeck');
+  for(let i=0;i<deck.length;i++){const p=order[i%order.length];seq.push({p,c:deck[i],first:i<order.length});
+    if(drawWins(deck[i])&&!(cold&&(p===1||p===3)))return {seq,dealer:p}}
+  return {seq,dealer:cold?0:rnd(4)};
+}
+/* draw perks, once the dealer is known */
+async function drawPerks(D){
+  const notes=[];
+  if(hasCrew('skim')){const n=D.seq.filter(x=>x.c.mod).length;if(n){R.credits+=n;if(B.st)B.st.crIn+=n;floatText($('#crT'),'+¢'+n,'#ffd24a');crewCall('skim',`+¢${n}`);notes.push(`Skim +¢${n}`)}}
+  if(hasCrew('hotpotato')&&!D.hot){const h=D.seq.find(x=>x.first&&(x.p===0||x.p===2)&&x.c.rank==='J'&&!x.c.joker);
+    if(h){D.hot=1;const real=R.deck.find(c=>c.id===h.c.id);let up='';
+      if(real&&!real.mod){const m=rollMod();real.mod=m;real.tmod=1;up=` ${cardName(real)} gets ${MODS[m].name} this fight.`}
+      R.credits+=5;if(B.st)B.st.crIn+=5;floatText($('#crT'),'+¢5','#ffd24a');crewCall('hotpotato','+¢5'+(up?' + UPGRADE':''));notes.push('Hot Potato!'+up+' +¢5')}}
+  updHUD();if(notes.length){setSub(notes.join(' · '));await sleep(900)}
+}
+/* Second Draw (Ship Upgrade): if an alien won the draw, spend 1 Fuel to draw again */
+function secondDrawOffer(){
+  const i=R.ship.indexOf('redraw2');
+  if(i<0||hasMod('noship')||hasMod('pitboss')||R.fuel<1||B.tut)return Promise.resolve(false);
+  return new Promise(res=>{promptMe(`${B.names[B.draw.dealer]} won the draw.`,'Second Draw: spend 1 Fuel to draw again?');
+    acts(`<button class="btn g" id="sdY">SECOND DRAW · 1 FUEL</button><button class="btn" id="sdN">KEEP</button>`);
+    $('#sdY').onclick=()=>{acts('');R.fuel-=1;updHUD();res(true)};$('#sdN').onclick=()=>{acts('');res(false)}});
+}
+const clearTempMods=()=>{if(R&&R.deck)R.deck.forEach(c=>{if(c.tmod){c.mod=null;delete c.tmod}})};
+async function dealerDrawFx(me){
+  const D=B.draw,t=$('#table'),up=$('#up');if(!D||!t||!up)return;
+  const who=p=>p===0?'You deal':`${B.names[p]} deals`;
+  let skip=false;const tap=()=>{skip=true};t.addEventListener('pointerdown',tap);
+  status(hasMod('redherring')?'Draw for the deal · first Jack':'Draw for the deal · first black Jack');
+  const cen=$('#center'),bot=el('div','ddbot',`<img class="px" src="${SPR.ufo}" alt="Dealer UFO">`);cen.appendChild(bot);
+  const uimg=bot.querySelector('img');let spitT=0;const blinkT=setInterval(()=>{if(!uimg.isConnected){clearInterval(blinkT);return}if(spitT)return;uimg.src=SPR.ufoB;setTimeout(()=>{if(!spitT)uimg.src=SPR.ufo},140)},1600);
+  {const cr=cen.getBoundingClientRect(),ur=up.getBoundingClientRect();bot.style.left=(ur.left+ur.width/2-cr.left)+'px';bot.style.top=(ur.top+ur.height/2-cr.top)+'px'}
+  const slot=p=>$(`#center .slot[data-s="${p}"]`),mid=ctr(bot);
+  bot.animate([{transform:'translate(-50%,-50%) scale(0)'},{transform:'translate(-50%,-50%) scale(1.2)'},{transform:'translate(-50%,-50%) scale(1)'}],{duration:RM?0:320/SPEED,easing:'ease-out'});
+  if(!skip)await sleep(380);
+  let skimN=0,hotFx=0;
+  for(const {p,c,first} of D.seq){
+    if(B!==me)break;
+    const s=slot(p);if(!s)continue;
+    const html=cardHTML(c,{w:Math.round((s.getBoundingClientRect().width||38))});
+    if(!skip&&!RM){
+      /* v0.43 juice: wind-up (stretch tall), then spit (squash) */
+      if(jOn()){bot.animate([{transform:'translate(-50%,-50%) scale(1)'},{transform:'translate(-50%,-50%) scale(.86,1.16)'}],{duration:70/SPEED,fill:'forwards'});await sleep(70)}
+      bot.animate([{transform:'translate(-50%,-50%) scale(1.25,.8)'},{transform:'translate(-50%,-50%) scale(1)'}],{duration:180/SPEED,fill:'forwards'});sfx('card',.6);
+      uimg.src=SPR.ufoS;clearTimeout(spitT);spitT=setTimeout(()=>{spitT=0;uimg.src=SPR.ufo},170/SPEED);
+      await jFlipFly(backHTML(Math.round((s.getBoundingClientRect().width||38))),html,mid,ctr(s),200/SPEED,p%2?-200:200)}
+    s.innerHTML=html;const cd=s.querySelector('.card');if(cd)cd.style.setProperty('--w','');
+    if(!skip&&jOn()){squish(cd,160,.12);
+      if(c.mod&&hasCrew('skim')){skimN++;floatText(s,'+¢1','#ffd24a',700);sfx('coin',1+skimN*.12,.7);burstAt(s,{n:8,c:['#ffd24a','#fff'],v:2})}
+      if(hasCrew('hotpotato')&&!D.hot&&!hotFx&&first&&(p===0||p===2)&&c.rank==='J'&&!c.joker){hotFx=1;sfx('sizzle',1,.9);for(let k=0;k<3;k++)setTimeout(()=>burstAt(s,{n:12,c:['#ff9f43','#ff3d55','#ffd24a'],v:1.6,up:1.4,g:-.03,life:34}),k*140)}}
+    if(drawWins(c)&&D.dealer===p&&(c===D.seq[D.seq.length-1].c)){s.classList.add('ddwin');if(!skip&&jOn()){await hitstop(240);punch(cd,1.45,420);shake(6,320);sfx('slam',1.2,1.2);burstAt(s,{n:30,c:['#ffd24a','#ffffff','#1a1a2e'],v:3.4,life:40})}break}
+    if(!skip)await sleep(120);
+  }
+  if(B!==me){t.removeEventListener('pointerdown',tap);clearInterval(blinkT);return}
+  sfx('neg',.8);
+  await banner(`${hasMod('redherring')?'JACK':'BLACK JACK'}! ${who(D.dealer).toUpperCase()}`,skip?500:1300);
+  t.removeEventListener('pointerdown',tap);
+  /* the robot is your companion: it flies off toward you */
+  if(!RM){sfx('whoosh',1,.9);const h=anchor(0);const r=bot.getBoundingClientRect();
+    await bot.animate([{transform:'translate(-50%,-50%) rotate(0deg) scale(1)',opacity:1},{transform:`translate(calc(-50% + ${(h.x-(r.left+r.width/2))}px),calc(-50% + ${(innerHeight+60-(r.top+r.height/2))}px)) rotate(-25deg) scale(1.6)`,opacity:1}],{duration:520/SPEED,easing:'ease-in',fill:'forwards'}).finished.catch(()=>{})}
+  clearInterval(blinkT);bot.remove();
+  document.querySelectorAll('#center .slot').forEach(s=>{if(s.id!=='up'){s.innerHTML='';s.classList.remove('ddwin')}});
+  await drawPerks(D);
+  if((D.dealer===1||D.dealer===3)&&!D.second&&await secondDrawOffer()){const D2=dealerDraw();D2.second=1;D2.hot=D.hot;B.draw=D2;B.dealer=D2.dealer;return dealerDrawFx(me)}
 }
 /* v0.42.1 (owner-approved lines): trick-win bubbles per seat. You, your partner in its own voice, each alien crew in character.
    Cosmetic only: Math.random, never the seeded rng, so seeded deals stay the same. */
@@ -1826,6 +2096,47 @@ async function dealAnim(){
   await sleep(380);
   H.shown=null;renderAll();
 }
+/* v0.43 juice: scripted beats for the moments that mean something */
+const SUIT_COL={S:'#ff9f43',C:'#ff3d55',M:'#5dffa0',P:'#5fd3ff'};
+function jCelebrate(k,alone){
+  if(!jOn()||(!k&&!alone))return;const t=$('#table');if(!t)return;const tc=ctr(t);
+  if(k==='march'){shake(9,520);sfx('fan',1,1.1);const c=['#ffd24a','#5dffa0','#5fd3ff','#ff3dd0','#ffffff'];
+    for(let i=0;i<5;i++)setTimeout(()=>burst(tc.x+jR(-.35,.35)*t.clientWidth,tc.y+t.clientHeight*.35,{n:26,c,v:4.2,ang:-Math.PI/2,spread:.55,g:.14,life:54}),i*120)}
+  if(k==='euchre'){shake(7,420);sfx('slam',.9,1.3);setTimeout(()=>sfx('fan',.84,.9),180);
+    for(const p of [1,3]){const a=$(`#seat${p} .av`);if(a){burstAt(a,{n:24,c:['#ffd24a','#ff3d55','#ffffff'],v:3.4,life:40});a.classList.remove('flinch');void a.offsetWidth;a.classList.add('flinch')}}}
+  if(alone){setTimeout(()=>{burstAt($('#hand'),{n:36,c:['#ffd24a','#ffffff','#ff9f43'],v:3.8,ang:-Math.PI/2,spread:.8,life:50});sfx('spark',1.4);shake(5,300)},k?320:0);floatText($('#table'),'LONE WOLF!','#ffd24a',1400)}
+  t.classList.remove('celeb');void t.offsetWidth;t.classList.add('celeb');
+}
+function jTrump(H){
+  if(!jOn()||!H||!H.trump)return;const t=$('#table'),col=SUIT_COL[H.trump]||'#ffd24a';
+  sfx('slam',1.1,1.1);shake(H.alone?7:4,280);
+  if(t){t.style.setProperty('--tint',col);t.classList.remove('tint');void t.offsetWidth;t.classList.add('tint')}
+  setTimeout(()=>{const ti=$('#trI');punch(ti,1.4,320);burstAt(ti,{n:14,c:[col,'#ffffff'],v:2.4})},120);
+  if(team(H.maker)===1&&H.alone)jIncoming(2100,'A LONE ALIEN HITS HARDER');
+}
+/* failure framing: warn before the damage lands */
+function jIncoming(ms=1600,txt){
+  if(!jOn())return;document.body.classList.add('incoming');sfx('alarm',1,.9);setTimeout(()=>sfx('alarm',1,.7),380);
+  if(txt)floatText(document.querySelector('.hullstat'),'⚠ '+txt,'#ff3d55',1600);
+  clearTimeout(JL.inc);JL.inc=setTimeout(()=>document.body.classList.remove('incoming'),ms);
+}
+/* idle easter egg: once per fight, your partner gets impatient and the dealer UFO peeks in */
+const IDLE_LINES={slow:'...take your time. really.',robo:'AWAITING INPUT. STILL.',bolt:'ANY TIME NOW!',tate:'No rush... mate.'};
+function jIdle(){
+  const a=$('#seat2 .av');if(a){a.classList.remove('tapfoot');void a.offsetWidth;a.classList.add('tapfoot')}
+  say(2,IDLE_LINES[R.partner]||'Any time now...','pass');
+  const t=$('#table');if(!t)return;const u=el('img','px ufopeek');u.src=SPR.ufo;u.alt='';t.appendChild(u);
+  setTimeout(()=>{u.src=SPR.ufoB;setTimeout(()=>{u.src=SPR.ufo},160)},1300);setTimeout(()=>u.remove(),3600);
+}
+/* v0.43 juice: the winning card punches and sparks; bowers hit harder; the new trick pip pops */
+function jTrickPop(t,w){
+  if(!jOn())return;const us=team(w.p)===0,tr=B.hand.trump,big=isBower(w.card,tr),trp=isTrump(w.card,tr);
+  const ce=document.querySelector(`#center .slot[data-s="${w.p}"] .card`);
+  punch(ce,big?1.38:1.24,big?380:280);
+  burstAt(ce,{n:big?24:trp?14:10,c:us?['#ffd24a','#ffffff','#5dffa0']:['#ff3d55','#ffffff','#ff9f43'],v:big?3.4:2.3,life:big?40:30});
+  if(big){shake(5,260);sfx('spark',.8)}else if(us)sfx('spark',1.1,.6);
+  const pip=$('#trk')&&$('#trk').children[B.hand.tricks.length-1];if(pip)punch(pip,1.7,300);
+}
 async function collect(winner){
   if(RM)return;
   const to=anchor(winner);
@@ -1838,9 +2149,11 @@ async function placeCard(p,c,from){
   renderTrick();
   const ce=document.querySelector(`#center .slot[data-s="${p}"] .card`);
   if(ce&&from&&!RM){ce.style.visibility='hidden';await fly(cardHTML(c,{w:44}),from,ctr(ce),320,{s0:p===0?1.2:.6});ce.style.visibility=''}
-  sfx('card');
+  /* v0.43 juice: the card lands with a squash and a thwack that climbs with each card of the trick */
+  if(ce){squish(ce,200,.16);if(isTrump(c,B.hand.trump)&&t.plays.length>1)burstAt(ce,{n:6,c:['#ffd24a','#ffffff'],v:1.6,life:20})}
+  sfx('thwack',.85+t.plays.length*.12);
 }
-function heal(n){const h0=R.hull;R.hull=Math.min(R.hullMax,R.hull+n);if(R.crew.includes('armor')&&R.hull>h0)R.armor=(R.armor||0)+R.hull-h0;updHUD()}
+function heal(n){R.hull=Math.min(R.hullMax,R.hull+n);updHUD()}
 function dmgHull(n){if(typeof B!=='undefined'&&B&&B.st)B.st.hullLost+=Math.min(n,Math.max(0,R.hull));R.hull=Math.max(0,R.hull-n);updHUD();app.classList.remove('flash');void app.offsetWidth;app.classList.add('flash')}
 function gainFuel(n){const b=R.fuel;R.fuel=Math.min(R.fuelMax,R.fuel+n);if(B&&B.st)B.st.fuelIn+=R.fuel-b;if(R.fuel>b){floatText($('#fuT'),'+'+(R.fuel-b)+' FUEL','#ffd24a');updHUD()}}
 function modal(html){const m=el('div','modal');m.innerHTML=`<div class="box pb mbody">${html}</div>`;document.body.appendChild(m);return m}
@@ -1848,6 +2161,7 @@ function modal(html){const m=el('div','modal');m.innerHTML=`<div class="box pb m
 /* ============ ship use ============ */
 function usableIn(i,win){
   if(!B||!B.hand||hasMod('noship')||B.tutNoShip)return false;
+  if(SHARP_IDS.has(R.ship[i])&&hasMod('pitboss'))return false;
   const d=SHIP_[R.ship[i]];
   if(!d||!d.win.includes(win)||R.fuel<fuelCost(d))return false;
   if(d.per&&(B.used[i]||0)>=d.per)return false;
@@ -2001,6 +2315,7 @@ function showTitle(){
   if(s)$('#cont').onclick=()=>{sfx('ok');resumeRun(s)};
   $('#how').onclick=showHelp;
   if(location.hash==='#load'&&!document.querySelector('#ldT'))devLoad();
+  if(location.hash==='#juice'&&!document.querySelector('#jlab'))juiceLab();
 }
 function showHelp(){
   const m=modal(`<p class="dim">New to Euchre? Play the TUTORIAL from the title screen: a guided practice match.</p><h3>THE GOAL</h3><p>Fly through 3 galaxies (the Solar System, Andromeda, the Whirlpool) and finally the Black Hole. Each galaxy is a map of 7 steps that ends with a Boss; most steps are card fights against alien crews. Win a fight by breaking their <b>SHIELDS</b> (the blue bar) or by making a <b>TRUCE</b> (the pink bar). If your <b>HULL</b> (the bar at the top) reaches 0, the run is over.</p>
@@ -2057,13 +2372,16 @@ const modOpt=(o,x='')=>`${cardHTML({...o.card,mod:o.mod},{w:44,cls:'cfr'})}<b>${
    No text tags: a perk's build shows as the frame around its art. Outposts lean a little toward the builds you own,
    and each build has one rare capstone that's only offered once you own 2+ of its perks. */
 const ARCH={
- dealer:{c:'#ffd24a',cap:'house',ids:['captain','sixth','steal','stuck','under','cargo','pickup','redeal','scan','acenoface','house']},
+ dealer:{c:'#ffd24a',cap:'house',ids:['captain','sixth','stuck','under','cargo','pickup','redeal','scan','house']},
+ sharp:{c:'#2fd1c5',cap:'dealmein',ids:['sleight','colddeck','skim','hotpotato','redraw2','steal','overkill','firststrike','dealmein']}, /* v0.43 Card Sharp */
  trump:{c:'#ff5c8a',cap:'crown',ids:['override','jam','stack','polarity','twin','fullburn','lead','benny','patient','crown']},
- tank:{c:'#9aa3b8',cap:'armor',ids:['shieldwall','farmer','laststand','comeback','hyper','junk','armor']},
- upgrade:{c:'#3dffb0',cap:'mforge',ids:['forge','wild','parting','mforge']},
- crew:{c:'#5fa8ff',cap:'twinlink',ids:['wingman','tele','crewswap','comm','deep','xray','lonecomet','twinlink']},
- gamble:{c:'#ff3dd0',cap:'dice',ids:['overkill','double','slots','poker','odds','momentum','streak','firststrike','transmute','moon','queen','dice']},
- diplo:{c:'#ff7ad9',cap:'ambass',ids:['envoy','peace','olive','gift','immune','ambass']}};
+ tank:{c:'#9aa3b8',cap:'armor',ids:['shieldwall','farmer','laststand','comeback','bulkhead','dmgctl','thorns','armor']},
+ upgrade:{c:'#3dffb0',cap:'mforge',ids:['forge','wild','parting','cleanroom','biggerhold','arsenal','mforge']},
+ crew:{c:'#5fa8ff',cap:'twinlink',ids:['wingman','tele','crewswap','comm','deep','xray','twinlink']},
+ gamble:{c:'#ff3dd0',cap:'dice',ids:['double','slots','poker','odds','momentum','streak','transmute','dice']},
+ diplo:{c:'#ff7ad9',cap:'ambass',ids:['envoy','peace','olive','gift','immune','ambass']},
+ face:{c:'#ff9f43',cap:'court',ids:['acenoface','lonecomet','queen','moon','junk','ransom','court']}}; /* v0.43 Face Value. Hyperjump has no build since v0.43 */
+const SHARP_IDS=new Set(ARCH.sharp.ids),GAMBLE_IDS=new Set(ARCH.gamble.ids.filter(x=>x!=='dice'));
 const ARCH_OF={};for(const[k,a]of Object.entries(ARCH))a.ids.forEach(id=>ARCH_OF[id]=k);
 /* pixel frames (12x12) drawn around the 8x8 perk icons */
 const FRAME_PAL={A:'#ffd24a',a:'#8a2030',b:'#b8902a',e:'#5a4a90',G:'#ff3d55',H:'#ffd24a',I:'#5fd3ff',J:'#5dffa0',f:'#ffffff',S:'#9aa3b8',s:'#4c5468',r:'#eef2ff',C:'#0c3a2a',c:'#3dffb0',n:'#c8ffe8',B:'#2a6aff',d:'#8fd0ff',N:'#ff3dd0',k:'#2a0a3a',p:'#ffffff',P:'#ff7ad9',q:'#ffc8ee'};
@@ -2112,12 +2430,12 @@ const rareCrew=(skip=[])=>{const caps=readyCaps().filter(id=>!skip.includes(id))
   const a=CREW.filter(r=>r.rare&&(!r.cap||caps.includes(r.id))&&!R.crew.includes(r.id)&&!skip.includes(r.id)).map(r=>r.id);return a.length?pick(a):null};
 const randShip=n=>shuffle(SHIP.filter(r=>!r.rare&&!R.ship.includes(r.id)).map(r=>r.id)).slice(0,n);
 const rareShip=()=>{const a=SHIP.filter(r=>r.rare&&!R.ship.includes(r.id)).map(r=>r.id);return a.length?pick(a):null};
-/* v0.30 Cargo Hold: at most UPG_MAX upgraded cards. A new upgrade on a plain card asks which upgrade to scrap; resolves false if you keep your cards */
-const UPG_MAX=6,upgCount=()=>R.deck.filter(c=>c.mod&&!c.joker).length;
+/* v0.30 Cargo Hold: at most upgMax() upgraded cards (8 with Bigger Hold). A new upgrade on a plain card asks which upgrade to scrap; resolves false if you keep your cards */
+const UPG_BASE=6,upgMax=()=>UPG_BASE+(R&&R.crew&&R.crew.includes('biggerhold')?2:0),upgCount=()=>R.deck.filter(c=>c.mod&&!c.joker).length;
 function addMod(card,mod){return new Promise(res=>{
-  if(card.mod||upgCount()<UPG_MAX){card.mod=mod;jot('upgrade',(card.rank||'')+(card.suit||'')+':'+mod);return res(true)}
+  if(card.mod||upgCount()<upgMax()){card.mod=mod;jot('upgrade',(card.rank||'')+(card.suit||'')+':'+mod);return res(true)}
   const up=R.deck.filter(c=>c.mod&&!c.joker);
-  const m=modal(`<h3>CARGO HOLD FULL</h3><p class="dim">You can carry ${UPG_MAX} upgraded cards. Scrap one to give <b>${cardName(card)}</b> ${MODS[mod].name}?</p>
+  const m=modal(`<h3>CARGO HOLD FULL</h3><p class="dim">You can carry ${upgMax()} upgraded cards. Scrap one to give <b>${cardName(card)}</b> ${MODS[mod].name}?</p>
     <div class="row">${cardHTML({...card,mod},{w:44,cls:'cfr'})}</div><p class="dim">Tap the upgrade to scrap:</p>
     <div class="row">${up.map((c,i)=>`<button class="tkc" data-u="${i}">${cardHTML(c,{w:40})}</button>`).join('')}</div>
     <div class="ctr2"><button class="btn g" id="hk">KEEP CURRENT</button></div>`);
@@ -2191,6 +2509,7 @@ function showMap(){
 /* ============ battle ============ */
 const hasMod=m=>!!(B&&B.mods&&B.mods.includes(m));
 function startBattle(nd,forceMods){
+  clearTempMods();EPOCH++; /* v0.43: any step still pending from a previous fight stops instead of acting on this one */
   const den=!!nd.den;
   if(!den)R.level++;reseed('fight',R.pool,R.row,R.col);
   const kind=nd.type,crew=nd.crew,pi=R.pool-1,C=CREWS[crew];
@@ -2213,11 +2532,13 @@ function startBattle(nd,forceMods){
   B={kind,crew,mods,ban:mods.includes('bansuit')?pick(SUIT_IDS):null,max,sh:max,
      negotiable:!den&&(kind==='fight'||kind==='elite'||(kind==='boss'&&R.crew.includes('ambass')&&!mods.includes('nocrew'))),neg:0,negMax:Math.round(C.neg*(kind==='elite'?1.4:kind==='boss'?2:1)*(mods.includes('highneg')?1.5:1)),
      dmgPer:den?0:Math.round(([4,5,6,7][pi]+(kind==='fight'?1:0))*(kind==='elite'||kind==='boss'?1.25:1)*(mods.includes('extradmg')?1.25:1)*(crew==='assassins'?1.3:1)*(mods.includes('armsrace')&&R.deck.filter(c=>c.mod).length>=3?1.5:1)*DMG_SCALE),
-     name:kind==='boss'||kind==='hole'?C.boss:C.n,planet:nd.planet,dealer:R.crew.includes('captain')&&!mods.includes('nocrew')?0:rnd(4),handNo:0,hand:null,used:[],win:null,winRes:null,pick:null,
+     name:kind==='boss'||kind==='hole'?C.boss:C.n,planet:nd.planet,dealer:0,handNo:0,hand:null,used:[],win:null,winRes:null,pick:null,
      names:['YOU',names[0],PT().n,names[1]]};
   const peace=B.negotiable&&R.crew.includes('peace')&&!mods.includes('nocrew');
   if(peace)B.neg=Math.floor(B.negMax*.25);
   B.den=den;B.wanted=wanted;
+  /* v0.43 (owner): the first dealer is the first black Jack, dealt face up by the robot. Captain's Chair skips the draw: you deal. */
+  if(!den){if(R.crew.includes('captain')&&!mods.includes('nocrew'))B.dealer=0;else{B.draw=dealerDraw();B.dealer=B.draw.dealer}}
   if(!den&&R.jamHive&&crew==='hive'){B.jam=true;R.jamHive=false}
   B.contract=contract;
   /* v0.37 Alien Embassy: next non-Boss fight starts at 50% Truce (75% with Peacekeeper), your damage ×0.66 */
@@ -2250,7 +2571,7 @@ function battleDOM(modTxt){
   <aside id="left">
    <section class="box pb" id="foe" aria-label="Opponent">
     <button class="fhead" id="einfo" aria-label="Opponent rules"><img class="px por" src="${SPR[crew]}" alt=""><span><b id="eName"></b><small>${B.tut?`${B.planet} · Practice match`:`${B.planet} · ${stepTxt()}${tag}`}</small></span><em>Rules ›</em></button>
-    <div class="bar pb sh" id="shB" role="meter" aria-label="Alien shields"><i id="shI"></i><span id="shT"></span></div>
+    <div class="bar pb sh" id="shB" role="meter" aria-label="Alien shields"><b class="gh" id="shG"></b><i id="shI"></i><span id="shT"></span></div>
     ${B.negotiable?`<div class="bar pb ng" id="ngB" role="meter" aria-label="Truce"><i id="ngI"></i><span id="ngT"></span></div><p class="want">${C.short}</p>`:''}
     ${modTxt?`<p class="mods">${modTxt}</p>`:''}
     ${B.tut?'<div id="tutPts" class="tutpts"></div>':''}
@@ -2279,13 +2600,26 @@ function battleDOM(modTxt){
     if(B.tutLock){if(c.id!==B.tutLock){toast('Follow along','Tap the highlighted card.');return}if(!B.pick&&!(waitCard&&(waitCard.mode!=='play'||waitCard.legal.includes(c))))return;B.tutLock=null}
     if(B.pick){const r=B.pick.res;B.pick=null;r(c);return}
     if(!waitCard)return;
-    if(waitCard.mode==='play'&&!waitCard.legal.includes(c)){toast('Follow suit','You must play a card of the suit that was led if you can. The Left Bower counts as trump.');return}
+    if(waitCard.mode==='play'&&!waitCard.legal.includes(c)){wiggle(t);sfx('thud');toast('Follow suit','You must play a card of the suit that was led if you can. The Left Bower counts as trump.');return}
     B.lastRect=ctr(t);
     const res=waitCard.res;waitCard=null;res(c);
   };
   $('#hand').onclick=e=>onCard(e.target.closest('.card'));
+  $('#hand').onpointerdown=e=>{const c=e.target.closest('.card');if(c&&!c.classList.contains('illegal')){squish(c,150,.1);sfx('tick',1,.6)}};
   $('#hand').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();onCard(e.target.closest('.card'))}};
 }
+/* v0.43 juice: one-line tips on the fight intro, aimed at players who don't know Euchre. They rotate (cosmetic, not seeded). */
+const TIPS=['Trump beats every other suit. The Jack of trump (the Right Bower) is the highest card in the game.',
+ 'The other Jack of the same color is trump too: the Left Bower, the second-highest card.',
+ 'You must follow the suit that was led if you can. If you can\'t, any card is legal, even trump.',
+ 'Your team needs 3 of the 5 tricks to win a hand. Taking all 5 is a march.',
+ 'Calling trump is a promise. If your team takes fewer than 3 tricks, you get euchred.',
+ 'Damage = Damage Points from the cards your team wins × Mult. Perks and upgrades raise both.',
+ 'Hands you lose cost Hull. If your Hull hits 0, the run is over.',
+ 'Upgrades on your cards only fire when your team played them, not on cards you capture.',
+ 'Tap the alien\'s name during a fight to see their rules and what earns a truce.',
+ 'Your partner sits across from you. Winning a trick with a low card saves your high cards for later.'];
+function nextTip(){let i=0;try{i=(+localStorage.getItem('gx_tip')||0);localStorage.setItem('gx_tip',(i+1)%TIPS.length)}catch(e){}return TIPS[i%TIPS.length]}
 function crewInfo(intro){return new Promise(res=>{
   const C=CREWS[B.crew];
   const m=modal(`<div class="introL"><div class="intro"><img class="px${SPRF[B.crew]?' tall':''}" src="${SPRF[B.crew]||SPR[B.crew]}" alt=""><div><b>${B.name.toUpperCase()}</b><span class="dim">${B.tut?`${B.planet} · Practice match`:`${B.planet} · ${stepTxt()}${B.kind==='elite'?' · Elite':B.kind==='boss'?' · Boss':''}`}</span></div></div>
@@ -2303,8 +2637,8 @@ function crewInfo(intro){return new Promise(res=>{
 const N=p=>B.names[p];
 const who=(p,you,other)=>p===0?'You '+you:N(p)+' '+other;
 const setMsg=(t,cls='prompt')=>{const m=$('#msg');if(m){m.textContent=t;m.className=cls}};
-const setSub=t=>{const x=$('#sub');if(x)x.textContent=t||''};
-const status=t=>{setMsg(t,'status');setSub('')};
+const setSub=t=>{if(t&&B)B._tipLive=0;const x=$('#sub');if(x)x.textContent=t||''};
+const status=t=>{setMsg(t,'status');if(!(B&&B._tipLive))setSub('')}; /* v0.43: a draw-time tip stays until real instructions replace it */
 const promptMe=(t,sub)=>{setMsg(t,'prompt');setSub(sub)};
 /* v0.29: a march (all five tricks) gets a small celebration: a gold star burst and a rising jingle */
 function marchFx(){
@@ -2323,12 +2657,13 @@ const ariaMeter=(e,v,max,txt)=>{if(!e)return;e.setAttribute('aria-valuemin',0);e
 function updShield(){
   $('#shI').style.width=(B.sh/B.max*100)+'%';$('#shT').textContent=`Shields ${fmt(B.sh)}/${fmt(B.max)}`;ariaMeter($('#shB'),B.sh,B.max,`Alien shields ${fmt(B.sh)} of ${fmt(B.max)}`);
   if(B.negotiable){$('#ngI').style.width=Math.min(100,B.neg/B.negMax*100)+'%';$('#ngT').textContent=`Truce ${Math.floor(B.neg)}/${B.negMax}`;ariaMeter($('#ngB'),Math.min(B.neg,B.negMax),B.negMax,`Truce ${Math.floor(B.neg)} of ${B.negMax}. Fill it to end the fight peacefully.`)}
+  jShield();
 }
 function announce(t){const e=$('#sr');if(e){e.textContent='';setTimeout(()=>{e.textContent=t},30)}}
 function negEvent(k,n=1,later=false){
   if(!B||!B.negotiable)return;
   const v=(NEGV[B.crew]||{})[k];if(!v||!n)return;
-  const gain=v<0?v*n:v*n*(1+.5*R.bonus.neg)*(hasMod('noneg')?.5:1)*(hasCrew('envoy')?1.5:1);
+  const gain=v<0?v*n:v*n*(1+.5*R.bonus.neg)*(hasMod('noneg')?.5:1);
   const why=k==='tribute'&&GEST[B.crew]?GEST[B.crew].why:NEGL[k]||'';
   /* v0.28.2: truce earned while bidding counts once the hand is over (see negFlush) */
   if(later&&B.hand&&!B.tut){(B.hand.negPend=B.hand.negPend||[]).push([k,n]);if(gain>0)floatText($('#ngB'),`+${fmt(Math.round(gain*10)/10)} TRUCE AFTER THE HAND${why?' · '+why:''}`,'#c98ab8');return}
@@ -2374,13 +2709,14 @@ function updTricks(){
   $('#trI').innerHTML=H.trump?`<img class="px" src="${SPR[H.trump]}" alt="">${SUITS[H.trump].name}`:'Pending';
 }
 function renderAll(){if(!B||!B.hand)return;renderSeats();renderHand();renderTrick();updTricks();updShield();updHUD()}
-function waitFor(mode){return new Promise(res=>{const H=B.hand;waitCard={mode,res,legal:mode==='play'?legal(H.hands[0],H.cur.led,H.trump):null};if(mode==='play')B.win='play';renderHand();updHUD();
+function waitFor(mode){let idleT=0;return new Promise(res=>{const H=B.hand;waitCard={mode,res,legal:mode==='play'?legal(H.hands[0],H.cur.led,H.trump):null};if(mode==='play')B.win='play';renderHand();updHUD();
+  if(mode==='play'&&!B.tut&&!TUT&&!B._idled&&jOn()){const w0=waitCard,me=B;idleT=setTimeout(()=>{if(waitCard===w0&&B===me){B._idled=1;jIdle()}},9000)}
   /* v0.42 autoplay: not in the tutorial, and not while a Ship Upgrade could be used on this play */
   const w=waitCard,hd=H.hands[0];
   if(mode==='play'&&!B.tut&&!TUT&&!shipAny('play',true)&&((AUTO.last&&hd.length===1)||(AUTO.one&&w.legal.length===1))){
     const c=w.legal[0],ep=EPOCH;
     sleep(hd.length===1?350:550).then(()=>{if(EPOCH!==ep||waitCard!==w||!B||B.hand!==H)return;const el=$('#hand').querySelector(`.card[data-i="${hd.indexOf(c)}"]`);if(el)B.lastRect=ctr(el);waitCard=null;res(c)});
-  }}).then(v=>{B.win=null;updHUD();return v})}
+  }}).then(v=>{clearTimeout(idleT);B.win=null;updHUD();return v})}
 function windowWait(win,msg,btns,sub){return new Promise(res=>{
   B.win=win;B.winRes=res;
   if(msg!=null)promptMe(msg,sub);
@@ -2390,6 +2726,9 @@ function windowWait(win,msg,btns,sub){return new Promise(res=>{
 }).then(v=>{B.win=null;B.winRes=null;acts('');updHUD();return v})}
 async function runBattle(me){
   if(await crewInfo(true)==='back')return goBack();
+  /* v0.43 juice: a tip in the dock while the draw and first deal play (a quiet moment, like a loading screen) */
+  if(!B.tut&&!TUT&&!B._tip){B._tip=1;const x=$('#sub');if(x){x.innerHTML=`<span class="tip"><b>TIP</b> ${nextTip()}</span>`;B._tipLive=1}}
+  if(B.draw&&!B.drawn){B.drawn=true;try{await dealerDrawFx(me)}catch(e){if(e!==HALT)throw e;const t=$('#table');if(t)t.querySelectorAll('.ddbot').forEach(x=>x.remove())}if(B!==me)return;B.halt=false}
   while(B===me){
     B.handNo++;
     const sh0=B.sh;B.st.hs=null;
@@ -2402,6 +2741,8 @@ async function runBattle(me){
     if(B.sh<=0){await fxShields();return winBattle('shields')}
     await windowWait(null,null,[{l:'NEXT HAND'}]);
     B.dealer=hasCrew('captain')?(B.dealer===0?(B.capR=(B.capR||0)%3+1):0):(B.dealer+1)%4;
+    /* v0.43 Deal Me In (Card Sharp capstone): the robot draws before every hand. Captain's Chair still wins. */
+    if(hasCrew('dealmein')&&!hasCrew('captain')){B.draw=dealerDraw();B.dealer=B.draw.dealer;try{await dealerDrawFx(me)}catch(e){if(e!==HALT)throw e}if(B!==me)return;B.halt=false}
   }
 }
 
@@ -2523,9 +2864,10 @@ function hlogText(){return `Galactrix v${GAME_VER} · hand log\n`+(HLOG.length?H
 /* ---- one hand ---- */
 /* plays a hand; a truce reached mid-hand sets B.halt, the next sleep() throws HALT and the hand stops right there */
 async function playHandSafe(){
+  const me=B;
   try{await playHand()}
-  catch(e){if(e!==HALT)throw e;if(B){waitCard=null;B.win=null;B.winRes=null;acts('');turn(-1)}}
-  if(B)B.halt=false;
+  catch(e){if(e!==HALT)throw e;if(B&&B===me){waitCard=null;B.win=null;B.winRes=null;acts('');turn(-1)}}
+  if(B&&B===me)B.halt=false;
 }
 async function playHand(){
   for(;;){
@@ -2602,9 +2944,9 @@ async function tryJam(p,suit){
   return false;
 }
 const afterburn=p=>{if(p===2&&R.partner==='bolt')gainFuel(1)};
-const trumpBanner=()=>{const H=B.hand;return banner(`TRUMP ${suitImg(H.trump)} ${SUITS[H.trump].name.toUpperCase()}<small>${H.maker===0?'You called it':N(H.maker)+' called it'}${H.alone?', going alone':''}.</small>`,2000)};
+const trumpBanner=()=>{const H=B.hand;jTrump(H);return banner(`TRUMP ${suitImg(H.trump)} ${SUITS[H.trump].name.toUpperCase()}<small>${H.maker===0?'You called it':N(H.maker)+' called it'}${H.alone?', going alone':''}.</small>`,2000)};
 async function bidding(){
-  const H=B.hand;
+  const H=B.hand;if(!H)return; /* a replaced fight's old loop (tests) */
   $('#capt').classList.remove('on');
   showUp(false);H.cur=null;H.shown=[0,0,0,0];$('#trI').classList.remove('pop');renderAll();turn(B.dealer);
   status(`${B.dealer===0?'You deal':N(B.dealer)+' deals'} · hand ${B.handNo}`);
@@ -2730,9 +3072,10 @@ async function playTricks(){
       await sleep(300);
     }
     const w=winnerOf(t);t.winner=w.p;t.winCard=w.card;H.tricks.push(t);H.tc[team(w.p)]++;if(H.xray)xrayDraw();hlogTrick(t);
-    if(team(w.p)===1&&hasMod('turncoat')&&t.plays.some(x=>x.card.mod==='anchor')){H.tc[1]++;t.anchor=1;floatText($('#trk'),'TURNCOAT ANCHOR: +1 ALIEN TRICK','#ff3d55')}
+    if(team(w.p)===1&&hasMod('turncoat')&&!hasCrew('cleanroom')&&t.plays.some(x=>x.card.mod==='anchor')){H.tc[1]++;t.anchor=1;floatText($('#trk'),'TURNCOAT ANCHOR: +1 ALIEN TRICK','#ff3d55')}
     if(team(w.p)===0&&!hasMod('nullfield')&&t.plays.some(x=>x.card.mod==='anchor')){t.anchor=1;floatText($('#trk'),'ANCHOR CAUGHT: +1 MULT PER TRICK WON','#ffd24a')}
-    turn(-1);renderTrick(w.p);updTricks();
+    turn(-1);await hitstop(90);renderTrick(w.p);updTricks();jTrickPop(t,w);
+    if(team(w.p)===0&&hasCrew('envoy')&&B.negotiable&&!B.tut&&(w.card.rank==='9'||w.card.rank==='10')&&B.neg<B.negMax){B.neg=Math.min(B.negMax,B.neg+1);if(B.neg>=B.negMax)B.halt=true;sfx('neg');floatText($('#ngB'),'+1 TRUCE · Envoy','#ff7ad9');crewCall('envoy','+1 TRUCE');updShield()}
     say(w.p,winLine(w.p),team(w.p)===0?'call':'pass');
     if(w.p===0&&t.pLegal){
       const others=Math.max(...t.plays.filter(x=>x.p!==0).map(x=>power(x.card,tr(),t.led)));
@@ -2774,28 +3117,35 @@ async function playTricks(){
 /* ---- scoring ---- */
 function scoreHand(H,half){
   const tr=H.trump,steps=[],crewOn=!hasMod('nocrew');let chips=0,mult=0,cred=0,src='base';
-  const push=(k,n,lab)=>steps.push({k,n,lab,src,chips,mult});
+  let cidJ=null,tJ=null; /* v0.43 juice: which card / trick a step came from, for the scoring animation */
+  const push=(k,n,lab)=>steps.push({k,n,lab,src,chips,mult,cid:cidJ,tj:tJ});
   const S={tr,H,makerTeam:team(H.maker),
     chips(n,lab){chips+=n;push('c',n,lab||'+'+n)},
     mult(n,lab){mult+=n;push('m',n,lab||'+'+n+' Mult')},
     xmult(n,lab){mult=Math.round(mult*n*100)/100;push('x',n,lab||'×'+n)},
     credits(n){cred+=n;push('$',n,'+'+n+'¢')}};
+  const crewLive=id=>!(SHARP_IDS.has(id)&&hasMod('pitboss'));
+  /* v0.43 Loaded Dice: a Gamble perk's steps fire again, 1 in 4, chaining */
+  const reroll=(id,n0)=>{if(!GAMBLE_IDS.has(id)||steps.length===n0)return;const k=diceChain();const st=steps.slice(n0);
+    for(let r=1;r<=k;r++)for(const x of st){const lab=`${x.lab} ↻${r>1?r:''}`;if(x.k==='c')S.chips(x.n,lab);else if(x.k==='m')S.mult(x.n,lab);else if(x.k==='x')S.xmult(x.n,lab);else S.credits(x.n);steps[steps.length-1].chain=r}};
   const my=H.tc[0],inked=[];
   S.mult(my,my+' TRICKS');
   for(const t of H.tricks){
     if(team(t.winner)!==0)continue;
     for(const pl of t.plays){
-      const c=pl.card;src='card:'+c.id;
+      const c=pl.card;src='card:'+c.id;cidJ=c.id;
       /* v0.37 Shell Game ink: the card scores nothing (no Damage Points, no upgrade, no crew card effects), then the ink washes off */
       if(c.ink){S.chips(0,INK_LBL);inked.push(c);continue}
       if(hasMod('nobowers')&&isBower(c,tr))S.chips(0,'BANNED');else S.chips(cardChips(c,tr));
       /* v0.34: upgrades fire only on cards your team played (not ones captured from the aliens) */
       if(!hasMod('nullfield')&&team(pl.p)===0)for(let f=crewOn&&R.crew.includes('mforge')&&c.mod?2:1;f>0;f--){if(c.mod==='plasma')S.chips(30);if(c.mod==='quantum')S.mult(2);if(c.mod==='neutron')S.xmult(1.5);if(c.mod==='gilded')S.credits(2);if(c.mod==='anchor')S.mult(my,`ANCHOR +${my}`)}
-      if(crewOn)for(const id of R.crew)if(CREW_[id].card){src='crew:'+id;CREW_[id].card(pl,S);src='card:'+c.id}
+      if(crewOn)for(const id of R.crew)if(CREW_[id].card&&crewLive(id)){src='crew:'+id;const n0=steps.length;CREW_[id].card(pl,S);reroll(id,n0);src='card:'+c.id}
     }
-    if(crewOn)for(const id of R.crew)if(CREW_[id].trick){src='crew:'+id;CREW_[id].trick(t,S)}
+    cidJ=null;tJ=t;
+    if(crewOn)for(const id of R.crew)if(CREW_[id].trick&&crewLive(id)){src='crew:'+id;const n0=steps.length;CREW_[id].trick(t,S);reroll(id,n0)}
+    tJ=null;
   }
-  if(crewOn)for(const id of R.crew)if(CREW_[id].hand){src='crew:'+id;CREW_[id].hand(S)}
+  if(crewOn)for(const id of R.crew)if(CREW_[id].hand&&crewLive(id)){src='crew:'+id;const n0=steps.length;CREW_[id].hand(S);reroll(id,n0)}
   src='base';
   if(H.flipped)S.mult(4,'FLIP +4');
   if(H.under)S.mult(2*H.under,'UNDER +'+2*H.under);
@@ -2817,17 +3167,32 @@ async function animScore(sc){
   if(H.slot){const rw=el('div','reels');cap.insertBefore(rw,cap.firstChild);const sy=['S','C','M','P','star'],img=x=>`<img class="px" src="${SPR[x==='*'?'star':x]}" alt="">`;
     for(let f=0;f<(RM?1:8);f++){rw.innerHTML=[0,1,2].map(()=>`<span>${img(sy[crnd(sy.length)])}</span>`).join('');sfx('card',1.6);await sleep(70)}
     rw.innerHTML=H.slot.map(x=>`<span class="hit">${img(x)}</span>`).join('');rw.setAttribute('aria-label','Slot Machine: '+H.slot.map(x=>x==='*'?'star':SUITS[x].name).join(', '));sfx('coin');await sleep(300)}
-  let pitch=1;
+  let pitch=1,coinP=1;
   const COL={c:'#6fb4ff',m:'#ff6b7e',x:'#ff3d55',$:'#ffd24a'};
+  const wonT=H.tricks.filter(t=>team(t.winner)===0);
   for(const s of sc.steps){
     if(s.src.startsWith('crew:'))crewCall(s.src.slice(5),s.lab);
+    /* v0.43 juice: perks light the cards they count */
+    if(jOn()){const id=s.src.slice(5);
+      if(s.cid&&s.src.startsWith('crew:')){const ce=cap.querySelector(`.ctrs [data-cid="${s.cid}"]`);if(ce){glowPulse(ce,id==='court'?'#ff9f43':id==='ransom'?'#ffd24a':'#5dffa0',520);punch(ce,1.3,240)}}
+      if(id==='arsenal'&&s.tj){const i=wonT.indexOf(s.tj),row=cap.querySelectorAll('.ctrs .ctr')[i];if(row){for(const ce of row.querySelectorAll('.card')){const pl=s.tj.plays.find(x=>ce.dataset.cid===x.card.id);if(pl&&pl.card.mod&&!pl.card.ink){glowPulse(ce,'#3dffb0',500);punch(ce,1.3,220);sfx('spark',1.2+Math.random()*.3,.7);await sleep(110)}}burstAt(row,{n:20,c:['#3dffb0','#ffffff'],v:3})}}
+      if(id==='thorns'){burstAt($('#mV'),{n:26,c:['#7fe07f','#2fa84f','#ffffff'],v:3.2,life:34});shake(5,280);sfx('sizzle',.6,.8)}
+    }
+    if(s.chain){const lv=Math.min(3,s.chain);cap.classList.remove('ld1','ld2','ld3');void cap.offsetWidth;cap.classList.add('ld'+lv);
+      floatText($('#mV'),`LOADED DICE${s.chain>1?' ×'+s.chain:''}!`,['#5dffa0','#ffd24a','#ff3dd0'][lv-1],900+lv*250);sfx('x',1+s.chain*.14);
+      burstAt($('#mV'),{n:8+s.chain*8,c:[['#5dffa0'],['#5dffa0','#ffd24a'],['#5dffa0','#ffd24a','#ff3dd0']][lv-1].concat('#ffffff'),v:2+s.chain*.5,life:30+s.chain*4});shake(1+s.chain*1.5,200+s.chain*40)}
     const tg=s.src.startsWith('card:')?cap.querySelector(`[data-cid="${s.src.slice(5)}"]`):s.src.startsWith('crew:')?cap.querySelector(`.co[data-r="${s.src.slice(5)}"]`):(s.k==='c'?$('#cV'):$('#mV'));
     if(tg){tg.classList.remove('pop');void tg.offsetWidth;tg.classList.add('pop');floatText(tg,s.lab,COL[s.k],s.src.startsWith('card:')?1500:850)}
-    $('#cV').textContent=fmt(s.chips);$('#mV').textContent=fmt(s.mult);
-    if(s.k==='c'){sfx('chip',pitch);pitch=Math.min(2.2,pitch+.04)}else if(s.k==='$')sfx('coin');else sfx(s.k==='x'?'x':'mult');
+    countUp($('#cV'),s.chips,220);countUp($('#mV'),s.mult,220);
+    if(s.k==='c'){sfx('chip',pitch);pitch=Math.min(2.2,pitch+.04)}else if(s.k==='$'){sfx('coin',coinP);coinP=Math.min(2.4,coinP+.14)}else sfx(s.k==='x'?'x':'mult');
     await sleep(s.k==='x'?520:s.k==='c'?300:320);
   }
-  $('#tV').textContent=fmt(sc.total);$('#tV').classList.add('pop');
+  /* v0.43 juice: freeze, roll the total up, then slam it home; shake and sparks scale with the hit's share of their Shields */
+  const tv=$('#tV');
+  if(jOn()&&sc.total>0){await hitstop(150);countUp(tv,sc.total,460);await sleep(480);sfx('slam',1,1.6);const f=B.max?Math.min(1,sc.total/Math.max(1,B.sh)):0;
+    shake(4+f*14,420);burstAt(tv,{n:16+Math.round(f*36),c:['#ffd24a','#ff6b7e','#ffffff'],v:2.6+f*2,life:34});if(f>=.5)glowPulse(tv,'#ff3dd0',900)}
+  else{tv.textContent=fmt(sc.total);tv.dataset.v=sc.total}
+  tv.classList.add('pop');
   await sleep(600);
 }
 /* Parting Shot: on a lost hand, upgrades on cards you played still fire, in play order, from 1 Mult */
@@ -2853,6 +3218,7 @@ async function resolveHand(){
   negFlush(H);if(B.negotiable&&B.neg>=B.negMax)await sleep(0);
   if(my>=5){marchFx();if(B.st)B.st.marches=(B.st.marches||0)+1}
   if(my>=3||(R.bonus.low&&my===2)){
+    if(my>=3)jCelebrate(my>=5?'march':mk===1?'euchre':null,H.alone&&mk===0);
     await banner(my<3?'LOWERED BAR<small>Two tricks still hit.</small>':mk===0?(my>=5?'<span class="mtxt">MARCH!</span><small>All five tricks.</small>':`HAND WON<small>${my} tricks for your team.</small>`):'EUCHRED THEM!<small>They called it and failed.</small>',1600);
     const sc=scoreHand(H,my<3);won=true;dealt=sc.total;
     if(B.st){const l=sc.steps[sc.steps.length-1]||{};B.st.hs={c:l.chips||0,m:l.mult||0,t:sc.total};const seen=new Set();for(const x of sc.steps)if(x.src.startsWith('crew:')&&!seen.has(x.src)){seen.add(x.src);const id=x.src.slice(5);B.st.crew[id]=(B.st.crew[id]||0)+1}}
@@ -2883,17 +3249,22 @@ async function resolveHand(){
       else{pts=3;title='EUCHRED!';why='Your team called trump but took only '+my+'.'}
       if(B.crew==='golems'&&mk===1&&pts>0){pts++;why+=' Golems hit hard: +1 point.'}
       let dmg=pts*B.dmgPer;
-      if(hasMod('turncoat')&&pts>0){
+      if(hasMod('turncoat')&&pts>0&&!hasCrew('cleanroom')){
         const tc=H.tricks.filter(t=>team(t.winner)===1).flatMap(t=>t.plays.map(x=>x.card)),n=m=>tc.filter(c=>c.mod===m).length;
         const add=2*n('plasma')+2*n('quantum'),nx=n('neutron'),g=Math.min(R.credits,2*n('gilded'));
         if(add||nx||g){dmg=Math.round((dmg+add)*1.5**nx);if(g)loseCr(g,'turncoat');
           why+=` Turncoat Tech: your upgraded cards hit back${add?` (+${add} Hull)`:''}${nx?` (×${1.5**nx} Hull)`:''}${g?`, and they took ¢${g}`:''}.`}
       }
+      const raw=dmg;
       if(!hasMod('nocrew'))for(const id of R.crew)if(CREW_[id].dmg){const d0=dmg;dmg=CREW_[id].dmg(dmg,H);if(dmg!==d0)crewCall(id,dmg===0?'NO DAMAGE':dmg<d0?(dmg===Math.ceil(d0/2)?'HALF DAMAGE':'DAMAGE −'+Math.round((1-dmg/d0)*100)+'%'):'DAMAGE ×'+Math.round(dmg/d0*100)/100)}
       let toll='';
       if(hasMod('tax')&&R.credits>0){const t=loseCr(3,'tax');toll=` Toll Booth: −¢${t}.`}
+      if(dmg>0)jIncoming(1900);
       await banner(`${title}<small>${why}</small>`,1800,'bad');
-      if(dmg>0){dmgHull(dmg);sfx('hit');floatText($('#hbI'),'-'+dmg,'#ff3d55')}
+      if(hasCrew('armor')&&raw>dmg){R.armor=(R.armor||0)+raw-dmg;crewCall('armor',`+${raw-dmg} STORED`)}
+      if(dmg>0){dmgHull(dmg);sfx('hit');floatText($('#hbI'),'-'+dmg,'#ff3d55');
+        if(hasCrew('thorns')){B.thorns=(B.thorns||0)+1;crewCall('thorns',`THORN ${B.thorns}`)}
+        if(hasCrew('dmgctl')&&!H.dcUsed){H.dcUsed=1;gainFuel(1);crewCall('dmgctl','+1 FUEL')}}
       if(!won&&hasCrew('olive')&&B.negotiable&&B.neg<B.negMax){B.neg=Math.min(B.negMax,B.neg+1);if(B.neg>=B.negMax)B.halt=true;sfx('neg');floatText($('#ngB'),'+1 TRUCE · Olive Branch','#ff7ad9');crewCall('olive','+1 TRUCE');updShield()}
       if(!won)promptMe('Hand lost.',`${why} −${dmg} Hull.${toll}`);
     }
@@ -2918,6 +3289,7 @@ async function resolveHand(){
 
 /* ============ rewards / shop / events ============ */
 async function winBattle(how,kind,one){
+  clearTempMods();
   logFight(how);
   reseed('win',R.pool,R.row,R.col);
   if(one==null)one=!!(B&&how==='shields'&&B.handNo===1&&!hasMod('nocrew'));
@@ -2929,7 +3301,7 @@ async function winBattle(how,kind,one){
   let cr={fight:8,elite:15,boss:20}[k]+(how==='truce'?5:0)+(gift?5:0);
   R.credits+=cr;
   let head=how==='truce'?`<p>The crew agrees to a truce! You receive <b style="color:var(--gold)">¢${cr}</b> (including the +¢5 truce bonus${gift?' and +¢5 Gift Exchange':''}), one deal bonus, and the normal reward.</p>`:`<p>Shields down! Salvaged <b style="color:var(--gold)">¢${cr}</b>.</p>`;
-  const fs=one?R.crew.filter(id=>id==='firststrike').length:0;
+  const fs=one&&!hasMod('pitboss')&&!hasMod('nocrew')?R.crew.filter(id=>id==='firststrike').length:0;
   if(fs){const c=(3+(R.fsN||0))*fs;R.fsN=(R.fsN||0)+1;R.credits+=c;R.fuel=Math.min(R.fuelMax,R.fuel+fs);head+=`<p>First Strike: +¢${c} and +${fs} Fuel.</p>`}
   if(R.bonus.int){const i=Math.min(5,Math.floor(R.credits/5));R.credits+=i;head+=`<p>Interest: +¢${i}</p>`}
   if(k==='boss'){const h=Math.round(R.hullMax*.25);heal(h);head+=`<p>Repair crews restore ${h} Hull.</p>`}
@@ -3045,7 +3417,7 @@ function showSell(back){
   const m=modal('<div id="sellv"></div>');
   const draw=()=>{
     const L=[...R.crew.map((id,i)=>({k:'crew',id,i})),...R.ship.map((id,i)=>({k:'ship',id,i})),...R.deck.filter(c=>c.mod&&!c.joker).map(c=>({k:'mod',id:c}))];
-    m.querySelector('#sellv').innerHTML=`<h3>SELL</h3><p class="dim">This Outpost buys Crew Mates, Ship Upgrades and card upgrades for half price. Cargo Hold: ${upgCount()}/${UPG_MAX} upgraded cards. You have ¢${R.credits}.</p><div class="opts">${L.length?L.map((x,j)=>`<button class="opt pb" data-j="${j}">${x.k==='mod'?modOpt({card:x.id,mod:x.id.mod},` <span class="pr">+¢${sellPrice(x.k,x.id)}</span>`):(x.k==='crew'?crewOpt:shipOpt)(x.id,` <span class="pr">+¢${sellPrice(x.k,x.id)}</span>`)}</button>`).join(''):'<p class="dim">Nothing to sell.</p>'}</div><div class="ctr2"><button class="btn" id="slDone">DONE</button></div>`;
+    m.querySelector('#sellv').innerHTML=`<h3>SELL</h3><p class="dim">This Outpost buys Crew Mates, Ship Upgrades and card upgrades for half price. Cargo Hold: ${upgCount()}/${upgMax()} upgraded cards. You have ¢${R.credits}.</p><div class="opts">${L.length?L.map((x,j)=>`<button class="opt pb" data-j="${j}">${x.k==='mod'?modOpt({card:x.id,mod:x.id.mod},` <span class="pr">+¢${sellPrice(x.k,x.id)}</span>`):(x.k==='crew'?crewOpt:shipOpt)(x.id,` <span class="pr">+¢${sellPrice(x.k,x.id)}</span>`)}</button>`).join(''):'<p class="dim">Nothing to sell.</p>'}</div><div class="ctr2"><button class="btn" id="slDone">DONE</button></div>`;
     m.querySelector('#slDone').onclick=()=>{m.remove();back()};
     m.querySelectorAll('[data-j]').forEach(b=>b.onclick=()=>{
       const x=L[+b.dataset.j],n=x.k==='mod'?`${MODS[x.id.mod].name} on ${cardName(x.id)}`:x.k==='crew'?CREW_[x.id].n:SHIP_[x.id].n,p=sellPrice(x.k,x.id);
@@ -3071,7 +3443,7 @@ function choosePick(title,body,items,leave='LEAVE'){return new Promise(res=>{
   app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{sfx('ok');res(+b.dataset.i)});$('#sk').onclick=()=>res(-1);
 })}
 const cardLine=(c,extra='')=>`<span class="cl">${cardHTML(c,{w:34})}<span><b>${cardName(c)}</b>${c.mod?` · ${MODS[c.mod].name}`:''}${extra}</span></span>`;
-function inkRandom(){const pool=R.deck.filter(c=>!c.joker&&!c.ink);const c=pick(pool.length?pool:R.deck.filter(x=>!x.joker));c.ink=true;jot('ink',c.rank+c.suit);return c}
+function inkRandom(){const pool=R.deck.filter(c=>!c.joker&&!c.ink&&!(c.mod&&hasCrew('cleanroom')));const c=pick(pool.length?pool:R.deck.filter(x=>!x.joker));c.ink=true;jot('ink',c.rank+c.suit);return c}
 
 /* ---- Zero-G Card Den: one real hand of Euchre for a stake; no Hull damage ---- */
 function cardDen(){return new Promise(res=>{
@@ -3264,6 +3636,7 @@ const shareDaily=won=>shareText(dailyCard(won)+'\n'+GAME_URL,$('#shareD'));
 const shareBtn=(won=false)=>R.daily?`<pre class="dcard">${dailyCard(won)}</pre><button class="btn" id="shareD">SHARE SCORECARD</button>`:'';
 function stats(){return `<p class="dim">${stepTxt()} · Hands won ${R.wins}/${R.hands} · Truces ${R.truces} · Crew ${R.crew.length} · Upgrades ${R.ship.length}</p>${R.seed?`<p class="dim seedln">${seedLabel()}</p>`:''}`}
 function gameOver(){
+  clearTempMods();
   logFight('lost');B=null;waitCard=null;clearSave();dailyLog(false);
   screen('HULL BREACHED',`<img class="px" src="${SPR.capt}" alt="" style="width:64px;opacity:.6"><p>Your ship drifts into the void near ${POOLS[R.pool-1].n}.</p>${stats()}${shareBtn()}<button class="btn" id="nr">NEW RUN</button><button class="btn g" id="sendRun">SEND RUN TO DEV</button>`);
   $("#nr").onclick=()=>newRun();$('#sendRun').onclick=()=>sendRun('lost');if($('#shareD'))$('#shareD').onclick=()=>shareDaily(false);
@@ -3290,6 +3663,7 @@ async function fxTruce(){
   const line=human?'Shane and Colten call it a night.':`The ${C.n} agree to talk. The fight ends peacefully.`;
   announce('Truce! '+line);sfx('neg');sfx('coin');
   const sp=Array.from({length:10},(_,i)=>`<img class="px fxsp" src="${mkIcon('star',i%2?'#ff7ad9':'#ffd24a')}" style="left:${8+crnd(84)}%;top:${18+crnd(60)}%;animation-delay:${(.6+i*.12).toFixed(2)}s" alt="">`).join('');
+  setTimeout(()=>{burst(innerWidth/2,innerHeight*.5,{n:40,c:['#ff7ad9','#ffd24a','#ffffff'],v:3,up:1,life:50});sfx('fan',1.2,.8)},700);
   const f=fxLayer('fxtruce',`${sp}<div class="fxt"><b>TRUCE!</b><small>${line}</small></div><div class="fxhands"><img class="px fxl" src="${SPR.arm}" alt=""><img class="px fxr" src="${human?SPR.arm2:SPR.tent}" alt=""></div>`);
   await fxEnd(f,2600);
 }
@@ -3298,6 +3672,8 @@ async function fxShields(){
   const sh=Array.from({length:14},(_,i)=>{const a=i/14*Math.PI*2,r=120+crnd(80);return `<i class="fxshard" style="--dx:${Math.round(Math.cos(a)*r)}px;--dy:${Math.round(Math.sin(a)*r)}px;--r:${crnd(360)}deg"></i>`}).join('');
   const f=fxLayer('fxshield',`<div class="fxsh"><img class="px fxfoe${SPRF[B.crew]?' tall':''}" src="${SPRF[B.crew]||SPR[B.crew]||SPR.locals}" alt=""><img class="px fxbub" src="${SPR.bubble}" alt="">${sh}</div><div class="fxt"><b>SHIELDS DOWN!</b><small>Nothing stands between you and ${B.kind==='boss'||B.kind==='hole'?'':'the '}${B.name} now.</small></div>`);
   await sleep(450);sfx('x');sfx('hit',1.4);
+  {const big=B.kind==='boss'||B.kind==='hole',c=['#5fd3ff','#ffffff','#ffd24a','#ff3dd0'];shake(big?12:8,big?700:450);burst(innerWidth/2,innerHeight*.42,{n:big?90:50,c,v:big?5:4,life:big?60:46});
+   if(big){sfx('fan',.8,1.2);for(let i=1;i<6;i++)setTimeout(()=>{burst(jR(.15,.85)*innerWidth,jR(.15,.6)*innerHeight,{n:40,c,v:3.6,life:50});sfx('spark',.7+i*.1)},i*260)}}
   /* v0.28.2: plays longer, then stays (dimmed) behind the fight report and rewards */
   await sleep(2900);f.classList.add('hold');
 }
@@ -3709,10 +4085,16 @@ function showCodex(tab='crew'){
 }
 
 /* ============ PATCH NOTES (v0.23): player-facing changes, newest first. Add a block for every release. ============ */
-const GAME_VER='0.42.2';
+const GAME_VER='0.43.0';
 const PN_KEY='galactrix.seenver';
 const pnSeen=()=>{try{return localStorage.getItem(PN_KEY)===GAME_VER}catch(e){return true}};
 const PATCH=[
+ {v:'0.43.0',t:'Card Sharp',n:['Each fight now opens with a draw for the deal: your dealer UFO deals cards face up around the table, and the first black Jack (Spades or Clubs) deals first. Tap the table to skip. Captain\'s Chair skips the draw: you deal.','New build, Card Sharp (teal frame): Sleight of Hand, Cold Deck, Skim, Hot Potato and the Second Draw Ship Upgrade work the draw. Hijack the Deal, Overkill and First Strike join it. Capstone: Deal Me In, the UFO draws before every hand.','New build, Face Value (orange frame): Ace No Face, Lone Comet, Void Queen, Moon Rock, Space Junk and the new King\'s Ransom. Capstone: Court Is in Session, +1 Mult for each Jack, Queen, King or Ace in a trick your team wins.','New Tank perks: Bulkhead (+10 max Hull), Damage Control (+1 Fuel when you take Hull damage) and Thorns (each hit you take powers up your next win). New Upgrade perks: Clean Room, Bigger Hold (8 upgraded cards) and Full Arsenal.','Reworked: Loaded Dice (Gamble perks can fire again, 1 in 4, and chain), Reactive Armor (Hull damage your perks prevent becomes Damage Points), Envoy (+1 Truce for a trick won with a 9 or 10), X-Ray Specs (once per fight, the whole hand), Wild Star (grabs the best upgraded card in the pool). Polarity Flip costs 3 Fuel.','New alien modifiers: Red Herring (red Jacks count in the draw) and Pit Boss (your Card Sharp perks do nothing).','Hyperjump no longer belongs to a build.',
+ 'Game feel pass: cards squash and click when you tap and play them; a wrong tap wiggles. Trick wins freeze for a beat, punch and spark (Bowers hit harder). Scores roll up and slam home, shaking more the bigger the hit.',
+ 'Health bars leave a pale trail when they drop, aliens flinch when hit, and credits fly into your counter. Big moments get a celebration: march, euchring them, winning alone, Shields down, Boss kills.',
+ 'Calling trump slams the suit onto the table. A warning flashes before a hit lands, and your ship pulses red when Hull is low. Tips for new Euchre players now show on the fight intro.',
+ 'Card Sharp and v0.43 perks have their own effects: the UFO winds up and flips cards mid-air, Skim pops coins, Hot Potato sizzles, Loaded Dice chains climb in pitch, Thorns and stored Armor show on your Hull bar.',
+ 'MENU › GAMEPLAY › EFFECTS (Full, Light, Off) and SCREEN SHAKE. Effects stay off if your device asks for reduced motion.']},
  {v:'0.42.2',t:'Bug fixes',n:['Salvage Exchange and other card pick lists now fit a landscape screen.','House Rules shows your hand while you choose the face-up card.']},
  {v:'0.42.1',t:'Trash talk',n:['Whoever wins a trick now says something. Your partner has its own voice, and every alien crew talks (or thumps) in character.']},
  {v:'0.42.0',t:'Tester fixes',n:['The star map now has 3 lanes: one risky, one safe, one mixed. Each stop has a colored tile: Fight red, Elite purple, Boss deep red, Outpost gold, Chance pink, Salvage green, Encounter cyan.','Outposts show your ship like the SHIP screen. What you buy lands in its seat, hardpoint or cargo hold.','MENU now has GAMEPLAY and AUDIO pages. New in GAMEPLAY: auto-play your last card, and auto-play when only one card is legal (both off by default).','When a modifier stops you from calling trump, you pass automatically with a short note.','Clearer ink rules: an inked card scores nothing the next time it would score, then the ink washes off.','Landscape fixes: the Shell Game shows its cups, Outpost cards are no longer squished, and the table keeps its size when your hand is empty.','Cards no longer have a thin dark ring around their art.']},
@@ -3765,6 +4147,7 @@ function showPatchNotes(){
 }
 window.__G={map:{gen:()=>{genMap();return R.map}},ev:{show:t=>showEvent(t),list:()=>EVENTS,kinds:AN_KIND,get shell(){return SHELL_W}},cnt:{seen:(s,x)=>seenCount(s,x),hold:(s,x)=>holdCount(s,x)},arch:{ARCH,ARCH_OF,count:()=>archCount(),ready:()=>readyCaps(),top:()=>topArch(),lean:(k,p)=>leanPick(k,p),rare:s=>rareCrew(s),CREW,SHIP,MODS},alien:{roll:(k,g,c)=>rollMods(k,g,c),boss:g=>bossCrew(g),tier:MOD_TIER},music:{start:()=>musicStart(),get MUS(){return MUS},bus:(ac,d)=>musicBus(ac,d),tick:(ac,b,st,t)=>mTick(ac,b,st,t),e8:MUSIC.e8},win:h=>winBattle(h),neg:{ev:(k,n,l)=>negEvent(k,n,l),flush:H=>negFlush(H)},parting:H=>partingShot(H),seed:{clean:cleanSeed,daily:dailySeed},forceRng:f=>{RNG_FIX=f},shop:()=>showShop(),fight:(nd,m)=>startBattle(nd,m),gainCrew:id=>gainCrew(id),useShip:i=>useShip(i),showMap:()=>showMap(),get R(){return R},get B(){return B},set speed(v){SPEED=v},fx:{truce:()=>fxTruce(),shields:()=>fxShields(),boom:()=>fxBoom()},ai:{o1:()=>aiOrder1(0).order,b2:st=>aiBid2(0,st).suit,play:()=>B.hand.hands[0].indexOf(aiPlay(0)),play2:()=>B.hand.hands[2].indexOf(aiPlay(2)),dbg:{score:H=>scoreHand(H,false),resolve:()=>resolveHand(),topTrump:(c,p)=>topTrump(c,p),aiPlay:p=>aiPlay(p),oddsHand:h=>oddsHand(h),hlogText:()=>hlogText()},disc:()=>B.hand.hands[0].indexOf(discardChoice(B.hand.hands[0],B.hand.trump))},bug:{open:e=>bugReport(e),pack:o=>packCode(o),unpack:t=>unpackCode(t),facts:e=>bugFacts(e),hlog:()=>hlogText()},ui:{loseCr:(n,k)=>loseCr(n,k),dcard:w=>dailyCard(w),send:e=>sendRun(e),report:e=>runReport(e),fuelCost:id=>fuelCost(SHIP_[id]),addMod:(c,m)=>addMod(c,m),upg:()=>upgCount(),sell:b=>showSell(b||(()=>{})),poolSwap:(t,s2,m,c)=>poolSwap(t,s2,m,c),house:()=>houseRules(),heal:n=>heal(n)},h:{cardChips,jokerLive,legal,power,winnerOf,isRight,isLeft,isBower,effSuit,lowVal,team,hs:handStrength}};
 window.__G.lines=WIN_LINES; /* test hook (v0.42.1) */
+window.__G.t={updHUD,shake,burst,hitstop,coinFly,JX,upgMax,dealerDraw,hasCrew,drawWins,diceChain,setB:x=>{B=x},getB:()=>B,AIMODS,ARCH,CREW_,SHIP_}; /* test hooks (v0.43) */
 showTitle();
 }
 </script>
